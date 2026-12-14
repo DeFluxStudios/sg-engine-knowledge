@@ -1,8 +1,6 @@
 # Image to model with no AI: the decision rulebook
 
-> **Paths note (13 Dec 2026):** SmokinGames paths here are as of commit d076410 (engine v111). Engine v203 renamed them: `public/forge/tissue-forge-manager.js` is now `public/creators/character/character-creator.js`, `public/forge/forge-rig.js` is now `public/creators/character/character-rig.js`, and `public/flora-forge/flora-forge.js` is now `public/creators/flora/flora-creator.js`. See [forges-today.md](../forges/forges-today.md).
-
-Status: design note, 11 Oct 2026. No new research went into it. It is built from the notes below and keeps their outside links. Links marked "search copy only" in those notes stay that way here.
+Status: design note, 11 Oct 2026. No new research went into it. It is built from the notes below and keeps their outside links. Links marked "search copy only" in those notes stay that way here. **Paths note (13 Dec 2026):** SmokinGames paths here are as of commit d076410 (engine v111). Engine v203 renamed them: `public/forge/tissue-forge-manager.js` is now `public/creators/character/character-creator.js`, `public/forge/forge-rig.js` is now `public/creators/character/character-rig.js`, and `public/flora-forge/flora-forge.js` is now `public/creators/flora/flora-creator.js`. See [forges-today.md](../forges/forges-today.md).
 
 - [ai-tools-evaluated.md](ai-tools-evaluated.md) lists the decisions (D1 to D24, lines 159 to 205) and sorts them into three groups (line 207).
 - [classical-methods.md](classical-methods.md) covers the methods, code, licenses and where each step runs.
@@ -263,4 +261,4 @@ Smallest useful first. Effort: S = days, M = 1-3 weeks, L = more than 3 weeks. A
 | B10 | Geodesic voxel skinning for blob and serpent meshes | M | D24 without a template |
 | B11 | Quadruped and bird templates (own CC0 bases, procedural-characters.md:82). The engine already has a 22-joint four-legged rig, so the evaluation rates the quadruped part M and only the bird part L (see [rigging/animals](../rigging/animals/README.md)) | L | Animals |
 | B12 | PatchMatch fill, delighting, material preset library | M | D14-D16 quality |
-| B13 | Server/publish extras: Instant Meshes, BBW, optional photogrammetry path (Instant Meshes is unmaintained: last default-branch commit 2019-11-03, and 2022-01-03 was a push to another branch; consider AutoRemesher or Blender QuadriFlow) [checked 13 Dec 2026: https://github.com/wjakob/instant-meshes] | M | Hero quality |
+| B13 | Server/publish extras: Instant Meshes, BBW, optional photogrammetry path (Instant Meshes gets little upkeep: its last push was 2022-01-03, per a search copy; consider AutoRemesher or Blender QuadriFlow) [checked 13 Dec 2026: https://github.com/wjakob/instant-meshes] | M | Hero quality |

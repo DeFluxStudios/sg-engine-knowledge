@@ -12,7 +12,7 @@ Every method is plain geometry and maths we write ourselves. Paper citations nam
 - **Auto-rig:** the skeleton comes from the body numbers, so nothing is guessed.
 
 ## Body: build both, template is the default
-- **Template mesh with shape sliders (default):** sweep rings of points along each bone, blend at the joints into one all-quad mesh, then our own shape targets (weight, muscle, age, belly, chest) limited by region. MakeHuman works this way. Its code is AGPL, so none of its code is copied, but its core assets (base mesh and targets) are CC0, a public-domain dedication; an earlier version of this note called the targets AGPL [checked 13 Dec 2026: https://static.makehumancommunity.org/about/license.html].
+- **Template mesh with shape sliders (default):** sweep rings of points along each bone, blend at the joints into one all-quad mesh, then our own shape targets (weight, muscle, age, belly, chest) limited by region. MakeHuman works this way. Its code is AGPL, so none of its code is copied, but its core assets are CC0, a public-domain dedication; since 2020 that includes the base mesh and targets; an earlier version of this note called the targets AGPL [checked 13 Dec 2026: https://static.makehumancommunity.org/about/license.html; https://static.makehumancommunity.org/oldsite/faq/what_changed_regarding_the_license_in_2020.html, stored copy].
 - **Blob body, like the animals (option):** shapes blended with smooth-min (Inigo Quilez) and meshed by marching cubes (our existing `march`) or dual contouring (Ju 2002). Blob meshes bend poorly at joints, so the template is wrapped onto the blob before rigging.
 
 ## Proportions (defaults)

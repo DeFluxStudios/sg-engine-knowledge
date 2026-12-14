@@ -13,7 +13,7 @@ Read:
 - https://docs.unity3d.com/Packages/com.unity.progrids@3.0/manual/index.html
 - https://docs.unity.com/en-us/engine/6000.6/manual/working-with-scenes/scenes-manage-gameobjects/grid-snapping/grid-snap
 - https://docs.unity.com/en-us/engine/6000.6/manual/working-with-scenes/scenes-manage-gameobjects/grid-snapping/snap-increments
-  (both 6000.6 pages: that version is now marked Unsupported; 6000.7 is current and 6000.3 is the LTS version [checked 13 Dec 2026])
+  (both 6000.6 pages: that version is now marked Unsupported; 6000.7 (Unity 6.7, out 9 Dec 2026) is the current LTS version and 6000.3 the previous one [checked 13 Dec 2026: https://unity.com/blog/unity-6.7-lts-is-now-available])
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/modeling-tools-in-unreal-engine (Create group: 7 tools; the Shapes and Mirror pages would not render)
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/cubegrid-tool-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-snapping-in-unreal-engine

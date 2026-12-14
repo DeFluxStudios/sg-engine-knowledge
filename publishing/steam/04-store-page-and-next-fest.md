@@ -1,6 +1,6 @@
 # 4. Store page and Next Fest, February 2027
 
-> **Out of date (13 Dec 2026):** Valve canceled the February 2027 Steam Next Fest about 1 Dec 2026; the next fest runs 14-21 June 2027 and registration closes 25 April 2027, so the February calendar and schedule below are kept only as a record [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/ and https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027]. See [store-assets-and-demo](../../steam/store-assets-and-demo/README.md), the one Steam calendar page in these notes.
+> **Out of date (13 Dec 2026):** Valve canceled the February 2027 Steam Next Fest on 30 Nov 2026; the next fest runs 14-21 June 2027 and registration closes 25 April 2027, so the February calendar and schedule below are kept only as a record [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/ and https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027]. See [store-assets-and-demo](../../steam/store-assets-and-demo/README.md), the one Steam calendar page in these notes.
 
 ## Next Fest Feb 2027 calendar
 Source: [read 2 Nov] https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 (times Pacific)
@@ -29,7 +29,7 @@ Weak points [the checklist https://ziva.sh/docs/steam-next-fest-demo-checklist, 
 - One entry ever, so a weak demo uses up the only chance.
 
 ## A back-planned schedule for Pastry Cats [inference]
-- By 1 Dec 2026: Steam Direct fee paid; base app and demo app created.
+- By 1 Dec 2026: Steam Direct fee paid if the owner chooses to; base app and demo app created.
 - By 15 Dec: store page complete (capsules, 5 or more gameplay screenshots, description, trailer) and marked ready for review.
 - Before 10 Jan: page public; register for Next Fest.
 - By 15 Jan: demo build passes our gates on the owner's PC and Steam Deck; submit before 18 Jan.

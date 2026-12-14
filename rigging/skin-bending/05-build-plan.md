@@ -25,6 +25,7 @@ Shared measures (built in step 0, reused by every step):
 
 ## 3. Clothing push-out at runtime and covered-body hiding
 > The clothing plan owns this step: see [layered-clothing/05-build-plan.md](../layered-clothing/05-build-plan.md) steps 2 and 3, with their controls ("Hide body under it", "Visible edge", "Body shape padding") and the legal check against Roblox patent US12190427B2 before it ships. The text below is the earlier short version.
+
 - User sees: no skin poking through tight clothing in any pose.
 - How: at bake, mark body faces fully covered by every cloth layer and drop them; at runtime (cheap vertex step) push cloth points outward along the skin normal where clearance drops below the layer gap, using a per-cloth-point "distance to body" stored at bake.
 - Studio: "Hide body under clothes" On by default; "Clothing gap" number, default the current layer gap.

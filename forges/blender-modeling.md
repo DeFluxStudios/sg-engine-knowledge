@@ -4,7 +4,7 @@ Measured 10 Oct 2026 against SmokinGames commit `481b2a2` (engine v109). This wa
 
 Sources:
 - Forge code: `public/forge/tissue-forge-manager.js` (called TFM below), `public/forge/forge-ui.js`, `src/views/developer/forge.html`.
-- Blender claims link to the Blender manual (docs.blender.org/manual/en/latest, which is the 4.x/5.x manual). The links were not fetched in this session. They were written from the manual's known page layout, so check a link before quoting it in public. A later review fetched all of these links on 10 Oct 2026, fixed 5 dead ones and read 8 claims against the page text; see [review-notes.md](review-notes.md).
+- Blender claims link to the Blender manual (docs.blender.org/manual/en/latest, which is the 4.x/5.x manual). The links were not fetched in this session. They were written from the manual's known page layout, so check a link before quoting it in public. A later review fetched all of these links on 10 Oct 2026, replaced 5 that returned 404 at the time (two of them, Rigify and glTF, work again; see review-notes.md) and read 8 claims against the page text; see [review-notes.md](review-notes.md).
 
 ## Words used here
 

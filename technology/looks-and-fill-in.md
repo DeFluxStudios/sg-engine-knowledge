@@ -135,7 +135,7 @@ step 1 is the place it should live once checked). Food props go in a new "Pastry
 (Croissant, Loaf, Cake) and "Toppings"; kitchenware goes into the Kitchen and Bakery piece sets.
 No stand-in shapes: a shape that is not built yet is simply not in the catalog.
 
-> **Superseded sizes (13 Dec 2026):** the croissant and whisk sizes in the table above are rough guesses. The checked sizes (croissant 9 to 14 cm long and 2.8 to 6 cm high, from mini to standard; balloon whisk 20 to 36 cm long) are in [prop-creation/real-world-sizes.md](prop-creation/real-world-sizes.md), which is the page kept up to date.
+> **Superseded sizes (13 Dec 2026):** the croissant and whisk sizes in the table above are rough guesses. The newer sizes (croissant 9 to 14 cm long and 2.8 to 6 cm high, from mini to standard, from search copies of product sheets; balloon whisk 20 to 36 cm long, a typical range) are in [prop-creation/real-world-sizes.md](prop-creation/real-world-sizes.md), which is the page kept up to date.
 
 ## 5. Indoor flora (herbs in pots, windowsill boxes, cut flowers)
 

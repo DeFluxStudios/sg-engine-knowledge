@@ -2,7 +2,7 @@
 
 ## Shell choice
 
-Superseded 5 Nov 2026: the plan is our own WebView2 shell, with Electron (MIT) only as the fallback (steam/wrapper-choice/README.md). Electron notes below apply to that fallback. Only Electron would give one Chromium on Windows, macOS and Steam Deck, so that the Gamepad API and WebHID behave as in Chrome. The chosen shells do not: inside WebView2 the Gamepad API stops working when AllowHostInputProcessing is on, so the Windows shell reads pads through Steam Input instead, and the Deck build uses a Linux WebKitGTK shell with no WebHID (see [steam/steam-input-webview2](../../steam/steam-input-webview2/README.md)).
+Superseded 5 Nov 2026: the plan is our own WebView2 shell, with Electron (MIT) only as the fallback (steam/wrapper-choice/README.md). Electron notes below apply to that fallback. Only Electron would give one Chromium on Windows, macOS and Steam Deck, so that the Gamepad API and WebHID behave as in Chrome. The chosen shells do not: inside WebView2 the Gamepad API stops working when AllowHostInputProcessing is on, so the Windows shell reads pads through Steam Input instead, and the Deck build uses a Linux WebKitGTK shell with no Steam bridge yet (see [steam/steam-input-webview2](../../steam/steam-input-webview2/README.md) and [steam/deck-linux-tests](../../steam/deck-linux-tests/README.md)).
 
 WebHID in Electron [checked] https://www.electronjs.org/docs/latest/tutorial/devices
 - No browser prompt; the app picks the device or shows its own picker in the session `select-hid-device` event.
@@ -18,7 +18,7 @@ NW.js and CEF would work but are bigger with no extra benefit.
 
 ## Steam Input (resolved 30 Oct)
 
-> **Out of date (13 Dec 2026):** for the Steamworks settings, follow [steam/steam-input-webview2](../../steam/steam-input-webview2/README.md), which reads every pad through `ISteamInput` in the C++ shell, keeps the Gamepad API only for runs outside Steam, and quotes Valve's advice to "opt all controller into Steam Input". What that costs: the page loses the light bar and the PlayStation button names unless the shell passes Steam's button names through. The notes below are kept as a record.
+> **Out of date (13 Dec 2026):** for the Steamworks settings, follow [steam/steam-input-webview2](../../steam/steam-input-webview2/README.md), which reads every pad through `ISteamInput` in the C++ shell, keeps the Gamepad API only for runs outside Steam, and quotes Valve's advice to "opt all controller into Steam Input". What that costs: the page loses the light bar (see the choice below); it keeps button names only because the shell passes Steam's button names to the page ([our-shell-tests](../../steam/our-shell-tests/README.md)). The notes below are kept as a record.
 
 [checked] https://partner.steamgames.com/doc/features/steam_controller/steam_input_gamepad_emulation_bestpractices
 - With Steam Input on, "the controller will show up in your game as an Xbox controller". PlayStation names and extras are lost to the page, and extra inputs are folded (touchpad click and Options both become Start).

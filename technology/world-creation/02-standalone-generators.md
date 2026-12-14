@@ -5,7 +5,7 @@ All commercial; studied from docs and forums only, nothing bought. All [S].
 | Tool | License and price | Strength | Weak point |
 |---|---|---|---|
 | World Machine | Free non-commercial version; paid licenses | Node graph; erosion "devices"; selectors (masks by height or slope); famous erosion | Interface widely called dated or clunky |
-| Gaea 3 (QuadSpinner; this note first described Gaea 2) | Perpetual licenses with paid major upgrades; free Community Edition is non-commercial only; Windows x64 only [checked 13 Dec 2026: https://quadspinner.com/FAQ] | Praised erosion and node interface | Some users report bugs; mostly CPU, some nodes on the GPU |
+| Gaea 3 (QuadSpinner; this note first described Gaea 2, and the strengths and weaknesses here come from Gaea 2 reviews) | Perpetual licenses with paid major upgrades; free Community Edition is non-commercial only; Windows x64 only [checked 13 Dec 2026: https://quadspinner.com/FAQ] | Praised erosion and node interface | Some users report bugs; mostly CPU, some nodes on the GPU |
 | World Creator (BiteTheBytes) | No Community Edition is listed any more; an Individual license for up to $200K annual revenue, a Company license with pricing on request, and a perpetual license with 12 months of updates; World Creator 4 is in Early Access [checked 13 Dec 2026: https://www.bitethebytes.com/products/world-creator/pricing] | Runs fully on the GPU: filters, erosion and sculpting show almost at once | Shallower node control than Gaea or Houdini |
 | Houdini heightfields (SideFX) | Commercial; free Apprentice version | Full procedural control; separate thermal, hydraulic and precipitation erosion | Steep learning curve [K] |
 

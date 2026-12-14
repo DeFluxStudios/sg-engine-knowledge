@@ -86,7 +86,7 @@ One list of event names, each with its arguments. Many already fire: `sg:objecti
 
 ### 3.5 Triggers (new)
 
-> Superseded (13 Dec 2026): the later design in [story-editor-design.md](story-editor-design.md) section 2.3 uses a different shape (`story.beats` with `then` and `runs` in place of `do` and `once`). Which shape v118 shipped is not recorded here.
+> Superseded (13 Dec 2026): the later design in [story-editor-design.md](story-editor-design.md) section 2.3 uses a different shape (`story.beats`, whose action list is `then`, with each action still named by `do`, and `runs` in place of `once`). Which shape v118 shipped is not recorded here.
 
 ```js
 scene.triggers = [{

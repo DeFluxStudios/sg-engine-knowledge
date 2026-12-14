@@ -1,6 +1,6 @@
 # Forge roadmap: Blender-quality tools without the clutter
 
-> **Out of date (13 Dec 2026):** items 0, 1 and 2 are done as of engine v203: Undo and Redo cover every edit, New asks before losing work, the plain names are in, and all 32 forge gates were green on 6 Dec. The Flora Creator now makes plants from a preset and a seed, and a Texture Creator with procedural presets exists, so items 8 and 31 overlap [technology/texture-creation/06-build-plan.md](../technology/texture-creation/06-build-plan.md). See [forges-today.md](forges-today.md). The "Where things stand" list below is the October record.
+> **Out of date (13 Dec 2026):** items 0, 1 and 2 are done as of engine v203, apart from the History list in item 1, which is not recorded: Undo and Redo cover every edit, New asks before losing work, the plain names are in, and all 32 `forge-*` gates were green on 6 Dec (flora-forge-server-test was red; see forges-today.md). The Flora Creator now makes plants from a preset and a seed, and a Texture Creator with procedural presets exists, so items 8 and 31 overlap [technology/texture-creation/06-build-plan.md](../technology/texture-creation/06-build-plan.md). See [forges-today.md](forges-today.md). The "Where things stand" list below is the October record.
 
 Written 10 Oct 2026 against SmokinGames commit `481b2a2` (engine v109). mmobuilder has no git history, so its line numbers are as of this date (paths are under the inner `mmobuilder/` folder of the MMOBuilder working copy, the live copy). mmobuilder is read only. Anything useful is rebuilt inside SmokinGames, never copied across as-is.
 
@@ -11,7 +11,7 @@ This page merges the six Forge surveys and the three mmobuilder surveys in this 
 - `forges/workspace-without-bloat.md` (how Blender organizes its tools, and where people find it overwhelming)
 - `mmobuilder/survey.md`, `mmobuilder/asset-oriented-programming.md`, `mmobuilder/voxel-world-generators.md`
 
-**About the Blender links.** Nobody opened the Blender manual pages in the sessions that wrote these surveys. The links were written from the manual's known layout (`docs.blender.org/manual/en/latest/...`), so treat every one as a search copy until someone opens it. Two rows (retargeting add-ons and root motion) rest on general knowledge, not the manual. A later review fetched all of these links on 10 Oct 2026, fixed 5 dead ones and read 8 claims against the page text; see [review-notes.md](review-notes.md).
+**About the Blender links.** Nobody opened the Blender manual pages in the sessions that wrote these surveys. The links were written from the manual's known layout (`docs.blender.org/manual/en/latest/...`), so treat every one as a search copy until someone opens it. Two rows (retargeting add-ons and root motion) rest on general knowledge, not the manual. A later review fetched all of these links on 10 Oct 2026, replaced 5 that returned 404 at the time (two of them, Rigify and glTF, work again; see review-notes.md) and read 8 claims against the page text; see [review-notes.md](review-notes.md).
 
 ## Terms (each explained once)
 
@@ -33,7 +33,7 @@ This page merges the six Forge surveys and the three mmobuilder surveys in this 
 - There is **no keyframe posing**. Animate only plays existing clips or bakes motion driven by sliders.
 - There is **no point, line or face editing**, no **picture layout or painting**, no **material editor**, and no **tree made from settings**. The Flora Forge only prepares imported files (`flora-forge.js:168-180`).
 - mmobuilder has a working **voxel world generator** (`public/js/asset-creator.js:1085-1167`), seeded **Perlin noise**, a smooth random-looking pattern that repeats exactly for the same seed (`public/js/genesis.js:30-96`), and **assets that carry their own behavior** inside the model file (`public/js/unified-script-manager.js:70-93`, `public/js/AssetSystem.js:116-190`).
-- **mmobuilder's code has no "generous attribution".** The full finding is in [asset-oriented-programming.md](../mmobuilder/asset-oriented-programming.md). Credit that follows a piece back through everything it came from is a new SmokinGames design, built on CreditsService.
+- **mmobuilder's code has no "generous attribution".** It records one seller per asset (`server/commerceManager.js:158-167`), and the credit is lost when someone remixes the asset (`public/js/asset-creator.js:2472-2541`). The SmokinGames credits page is already ahead (`src/services/CreditsService.js:1-35`, `:195-210`). The full finding is in [asset-oriented-programming.md](../mmobuilder/asset-oriented-programming.md). Credit that follows a piece back through everything it came from is a new SmokinGames design, built on CreditsService.
 - **Gate status is unproven.** The last nightly run (8 Oct, tree `e61a9e7`) fell back to the software renderer partway through. Most red Forge gates therefore need a clean rerun on `481b2a2` before they count as real defects (`reports/nightly/latest.md:5-7`). That rerun is item 0.
 
 ## Workspace rules (every item must follow these)

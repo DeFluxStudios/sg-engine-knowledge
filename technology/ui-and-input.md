@@ -53,7 +53,7 @@ The common pattern is clear. All three keep **structure**, **style** and **behav
 
 ## 3. How the big engines do input actions and rebinding
 
-> For input (sections 3 to 5 and the input ranks below), the newer [input/ folder](input/README.md) (30 Oct 2026, engine v148) is the one kept up to date; its 12-step [plan](input/plan.md) wins over the rebinding and prompt ranks here, and its [engine-today](input/engine-today.md) has newer line numbers for `sg-input-manager.js`. Note added 13 Dec 2026.
+> For input (sections 3 to 5 and the input ranks below), the newer [input/ folder](input/README.md) (30 Oct 2026, engine v148) is newer; its 12-step [plan](input/plan.md) wins over the rebinding and prompt ranks here, and its [engine-today](input/engine-today.md) has newer line numbers for `sg-input-manager.js`. Note added 13 Dec 2026.
 
 | Engine | System | Key idea | Rebinding | Source |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ The gamepad cannot tell the page what brand it is in a reliable field; the `id` 
 
 ## Ranked upgrades
 
-> For input (sections 3 to 5 and the input ranks below), the newer [input/ folder](input/README.md) (30 Oct 2026, engine v148) is the one kept up to date; its 12-step [plan](input/plan.md) wins over the rebinding and prompt ranks here, and its [engine-today](input/engine-today.md) has newer line numbers for `sg-input-manager.js`. Note added 13 Dec 2026.
+> For input, see the note on the [input/ folder](input/README.md) at the top of section 3. Note added 13 Dec 2026.
 
 | Rank | Upgrade | Why | Effort | Source |
 |---|---|---|---|---|

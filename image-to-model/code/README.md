@@ -334,7 +334,7 @@ Checked on SmokinGames at commit `546bb56` (engine v112) on 10 Oct 2026. File an
 
 8. **Minimum photo size: Still open, with one data point.** The base outlines drawn 1,000 px tall all have perimeters far over 1,000 px. So a subject at least 1,000 px tall in the photo is enough for the straightness reading.
 
-**Test runner note (done).** The fixtures file was moved out of `tests/` to `code/test-fixtures/fixtures.mjs`, so the test folder holds only tests. The suite now has 44 tests.
+**Test runner note (done).** The fixtures file was moved out of `tests/` to `code/test-fixtures/fixtures.mjs`, so the test folder holds only tests and the `index.js` loader. The suite now has 44 tests.
 
 ## Still to check locally
 

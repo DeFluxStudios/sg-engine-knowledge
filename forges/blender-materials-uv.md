@@ -2,7 +2,7 @@
 
 Written 10 Oct 2026. SmokinGames commit `481b2a2` (engine v109). mmobuilder was read and never changed.
 
-**About the sources.** SmokinGames and mmobuilder claims cite `file:line` from the working copies. Blender claims link to the Blender manual ("latest" is the current 4.x/5.x manual). The links come from knowledge of the manual and were **not fetched this session**, so check each one before quoting it elsewhere. A later review fetched all of these links on 10 Oct 2026, fixed 5 dead ones and read 8 claims against the page text; see [review-notes.md](review-notes.md).
+**About the sources.** SmokinGames and mmobuilder claims cite `file:line` from the working copies. Blender claims link to the Blender manual ("latest" is the current 4.x/5.x manual). The links come from knowledge of the manual and were **not fetched this session**, so check each one before quoting it elsewhere. A later review fetched all of these links on 10 Oct 2026, replaced 5 that returned 404 at the time (two of them, Rigify and glTF, work again; see review-notes.md) and read 8 claims against the page text; see [review-notes.md](review-notes.md).
 
 ## Words used here (each explained once)
 

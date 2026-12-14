@@ -6,7 +6,7 @@ These came up in the 13 Dec 2026 check for repeated and out-of-date facts and we
 
 - Line numbers that disagree for the same commit: NPC path modes and clearance (technology/animation-ai-and-world.md vs physics-and-navmesh.md), sg-story-rules and studio.html (narrative/), and four different line counts for one file (image-to-model/).
 - Which of the three.js r128 caveats in rigging/skin-bending still apply, and whether the feat/resculpt branch moved to three.js r186 (forges/prop-resculpt.md).
-- Which three.js version the engine serves at v203. Pages say r184 was served in November; the newest release is 0.187.0.
+- Which three.js version the engine serves at v203. Pages say r184 was served in October (smokingames/engine-today.md:50); the newest release is 0.187.0 [checked 13 Dec 2026: https://registry.npmjs.org/three/latest].
 - Whether the ground shader now uses normal and height maps (technology/photoreal-terrain-materials.md).
 - The "Studio > Loading" vs "Studio > Game > Loading" menu path, and the repeated "rule files byte for byte" passages.
 - Status at v203 for gravity fields, collectables, smart brushes and the other creators; the sculpting, slope and preset counts in smokingames/engine-today.md.

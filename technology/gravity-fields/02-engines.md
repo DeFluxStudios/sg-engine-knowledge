@@ -35,7 +35,7 @@ Lesson for us: the gravity direction must be server-owned and sent with the char
 `Physics.gravity` is one world vector, and the built-in CharacterController assumes world up. Planet walking is always user code. Common recipe [read 2 Nov]: `Quaternion.FromToRotation(transform.up, normal) * transform.rotation` (multiply, never assign, or the player's turning is erased), optionally slerped part of the way each frame. A reply notes the CharacterController has only supported world up. Known flaws: facing drifts unless handled separately; no unique axis when up flips [inference]. LookAt with the local up as world up is a possible alternative [inference; not in these threads].
 
 ## Godot 4 (MIT, may be reused with credit)
-- https://docs.godotengine.org/en/4.2/classes/class_area3d.html [read 2 Nov] (pinned to Godot 4.2; the current stable line is 4.6.x, so recheck against the newer docs before relying on it [checked 13 Dec 2026: https://godotengine.org/article/maintenance-release-godot-4-6-3/])
+- https://docs.godotengine.org/en/4.2/classes/class_area3d.html [read 2 Nov] (pinned to Godot 4.2; the current release is Godot 4.8, out about 11 Dec 2026, so recheck against the newer docs before relying on it [checked 13 Dec 2026: https://www.gamingonlinux.com/2026/12/godot-4-8-is-out-with-built-in-3d-trails-and-texture-streaming-to-save-vram/])
 - https://forum.godotengine.org/t/applying-gravity-only-when-not-on-floor/133261 [read 2 Nov]
 - https://forum.godotengine.org/t/how-to-let-players-control-a-3d-characters-local-gravity-at-runtime/58131 [read 2 Nov]
 

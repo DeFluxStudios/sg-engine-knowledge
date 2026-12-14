@@ -101,7 +101,7 @@ Add one action to the replan's "do" list: `{ save: 'auto', label: 'Reached the v
 - **Game > Saving** tab: number of manual slots (default 3), autosave on or off per event, "Allow export/import", and "Ask to keep data" (calls `persist()`).
 - A **Save point** item in the action picker, with a label field.
 - **Load** and **Save** menus in the play preview, showing the thumbnail, name, play time and date. A **Test migration** button loads saved samples from older game versions.
-- The replan checker (narrative/replan.md:230) gains one check: a game migration that renames a variable to a name that is not declared is an error.
+- The replan checker (narrative/replan.md:234) gains one check: a game migration that renames a variable to a name that is not declared is an error.
 
 ## 8. Ranked list
 

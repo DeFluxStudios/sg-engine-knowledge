@@ -1,8 +1,6 @@
 # Brief for the cloud agent: our code you cannot see
 
-> **Paths note (13 Dec 2026):** SmokinGames paths here are as of commit d076410 (engine v111). Engine v203 renamed them: `public/forge/tissue-forge-manager.js` is now `public/creators/character/character-creator.js`, `public/forge/forge-rig.js` is now `public/creators/character/character-rig.js`, and `public/flora-forge/flora-forge.js` is now `public/creators/flora/flora-creator.js`. See [forges-today.md](../forges/forges-today.md). Counts below are the d076410 snapshot; [code/README.md](code/README.md) records 20 character bases at commit 546bb56.
-
-All SmokinGames citations are at commit d076410 (read with `git show HEAD:<file>`). TFM = `public/forge/tissue-forge-manager.js`. mmobuilder (no git, checked 10 Oct 2026) adds nothing the pipeline needs. Build on these functions. Do not write a parallel system.
+All SmokinGames citations are at commit d076410 (read with `git show HEAD:<file>`). TFM = `public/forge/tissue-forge-manager.js`. mmobuilder (no git, checked 10 Oct 2026) adds nothing the pipeline needs. Build on these functions. Do not write a parallel system. **Paths note (13 Dec 2026):** SmokinGames paths here are as of commit d076410 (engine v111). Engine v203 renamed them: `public/forge/tissue-forge-manager.js` is now `public/creators/character/character-creator.js`, `public/forge/forge-rig.js` is now `public/creators/character/character-rig.js`, and `public/flora-forge/flora-forge.js` is now `public/creators/flora/flora-creator.js`. See [forges-today.md](../forges/forges-today.md). Counts below are the d076410 snapshot; [code/README.md](code/README.md) records 20 character bases at commit 546bb56.
 
 ## Shaping tools (browser, Forge, class methods on TFM)
 

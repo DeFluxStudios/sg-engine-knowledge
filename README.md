@@ -18,7 +18,7 @@ Layout: one folder per area. Larger topics get their own folder with a `README.m
 | File | What it holds |
 |---|---|
 | `roadmap/ranked.md` | Ranked roadmap (written 8 Oct 2026; status lines for v122 on 11 Oct and v203 on 6 Dec 2026 say which items are built) |
-| `roadmap/look-and-nature-plan.md` | Look and nature plan (checked 10 Oct 2026, engine v109; since built in v111, v113 and v116, so kept as a record) |
+| `roadmap/look-and-nature-plan.md` | Look and nature plan (checked 10 Oct 2026, engine v109; mostly built in v111, v113 and v116, though the r186 upgrade is not recorded as done, so kept as a record) |
 | `roadmap/review-notes.md` | Review notes: which outside links were opened and checked |
 
 ## narrative

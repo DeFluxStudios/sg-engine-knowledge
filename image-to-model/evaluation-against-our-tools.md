@@ -1,8 +1,6 @@
 # Image to model: the research checked against our own tools
 
-> **Out of date (13 Dec 2026):** this evaluation reads the code at commit d076410 (engine v111); since then the Forge files it cites were renamed in engine v203 (for example `tissue-forge-manager.js` is now `public/creators/character/character-creator.js`), and the engine gained photo intake, cut-out and mask tools, so its "Missing" rows for P0 and P1 no longer hold. See [forges-today.md](../forges/forges-today.md) and [engine-today.md](../technology/animated-objects/engine-today.md).
-
-Status: evaluation, 10 Oct 2026 (the research notes it checks carry 11 Oct 2026 dates). I checked the research in this folder against the code.
+Status: evaluation, 10 Oct 2026 (the research notes it checks carry 11 Oct 2026 dates). I checked the research in this folder against the code. **Out of date (13 Dec 2026):** this evaluation reads the code at commit d076410 (engine v111); since then the Forge files it cites were renamed in engine v203 (for example `tissue-forge-manager.js` is now `public/creators/character/character-creator.js`), and the engine gained photo intake, cut-out and mask tools, so its "Missing" rows for P0 and P1 no longer hold. See [forges-today.md](../forges/forges-today.md) and [engine-today.md](../technology/animated-objects/engine-today.md).
 
 - SmokinGames citations are at commit **d076410** (HEAD). I read them with `git show d076410:<file>`, because `public/forge/tissue-forge-manager.js` has uncommitted edits.
 - mmobuilder has no git, so its citations are dated 10 Oct 2026. They come from [mmobuilder-tools-today.md](mmobuilder-tools-today.md).
@@ -54,7 +52,7 @@ I checked these against what I already know of each project's license. I did not
 | TripoSR is MIT all the way down; TripoSG pulls in `diso`, which is CC BY-NC (ai-tools-evaluated.md:70-71, :151) | TripoSR MIT: correct. The `diso` license is CC BY-NC 4.0, which confirms the claim and tooling-environments.md [checked 13 Dec 2026: https://raw.githubusercontent.com/SarahWeiii/diso/main/LICENSE]. |
 | SF3D: Stability community license, under US$1M revenue (ai-tools-evaluated.md:104) | Correct. |
 | InstantMesh is Apache-2.0, but the Zero123++ weights it needs are CC BY-NC (ai-tools-evaluated.md:111) | Correct. |
-| Meshy free plan: Meshy owns the output and gives it back under CC BY 4.0 (ai-tools-evaluated.md:89) | Plausible. The terms are dated 19 Sep 2026, after my knowledge, so I cannot check it. |
+| Meshy free plan: Meshy owns the output and gives it back under CC BY 4.0 (ai-tools-evaluated.md:89) | Plausible. The terms are dated 19 Sep 2026, after my knowledge, so I cannot check it. (13 Dec 2026: the Terms are now dated 4 Dec 2026; 19 Sep is the 3D-printing addendum, see ai-tools-evaluated.md:89.) |
 | OpenCV.js is Apache-2.0 (classical-methods.md:31) | Correct for OpenCV 4.5 and later. |
 | xatlas, meshoptimizer and three.js are MIT (classical-methods.md:61, :142, :155) | Correct. |
 | Monster Mash `src/` is Apache-2.0, but `third_party/` may be stricter (classical-methods.md:58) | Correct, and the warning is right: port the method, do not take the code. |
@@ -82,7 +80,7 @@ Four decisions are weak or wrong for us:
 
 ### 1.3 Thresholds it admits are untested
 
-The README (line 19) and decision-rulebook.md:127 say every number is a starting value. The untested numbers are:
+The README (line 22) and decision-rulebook.md:127 say every number is a starting value. The untested numbers are:
 
 - ΔE 12 for the color key
 - the 90% border-cluster rule

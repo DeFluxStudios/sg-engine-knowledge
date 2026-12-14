@@ -1,6 +1,6 @@
 # Captured scenery: Gaussian splats and photo scans in the browser
 
-Checked 10 Oct 2026. This goes deeper on roadmap item 19 ([roadmap/ranked.md](../roadmap/ranked.md)). Background is in [rendering-and-lighting.md](rendering-and-lighting.md), which covers Spark's need for three.js r180+, three.js r186's `GaussianSplat` object, Chronosplat 4D playback. The PlayCanvas 2.19 splat figures are in [roadmap/review-notes.md](../roadmap/review-notes.md), not in rendering-and-lighting (pointer corrected 13 Dec 2026). Engine comparisons are in [comparisons/unity-and-others.md](../comparisons/unity-and-others.md).
+Checked 10 Oct 2026. This goes deeper on roadmap item 19 ([roadmap/ranked.md](../roadmap/ranked.md)). Background is in [rendering-and-lighting.md](rendering-and-lighting.md), which covers Spark's need for three.js r180+, three.js r186's `GaussianSplat` object and Chronosplat 4D playback. The PlayCanvas 2.19 splat figures are in [roadmap/review-notes.md](../roadmap/review-notes.md), not in rendering-and-lighting (pointer corrected 13 Dec 2026). Engine comparisons are in [comparisons/unity-and-others.md](../comparisons/unity-and-others.md).
 
 Two ways to turn real places into game content:
 
@@ -21,7 +21,7 @@ Two ways to turn real places into game content:
 | Spark (`@sparkjsdev/spark`) | 2.3.1 (now 2.4.0, peer three >=0.180, 13 Dec 2026) | MIT | Active, made by World Labs. Plugs into three.js, "fuse splat and mesh-based objects", "render multiple splat objects together with correct sorting", targets "98%+ WebGL2 support" and "renders fast even on low-powered mobile devices" (project's own claim, no device named) ([README](https://raw.githubusercontent.com/sparkjsdev/spark/main/README.md), [npm](https://registry.npmjs.org/@sparkjsdev/spark/latest)) |
 | PlayCanvas engine + SuperSplat editor | `playcanvas` 2.23.2 (now 2.24.4, 13 Dec 2026) | MIT | Active. SuperSplat is a free browser editor for cleaning and cropping splats ([superspl.at/editor](https://superspl.at/editor), [npm](https://registry.npmjs.org/playcanvas/latest)). Separate engine, so not a drop-in for a three.js game |
 | mkkellogg GaussianSplats3D (`@mkkellogg/gaussian-splats-3d`) | 0.4.7 | MIT | **No longer developed.** The author says so and points to Spark ([README](https://raw.githubusercontent.com/mkkellogg/GaussianSplats3D/main/README.md), [npm](https://registry.npmjs.org/@mkkellogg/gaussian-splats-3d/latest)) |
-| Babylon.js (`@babylonjs/core`) | 9.30.0 (now 9.38.1, 13 Dec 2026) | Apache-2.0 | Has splat support; separate engine ([npm](https://registry.npmjs.org/@babylonjs/core/latest)) |
+| Babylon.js (`@babylonjs/core`) | 9.30.0 (now 9.39.0, 13 Dec 2026) | Apache-2.0 | Has splat support; separate engine ([npm](https://registry.npmjs.org/@babylonjs/core/latest)) |
 | three.js r186 `GaussianSplat` | r186 | MIT | First built-in version, see [rendering-and-lighting.md](rendering-and-lighting.md) |
 
 ## File sizes and compression

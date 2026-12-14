@@ -1,6 +1,6 @@
 # Print art export
 
-Research of 2 Nov 2026. Goal: fill the knowledge gap for exporting print art from the engine for shirts. Printing today is heat-transfer vinyl on a home press, and Print art (Cricut SVG) has been live since v149. This folder covers what else a print shop or press needs: DTF transfers, sublimation, screen print, print-size transparent PNGs, color spaces, vector files, poses and turntables.
+Research of 2 Nov 2026. Goal: fill the knowledge gap for exporting print art from the engine for shirts. Printing today is heat-transfer vinyl on an existing press, and Print art (Cricut SVG) has been live since v149. This folder covers what else a print shop or press needs: DTF transfers, sublimation, screen print, print-size transparent PNGs, color spaces, vector files, poses and turntables.
 
 Tags used in every file: [read 2 Nov] means the page was opened on 2 Nov 2026 and the claim checked against it; [would not open] and [dead] are explained in sources.md; [search] means taken from a search summary only; [recall] means prior knowledge, not checked this pass; [code] means read in the smokingames code at the file:line given (smokingames HEAD e0b704b, read only).
 

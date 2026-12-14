@@ -17,7 +17,7 @@ Godot is a free, MIT-licensed engine built by its community. What SmokinGames ca
 | Story state | Since v106: declared story variables (player, world or object scope), one condition shape, one action list and eight events, in one rules file run by browser and server | `public/lib/sg-story-rules.js:1-27`, `:39-87` |
 | Baked light | Behind: no lightmaps or probes | `docs/design/2026-09-29-unity-parity.md:44` |
 
-**Status note (13 Dec 2026).** The table above is the 8 Oct measurement at v106. Since then, per [ranked.md](../roadmap/ranked.md) (status of 11 Oct) and [engine-today.md](../smokingames/engine-today.md) (lines marked [6 Dec], v203): dialogue lines and choices have Only if conditions that the server enforces; trigger volumes and When / If / Do triggers came in v118; quests with numbered stages, a quest log and a goal tracker in v120; a dialogue graph view and flow exits in v121. Gaps 1 to 3 in the ranked list below are marked to match.
+**Status note (13 Dec 2026).** The table above is the 8 Oct measurement at v106. Since then, per [ranked.md](../roadmap/ranked.md) (status of 11 Oct) and [engine-today.md](../smokingames/engine-today.md) (lines marked [6 Dec], v203): choices, line versions and Go to rows have Only if conditions, and the server refuses a choice whose condition fails; trigger volumes and When / If / Do triggers came in v118; quests with numbered stages, a quest log and a goal tracker in v120; a dialogue graph view and flow exits in v121. Gaps 1 to 3 in the ranked list below are marked to match.
 
 ---
 
@@ -193,7 +193,7 @@ SmokinGames has objectives and dialogue on the server (`packages/game-server/dia
 
 | Rank | Gap | Why it matters | Effort |
 |---|---|---|---|
-| 1 | ~~Shared game variables~~ (built in v106), ~~with conditions in dialogue~~ (built by v203) | Gives characters memory, and makes branching stories and quests possible | Small (what is left) |
+| 1 | ~~Shared game variables~~ (built in v106), ~~with conditions in dialogue~~ (built by v203) | Gives characters memory, and makes branching stories and quests possible | Done |
 | 2 | ~~Signals: clickable "when X, then Y" wiring in the Studio~~ (Triggers card, v118) | The event-trigger UI the owner asked for | Medium |
 | 3 | Quest graph (steps, branches, rewards) built on the existing objectives (numbered stages with On complete and On fail came in v120; whether branches are drawn as a graph is not recorded) | Story goals beyond a flat list | Medium |
 | 4 | Dialogue as a text script with a test-run button (Dialogue Manager style) | Typing scripts is much faster for writers than filling in forms | Medium |

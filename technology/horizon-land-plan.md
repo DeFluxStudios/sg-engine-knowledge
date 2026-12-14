@@ -29,7 +29,7 @@ BUILD
 
 GATES (each shown failing once)
 G1 exists/off: run headless with window._sgTHREE set. A two-region scene with boundary.enabled has sgScenery meshes reaching 0.8*distance past all 4 sides. Option Off gives 0. boundary.enabled false gives 0.
-G2 ocean: a horizon-mode ocean gives 0 meshes on the sides it covers.
+G2 ocean: a horizon-mode ocean gives 0 meshes on the sides it covers (same three conditions as sg-water-manager line 250).
 G3 scenery: raycasts at 50 ring points hit nothing. AtOrNull outside the rectangle stays null. The saved scene and world package bytes match between On and Off, apart from the setting.
 G4 seam: 200 points per edge, height gap 0.05 m or less and normal angle 10 degrees or less, run on a generated region AND a package-baked region AND a lake-carved edge. Red case: shift the fold by half a step.
 G5 repeats: in rings 2 and 3, the correlation between the land height and the region's own mirrored height stays under 0.5 (shows the mirror copy is gone). Red case: blend turned off.

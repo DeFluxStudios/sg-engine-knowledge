@@ -56,7 +56,7 @@ Open or protected: "Fortnite", "UEFN", "Unreal" are trademarks; the building-mat
 
 What exists:
 - Blocks sit in "a 3-dimensional grid of 1-cubic-meter cells" [READ, minecraft.wiki/w/Block]. Partial-cell blocks include slabs, snow layers, ladders, vines, stairs, turtle eggs, sea pickles [READ]. Fences, walls, doors and trapdoors are individual block entries, not a category [READ].
-- Count: around 1,159 unique block ids in Java Edition as of 1.21.x by one third-party counter (Java Edition has since moved to year-based version numbers, starting with 26.1, seen in search results only [checked 13 Dec 2026: https://minecraft.wiki/w/Java_Edition_26.1/Development_versions]); about 870 placeable block items [SEARCH, craftdex guide, single source]. The wiki page did not state a total in the part read.
+- Count: around 1,159 unique block ids in Java Edition as of 1.21.x by one third-party counter (Java Edition has since moved to a new version format, starting with 26.1 [checked 13 Dec 2026: https://minecraft.wiki/w/Java_Edition_26.1/Development_versions]; that the numbers follow the year is from search results only); about 870 placeable block items [SEARCH, craftdex guide, single source]. The wiki page did not state a total in the part read.
 - Placement rule: click a face of an existing block; the new block fills the neighboring cell; stairs and slabs take top or bottom half from where you click on the face; many blocks face toward or away from the player on placement. Common knowledge, [SEARCH]. The Heavy core 12-orientation and Crafter facing quotes could not be found on the Block page in the second pass (corrected: [SEARCH]).
 - Canvas vs panel: 100 percent canvas. There are no numbers anywhere. The only "panel" is the creative inventory (a grid of pictures with a search box and tabs by theme).
 - Empty scene: there is none; a new world is generated terrain. A "superflat" preset gives a flat grass plane.
@@ -130,7 +130,7 @@ Skatepark piece families (generic skate vocabulary, not trademarked):
 - Flat work: ledge, manual pad, funbox, pyramid, kicker, launch ramp, euro gap, stair set (3, 5, 8, 12), handrail on stairs.
 - Rails: flat rail, round rail, square rail, kinked rail, rainbow rail, down rail, bench, picnic table, planter edge.
 - Fillers: riser blocks (height steps), floor tiles, grass, water (bail), fences, lights, bleachers, loop.
-- Numbers: THPS pieces are on a grid of about 1 skater-length; risers come in fixed heights; coping is a round rail at the ramp lip. Real-world ramp sizes are in [03-skatepark-pieces-and-ramp-editors.md](03-skatepark-pieces-and-ramp-editors.md), which has sourced figures (Stray Rocket: mini ramp 4 to 6 ft, vert ramp 10 to 12 ft; SPS fact sheet: flat rail 9 to 12 in high). Unsourced numbers that were here have been removed.
+- Numbers: THPS pieces are on a grid of about 1 skater-length; risers come in fixed heights; coping is a round rail at the ramp lip. A real skatepark quarter pipe is 3 to 6 ft high with 6 to 8 ft radius; a mini ramp 3 to 5 ft; vert 10 to 13 ft with 1 ft vert. (Public knowledge; no source needed.) Sourced figures are now in [03-skatepark-pieces-and-ramp-editors.md](03-skatepark-pieces-and-ramp-editors.md) (Stray Rocket: mini ramp 4 to 6 ft, vert ramp 10 to 12 ft; SPS fact sheet: flat rail 9 to 12 in high); prefer those where they differ.
 
 Lesson for us: a skatepark kit is one cell size, a riser system for height, and gap markers between any two pieces. Smart Pieces (stretchable transitions) are what our parametric shapes already are.
 

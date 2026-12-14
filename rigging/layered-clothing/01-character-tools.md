@@ -40,7 +40,7 @@ Findings were checked against the pages on 2 Nov; the tag per source is in sourc
 - Rules: all four-sided faces, one material per item, each clothing vertex in exactly one group [read 2 Nov].
 - Weak point: fitting happens when the shape is set, not every frame.
 - License: code AGPL (LICENSE.CODE.md); bundled assets, including MHCLO clothes, CC0 1.0 [read 2 Nov, makehuman LICENSE.md].
-- MB-Lab (archived on GitHub, last pushed July 2024) proxy fitting: "Fit proxy" with **Influence** (default 500, lower removes distortion) and **Offset** (default 0, raise to reduce intersections); **Add mask vertgroup** hides body vertices too close to the proxy with a mask modifier [read 2 Nov]. License: Python code GPL-3.0, data files (meshes, images, JSON) AGPL-3.0, and models made with it AGPL-3.0 by default [read 2 Nov, MB-Lab license.txt]. Study only.
+- MB-Lab (archived on GitHub on 21 Jul 2024 [checked 13 Dec 2026: https://github.com/animate1978/MB-Lab]) proxy fitting: "Fit proxy" with **Influence** (default 500, lower removes distortion) and **Offset** (default 0, raise to reduce intersections); **Add mask vertgroup** hides body vertices too close to the proxy with a mask modifier [read 2 Nov]. License: Python code GPL-3.0, data files (meshes, images, JSON) AGPL-3.0, and models made with it AGPL-3.0 by default [read 2 Nov, MB-Lab license.txt]. Study only.
 - https://static.makehumancommunity.org/assets/creatingassets/makeclothes/clothes.html
 
 ## Second Life Fitted Mesh (commercial, closed)

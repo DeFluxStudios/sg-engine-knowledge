@@ -21,7 +21,7 @@ Review of the pages in `forges/` and `mmobuilder/`, read as a Blender artist and
 | `mmobuilder/voxel-world-generators.md` | `simplex-noise.js` loaded at `asset-creator.html:491` | `:486`. Added that `libs/` has no such file, so the request fails | Same mix-up of the two copies; the missing file was checked by listing `libs/` |
 | `mmobuilder/voxel-world-generators.md` | Perlin noise at `genesis.js:30-82` | `:38-82` | Lines 30-37 are the end of the Genesis color themes. Perlin starts at 38 |
 | `mmobuilder/survey.md` | `commerceManager.js:156-165` | `:158-167` | The seller metadata object is at 158-167. The other pages already used that range |
-| Several | `latest/addons/rigging/rigify/index.html` (404) | The 4.1 manual page | Corrected 13 Dec 2026: Rigify did not become a separate extension. It stays a core add-on bundled with Blender, and the latest manual page exists and says so, so the old 404 was only a moved address. The 4.1 links still work [checked 13 Dec 2026: https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html, https://projects.blender.org/blender/blender/issues/121830] |
+| Several | `latest/addons/rigging/rigify/index.html` (404) | The 4.1 manual page | Corrected 13 Dec 2026: Rigify did not become a separate extension. It stays a core add-on bundled with Blender, and the latest manual page exists and says so. The 4.1 links still work [checked 13 Dec 2026: https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html, https://projects.blender.org/blender/blender/issues/121830] |
 | `forges/blender-materials-uv.md` | `latest/addons/import_export/scene_gltf2.html` (404) | The 4.1 manual page | Corrected 13 Dec 2026: the glTF page does exist at that address in the latest manual; the 4.1 link still works [checked 13 Dec 2026: https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html] |
 | Several | `latest/interface/controls/templates/operator_search.html` (404) | The 4.1 Menu Search page | The newer manual describes Menu Search under `interface/operators.html` |
 | `forges/workspace-without-bloat.md` | `latest/interface/keymap/introduction.html` (404) | `latest/interface/keymap/index.html` | Page moved |
@@ -49,7 +49,7 @@ Review of the pages in `forges/` and `mmobuilder/`, read as a Blender artist and
 ## Are the browser claims realistic?
 
 - Turning a pattern into a picture when saving, and making a tree from settings, are both realistic. Flora Forge already builds on the server with a queue (`FloraForgeService.js:37, 388`).
-- "The same seed gives the same bytes in the browser and on the server" is realistic only if both run the same module and nothing calls `Math.random` (see above). The roadmap's Block World test (`forge-roadmap.md:223`) is the right guard.
+- "The same seed gives the same bytes in the browser and on the server" is realistic only if both run the same module and nothing calls `Math.random` (see above). The roadmap's Block World test (`forge-roadmap.md:225`) is the right guard.
 
 ## Still uncertain
 

@@ -17,7 +17,7 @@ Evidence marks: **[checked]** = a primary source or the code confirms it. **[sea
 
 ## Items resolved on 30 Oct (were [unverified] in the report)
 
-- Chrome secure-page rule: Chrome had not enforced it as of Feb 2024; only warnings shipped (see `browser-gamepad-api.md`). Not re-checked after Feb 2024.
+- Chrome secure-page rule: Chrome had not enforced it as of Feb 2024; only warnings shipped (see `browser-gamepad-api.md`). A 13 Dec 2026 search found nothing newer than Feb 2024.
 - Firefox rumble: no `playEffect`; only the old `pulse` (Firefox 55+), per MDN compat data.
 - Electron WebHID grants: last for the WebContents lifetime only; saving them is the app's job.
 - Steamworks per-controller-type Steam Input opt-in exists (Application > Steam Input); the game then sees an Xbox controller.

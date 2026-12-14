@@ -2,7 +2,7 @@
 
 ## The fee
 - Steam Direct costs $100 per app. It is not refunded, but Valve pays it back once the app earns $1,000 in adjusted gross revenue. Only an Admin on the partner account can pay, and only the payer can use the app credit. [read 2 Nov] https://partner.steamgames.com/doc/gettingstarted/appfee
-- A demo is not a separate paid app: it is a demo-type app made from the base game in Steamworks. [recall; corrected 2 Nov: the Next Fest page does not describe demo apps, so confirm on Valve's demos page before relying on it] Still open: the Dec 8 Q&A was canceled with the February fest, so as of 13 Dec 2026 ask in a Steamworks support ticket or at the June 2027 fest Q&A (steam/OPEN-ITEMS.md).
+- A demo is not a separate paid app: it is a demo-type app made from the base game in Steamworks. [recall; corrected 2 Nov: the Next Fest page does not describe demo apps, so confirm on Valve's demos page before relying on it] Still open: the Dec 8 Q&A was postponed when the February fest was canceled (Valve promised an update early in 2027), so as of 13 Dec 2026 ask in a Steamworks support ticket or at the June 2027 fest Q&A (steam/OPEN-ITEMS.md).
 - Paying the $100 fee for a game is the studio owner's decision, not something to plan around in these notes.
 
 ## Two reviews
@@ -27,7 +27,7 @@ What this means for us [inference]: tick only what the build proves. If the over
 ## Coming Soon and release timing
 - The store page must be public as "Coming Soon" for at least 2 weeks before release, and the build must also pass review. [read 2 Nov] https://partner.steamgames.com/doc/store/coming_soon and https://partner.steamgames.com/doc/store/releasing
 - The "first game waits 30 days after the fee" rule is NOT on the fee page, the Coming Soon page or the releasing page [read 2 Nov, not found]. It stays [recall] (also in `docs/games/foxcraft2/steam/release-checklist.md`); ask Steamworks support before dating anything on it.
-- Superseded 5 Nov 2026: Valve's onboarding page gives a 21-day wait between paying the fee and release [checked 13 Dec 2026: https://partner.steamgames.com/doc/gettingstarted/onboarding]. Valve's Steam Direct page still said 30 days in a stored copy read the same day [https://partner.steamgames.com/steamdirect], so the two pages disagree; ask Steamworks support before dating anything on it.
+- Superseded 5 Nov 2026: Valve's onboarding page gives a 21-day wait between paying the fee and release [checked 13 Dec 2026: https://partner.steamgames.com/doc/gettingstarted/onboarding]. Valve's Steam Direct page still said 30 days in a stored copy read the same day [https://partner.steamgames.com/steamdirect], so Valve's pages, and stored copies of them, give both 21 and 30 days; ask Steamworks support before dating anything on it.
 - Out of date (13 Dec 2026): the February 2027 fest was canceled; the June 2027 fest's registration closes 25 April 2027 (see steam/store-assets-and-demo/README.md). Old plan: Next Fest needs the store page public before registration closes on 10 Jan 2027 (file 04), so the store page review must finish well before: submit by about 15 Dec 2026 to allow 7 business days plus holidays [inference].
 
 ## Uploading
