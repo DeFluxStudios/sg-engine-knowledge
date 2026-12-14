@@ -68,10 +68,12 @@ Written 8 Oct 2026. This covers the current techniques for ground you can dig in
 
 ## 2. Large terrain out to the horizon
 
+> The fuller notes on CDLOD, clipmaps, three.js ports, licenses and triangle budgets are in [world-creation/04-methods.md §8](world-creation/04-methods.md#8-big-terrain-in-the-browser) (added 13 Dec 2026). This table keeps one line per method.
+
 | Technique | What it gives | Reference | Browser feasibility |
 |---|---|---|---|
 | **Geometry clipmaps** | Rings of grids around the camera; each ring is twice as coarse as the one inside it. A fixed number of triangles shows any amount of land | [Losasso & Hoppe 2004](https://hhoppe.com/geomclipmap.pdf); [GPU Gems 2 ch. 2](https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry) | **Easy-medium.** It needs only a vertex shader that reads a height texture, so it works on WebGL2 today. **Best fit for SmokinGames** |
-| **CDLOD (quadtree)** | Splits the land into a tree of squares and picks detail by distance, blending smoothly so nothing pops | [Strugar, CDLOD paper and code](https://github.com/fstrugar/CDLOD) | **Easy-medium.** Works on WebGL2 with instanced patches |
+| **CDLOD (quadtree)** | Splits the land into a tree of squares and picks detail by distance, blending smoothly so nothing pops | Strugar 2010; paper, code and three.js ports linked in [04-methods §8](world-creation/04-methods.md#8-big-terrain-in-the-browser) | **Easy-medium.** Works on WebGL2 with instanced patches |
 | **Chunked LOD with skirts** | Pre-built tiles at several detail levels, with a short downward "skirt" that hides cracks | [Ulrich, Rendering Massive Terrains](https://tulrich.com/geekstuff/sig-notes.pdf) | **Easy**, but uses more memory than clipmaps |
 | **Virtual texturing** | Only the parts of a huge terrain texture that are visible get made or loaded, in small tiles at the right sharpness. Unreal's runtime version has the graphics card draw those tiles on demand and keep them | [Unreal Runtime Virtual Texturing](https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine) | **Hard** on WebGL2. Simpler: bake one low-detail color map for the far rings and blend near-ground materials only close up |
 | **Distant impostors / horizon ring** | Past a few kilometers, draw a cheap ring mesh or a painted strip of hills that fog blends into the sky | [Unreal World Partition HLOD](https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition---hierarchical-level-of-detail-in-unreal-engine) | **Easy.** This is what the current v104 "land to the horizon" plan already does |
@@ -96,11 +98,13 @@ Neither WebGL2 nor WebGPU has hardware tessellation, which is the graphics-card 
 
 ## 3. Erosion: making land look real
 
+> The fuller notes on droplet, pipe, thermal and stream-power erosion, with their code licenses and browser timings, are in [world-creation/04-methods.md §2](world-creation/04-methods.md#2-erosion) (added 13 Dec 2026). The papers and code are linked there, once each.
+
 | Technique | What it gives | Reference | Browser feasibility |
 |---|---|---|---|
-| **Hydraulic erosion (particles)** | Simulated raindrops carve valleys, gullies and fans of sediment | [Sebastian Lague, Hydraulic-Erosion](https://github.com/SebLague/Hydraulic-Erosion) | **Easy.** 100k drops on a 512-square map takes seconds in a Worker. Run it as a Studio "bake" button, not live |
-| **Grid (shallow-water) erosion on the GPU** | Faster, and also gives rivers and wet areas | [Mei et al. 2007](https://inria.hal.science/inria-00402079/document) | **Medium.** Fragment-shader ping-pong (two textures swapped each step) on WebGL2, or compute on WebGPU |
-| **Thermal erosion** | Loose rock slides down until slopes settle; gives scree and softens cliffs | [Jákó, Fast Hydraulic and Thermal Erosion on the GPU (2011)](https://www.old.cescg.org/CESCG-2011/papers/TUBudapest-Jako-Balazs.pdf). The Mei paper lists it only as future work | **Easy** |
+| **Hydraulic erosion (particles)** | Simulated raindrops carve valleys, gullies and fans of sediment | Sebastian Lague, Hydraulic-Erosion; see [04-methods §2](world-creation/04-methods.md#2-erosion) | **Easy.** 100k drops on a 512-square map takes seconds in a Worker. Run it as a Studio "bake" button, not live |
+| **Grid (shallow-water) erosion on the GPU** | Faster, and also gives rivers and wet areas | Mei et al. 2007; see [04-methods §2](world-creation/04-methods.md#2-erosion) | **Medium.** Fragment-shader ping-pong (two textures swapped each step) on WebGL2, or compute on WebGPU |
+| **Thermal erosion** | Loose rock slides down until slopes settle; gives scree and softens cliffs | Jákó, Fast Hydraulic and Thermal Erosion on the GPU (2011); see [04-methods §2](world-creation/04-methods.md#2-erosion). The Mei paper lists it only as future work | **Easy** |
 | **Erosion-like noise (no simulation)** | Fake erosion patterns built straight into the noise, cheap enough for endless terrain | [Inigo Quilez, noise derivatives](https://iquilezles.org/articles/morenoise/) | **Easy.** It could replace the current plain layered noise (`public/lib/sg-terrain-manager.js:6`) |
 
 The **Studio** version is a "Weather the land" button with strength and rain sliders. Its result is saved into the heightmap, so the server and published games read plain heights.

@@ -10,9 +10,9 @@ Every outside URL below was opened on 2 Nov 2026. [read 2 Nov] means the page wa
 | Surge XT listing | https://absinthe.tuxfamily.org/sdtraces/BottinHTML/LightsOn_files/Surge_XT-16026.html | [read 2 Nov] | features: 2 scenes, 3 oscillators per scene, 12 oscillator kinds, FM2/FM3, String (two filtered waveguides), 2 filter units per scene, 12 LFOs per scene, step sequencer, MSEG |
 | Vital site | https://vital.audio/ | [read 2 Nov] | product; text to wavetable 5 a day free; the page does not list effects |
 | Vital source fork | https://github.com/soulusions/vital | [read 2 Nov] | GPL-3.0; a fork of mtytel/vital (not a plain mirror); bundled presets may not be redistributed; "Vital", "Vital Audio", "Tytel", "Matt Tytel" are trademarks; builds may not connect to vital.audio services; licensing@vital.audio for closed use |
-| Bosca Ceoil Blue | https://github.com/yurisizov/boscaceoil-blue | [read 2 Nov] | MIT; its README names the original's license as BSD-2-Clause-Views |
+| Bosca Ceoil Blue | https://github.com/yurisizov/boscaceoil-blue | [read 2 Nov] | MIT; its README names the original's license as BSD-2-Clause-Views; current release 3.1.2-stable [checked 13 Dec 2026] |
 | Bosca Ceoil Blue 3.1 devlog | https://yurisizov.itch.io/boscaceoil-blue/devlog/871748/a-box-full-of-improvements-bosca-ceoil-blue-31 | [read 2 Nov] | - |
-| Bosca Ceoil original | https://github.com/TerryCavanagh/boscaceoil | [read 2 Nov] | No LICENSE file at the repo root and no license line in its README; the BSD-2-Clause-Views name comes from the Blue README only |
+| Bosca Ceoil original | https://github.com/TerryCavanagh/boscaceoil | [read 2 Nov] | No LICENSE file at the repo root and no license line in its README; the BSD-2-Clause-Views name comes from the Blue README only; archived, last push 11 Jul 2024 [checked 13 Dec 2026] |
 | LMMS | https://en.wikipedia.org/wiki/LMMS | [read 2 Nov] | GPL-2.0-or-later |
 | Furnace LICENSE file | https://github.com/tildearrow/furnace/blob/master/LICENSE | [read 2 Nov] | GPL-2.0-or-later; builds with ASIO become GPL-3 |
 | OpenMPT LICENSE file | https://github.com/OpenMPT/openmpt/blob/master/LICENSE | [read 2 Nov] | BSD-3-Clause |
@@ -43,10 +43,10 @@ Every outside URL below was opened on 2 Nov 2026. [read 2 Nov] means the page wa
 | Euclidean rhythms | https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf | [read 2 Nov] | Toussaint, "The Euclidean Algorithm Generates Traditional Musical Rhythms"; tresillo and Bjorklund confirmed |
 | Deep rhythms | https://erikdemaine.org/papers/DeepRhythms_CGTA/ | [read 2 Nov] | Demaine et al., "The Distance Geometry of Music", CGTA 42(5), 2009 |
 | Euclidean (arXiv) | https://ar5iv.labs.arxiv.org/html/2206.12421 | [read 2 Nov] | Morrill, "On The Euclidean Algorithm: Rhythm Without Recursion" (non-recursive, Bresenham-style) |
-| renderSizeHint | https://groups.google.com/a/chromium.org/g/blink-dev/c/i4c1unRSmcE | [read 2 Nov] | Intent to Ship, Chromium 153 planned; "hardware" returns 128 in Chromium; a hint that may not be honored |
+| renderSizeHint | https://groups.google.com/a/chromium.org/g/blink-dev/c/i4c1unRSmcE | [read 2 Nov; checked 13 Dec 2026] | Intent to Ship for Chromium 153, approved 27-29 July 2026 (MDN still marks `renderQuantumSize` experimental: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/renderQuantumSize); "hardware" returns 128 in Chromium; a hint that may not be honored |
 | AudioWorklet tuning | https://cprimozic.net/blog/webaudio-audioworklet-optimization/ | [read 2 Nov] | about AudioParam count only (34 per node clicked; 6 fixed it) |
 | Worklet node docs | https://docs.swmansion.com/react-native-audio-api/docs/next/worklets/worklet-processing-node | [read 2 Nov] | 128-frame render quantum |
 
 Patents named in this folder (legal check before shipping anything that depends on them):
-- Karplus-Strong: US 4,649,783 (granted 1987) and US 4,622,877 (1986). By the 17-year term of that era both should have run out by about 2004 [I]. Legal check: confirm expiry before calling it free.
+- Karplus-Strong: US 4,649,783 (granted 1987) and US 4,622,877 (1986). By the 17-year term of that era both should have run out by about 2004 [I]. Legal check: confirm expiry before calling it free. Result: Google Patents lists US4649783 as expired, with an anticipated expiration of 17 Mar 2004; Google labels that status an assumption, not a legal conclusion [checked 13 Dec 2026: https://patents.google.com/patent/US4649783]. US 4,622,877 was not rechecked.
 - FM synthesis (Chowning): expired 1995 [recall]. Legal check: confirm.

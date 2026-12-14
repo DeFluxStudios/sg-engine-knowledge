@@ -6,8 +6,8 @@ Every link was opened again on 2 Nov 2026. "read 2 Nov" means the page opened an
 |---|---|---|---|
 | https://partner.steamgames.com/doc/gettingstarted/appfee | read 2 Nov | - | No 30-day wait on this page |
 | https://partner.steamgames.com/doc/store/review_process | read 2 Nov | - | 7 business days is for store page before live date and for builds |
-| https://partner.steamgames.com/doc/features/cloud | read 2 Nov | - | Root names corrected (WinAppDataLocal, LinuxHome, SteamCloudDocuments) |
-| https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 | read 2 Nov | - | Does not describe demo-type apps |
+| https://partner.steamgames.com/doc/features/cloud | read 2 Nov | - | Root names: WinAppDataLocal, WinAppDataRoaming, LinuxXdgDataHome, LinuxHome, MacAppSupport, SteamCloudDocuments [checked 13 Dec 2026 from a stored copy] |
+| https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 | read 2 Nov | - | Does not describe demo-type apps. Out of date: this fest was canceled about 1 Dec 2026 [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/] |
 | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/tips | read 2 Nov | - | Corrected: no "3 weeks" figure; press list goes out 10 days before |
 | https://partner.steamgames.com/doc/features/achievements | read 2 Nov | - | No icon size, no stat-threshold unlocks on this page |
 | https://partner.steamgames.com/doc/store/coming_soon | read 2 Nov | - | At least 2 weeks Coming Soon confirmed |

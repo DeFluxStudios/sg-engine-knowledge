@@ -18,7 +18,7 @@ Deck Verified needs full controller play by default with matching button glyphs,
 
 ## Recommendation
 
-Aim for Verified, and accept Playable for the Next Fest demo if glyphs slip. Reasons, from Valve's checklist ([Deck compatibility review](https://partner.steamgames.com/doc/steamdeck/compat), read 2026-11-04):
+Aim for Verified, and accept Playable for the Next Fest demo if glyphs slip (the February 2027 fest was canceled; the next is 14-21 June 2027 [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/]). Reasons, from Valve's checklist ([Deck compatibility review](https://partner.steamgames.com/doc/steamdeck/compat), read 2026-11-04):
 
 - **Controls:** the default setup must reach all content. Players must not change settings to turn on the controller.
 - **Glyphs:** must match the active device. No mouse/keyboard glyphs while a controller is in use. Valve "strongly recommends" the Steam Input API for this. The browser Gamepad API (the web standard for reading controllers) cannot tell a Deck from an Xbox pad by itself (Valve: Steam Input shows pads as Xbox controllers; see ../steam-input-webview2/README.md). So plan to call Steam Input, or show generic glyphs and risk Playable.
@@ -57,7 +57,7 @@ Aim for Verified, and accept Playable for the Next Fest demo if glyphs slip. Rea
 
 ## Container test results (5 Nov 2026)
 
-In a throwaway Linux container with software graphics (two runs, 4 Nov 2026), our native WebKitGTK Linux shell drew the level with 12/12 models. Our Windows shell under Wine and GE-Proton never drew, even with WebView2 installed under Wine. Electron did not get a fair run. All 22 sound files decode; 5 sounds are missing from the offline bundle. Limits: no GPU, not a Deck. Open: what the WebKitGTK LGPL license requires of us. Details: [deck-linux-tests](../deck-linux-tests/README.md).
+In a throwaway Linux container with software graphics (two runs, 4 Nov 2026), our native WebKitGTK Linux shell drew the level with 12/12 models. Our Windows shell under Wine and GE-Proton never drew, even with WebView2 installed under Wine. Electron did not get a fair run. All 22 sound files decode; the 5 sounds once missing from the offline bundle were added by 6 Dec 2026 (see deck-linux-tests and our-shell-tests). Limits: no GPU, not a Deck. Open: what the WebKitGTK LGPL license requires of us. Details: [deck-linux-tests](../deck-linux-tests/README.md).
 
 ## Sources
 

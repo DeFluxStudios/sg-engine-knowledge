@@ -2,6 +2,8 @@
 
 *Written 8 October 2026. Unreal versions covered: 5.6 (June 2025) and 5.7 (November 2025), with a note on 5.8 where its release notes change the picture.*
 
+*Update, 13 Dec 2026: UE 5.8 shipped on 17 Jun 2026, and UE 5.9 shipped on 10 Dec 2026 with an experimental web export (WebAssembly and WebGPU; it needs a source build and a C++ project) and an experimental import for Gaussian splats [checked 13 Dec 2026: https://forums.unrealengine.com/t/unreal-engine-5-8-released/2729274, https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274]. So the "Browser?" lines below compare against an Unreal that now has its own early path to the web. The "SmokinGames today" lines are the 8 Oct measurement at v106; where a later engine page shows a change, the line says so.*
+
 ## How to read this
 
 - **What it does**: the feature in plain words, for a game maker.
@@ -91,7 +93,7 @@ Main outside sources: [UE 5.6 launch post](https://www.unrealengine.com/news/unr
 
 ### Control Rig
 - **What it does**: rigs and animates in the editor and corrects animation during play with *IK* (inverse kinematics: place the hand and the arm follows), for feet on slopes and hands on ledges ([Control Rig docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-in-unreal-engine)).
-- **SmokinGames today**: no IK, no root motion, no animation events (`docs/design/2026-09-29-unity-parity.md:107`).
+- **SmokinGames today**: no IK, no root motion, no animation events (`docs/design/2026-09-29-unity-parity.md:107`). By 6 Dec (v203) foot IK exists for two and four legs, and sounds and story events can be set on a clip; root motion was not checked again (smokingames/engine-today.md:111).
 - **Browser?**: Yes. three.js ships `CCDIKSolver`; two-bone foot IK is a few hundred lines.
 - **Effort**: M for foot and look-at IK; L for an editor rig.
 
@@ -104,7 +106,7 @@ Main outside sources: [UE 5.6 launch post](https://www.unrealengine.com/news/unr
 
 ### Sequencer
 - **What it does**: a timeline editor for cutscenes: cameras, animation, sound, lights and events on tracks ([Sequencer docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematics-and-movie-making-in-unreal-engine)).
-- **SmokinGames today**: none found; flow screens are a list where "next" is the next index (`docs/design/2026-09-29-unity-parity.md:116`).
+- **SmokinGames today**: none found on 8 Oct; flow screens are a list where "next" is the next index (`docs/design/2026-09-29-unity-parity.md:116`). Camera shots and sequences with story actions, letterbox and skip came in v115, and flow exits in v121 (roadmap/ranked.md, status of 11 Oct).
 - **Browser?**: Yes; keyframes on tracks driving existing objects.
 - **Effort**: M-L. Central to the storyline replan.
 
@@ -140,7 +142,7 @@ Main outside sources: [UE 5.6 launch post](https://www.unrealengine.com/news/unr
 
 ### MetaSounds
 - **What it does**: a node graph for sounds that react to play: engine pitch from speed, footsteps by surface ([MetaSounds docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine)).
-- **SmokinGames today**: a positional sound function exists (`sgPlaySFX3D`, `public/lib/sg-audio-manager.js:287`) but nothing calls it or moves the listener, so in practice there is none; no reverb or filters. (The parity doc's "none" at `docs/design/2026-09-29-unity-parity.md:99` missed the function.)
+- **SmokinGames today**: a positional sound function exists (`sgPlaySFX3D`, `public/lib/sg-audio-manager.js:287`) but nothing calls it or moves the listener, so in practice there is none; no reverb or filters. (The parity doc's "none" at `docs/design/2026-09-29-unity-parity.md:99` missed the function.) That was the 8 Oct state: since v122 a model's Sounds card holds sounds that fade with distance, the listener follows the camera, and four volume groups and echo rooms exist (smokingames/engine-today.md:133-135).
 - **Browser?**: Yes; the Web Audio API has all the pieces and three.js has `PositionalAudio`.
 - **Effort**: S for positional audio and reverb; M for a sound graph.
 
@@ -164,13 +166,13 @@ Ranked by value to a browser game maker against effort, with the storyline repla
 
 | # | Gap | Unreal feature | Why it matters | Effort |
 |---|---|---|---|---|
-| 1 | Conditions in dialogue, and quests (variables and shared conditions built in v106) | StateTree | Dialogue lines and choices still cannot react to the player | S-M |
-| 2 | Cutscene timeline | Sequencer | No way to stage a story moment | M-L |
+| 1 | ~~Conditions in dialogue, and quests~~ (variables and shared conditions built in v106; quests in v120; dialogue conditions by v203) | StateTree | Was: dialogue lines and choices could not react to the player | S-M |
+| 2 | ~~Cutscene timeline~~ (camera shots and sequences, v115) | Sequencer | Was: no way to stage a story moment | M-L |
 | 3 | World states switched by story | Data Layers | "After the bridge falls" with no second map | S-M |
-| 4 | Positional audio wired up, and reverb | MetaSounds (basic) | The function exists but is never called; cheap, large gain in feel | S |
+| 4 | ~~Positional audio wired up, and reverb~~ (v122) | MetaSounds (basic) | Was: the function existed but was never called | S |
 | 5 | Convex hulls, capsule controller with step-up, server physics | Chaos (via Rapier or Jolt) | Fixes walking; gives the server real physics | L |
 | 6 | Rule-based placement with splines and volumes | PCG | Builds on the existing lead in world-building | M-L |
-| 7 | Foot and look-at IK, animation events | Control Rig | No floating on slopes; footstep sounds | M |
+| 7 | Foot and look-at IK, animation events (foot IK and clip events exist by v203; look-at not checked) | Control Rig | No floating on slopes; footstep sounds | M |
 | 8 | Places characters can use | Smart Objects | Living towns for little authoring | M |
 | 9 | Visual scripting for triggers | Blueprints | Non-coders build event triggers in the Studio | L |
 | 10 | Rivers, FFT ocean, floating objects | Water plugin | The realistic ocean waves the owner asked about | M-L |

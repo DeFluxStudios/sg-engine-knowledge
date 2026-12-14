@@ -18,7 +18,7 @@ A few words used throughout:
 | Collision | Boxes only | Partly: `docs/master_thesis/master_thesis.md:286` says axis-aligned box overlap only, but the physics manager also makes spheres (`public/lib/sg-physics-manager.js:96`, `:287`) and terrain is a cannon heightfield (`public/lib/sg-terrain-manager.js:2963`) |
 | Pathfinding | A per-zone grid with A* search (a standard shortest-path search), 0.6 m clearance, a budget of 20000 nodes per search. The only obstacles are blocker boxes and the zone edge. | Confirmed, lines corrected: class at `packages/game-server/navgrid.js:26`, `findPath(..., maxNodes = 20000)` at `:122`, A* loop `:122-138`; the 0.6 m clearance is set by the caller, `packages/game-server/game-server.js:229-231` (`radius: 0.6`, 1 m cells) |
 | Known gap | "Not a navmesh: only blocker boxes and the boundary are obstacles" | Confirmed: `docs/design/2026-09-29-unity-parity.md:157` |
-| Release pinning | Each engine version has its own release folder | Confirmed: `packages/game-server/releases/v106/` (latest; v103 also exists) and the browser copies in `public/lib/releases/v106/` |
+| Release pinning | Each engine version has its own release folder | Confirmed: one folder per engine version, such as `packages/game-server/releases/v106/` (the latest on 8 Oct; later releases such as v203 and v210 exist by Dec 2026) and the browser copies in `public/lib/releases/v106/` |
 
 ## 2. Physics engines compared
 
@@ -31,7 +31,7 @@ Figures are from the npm registry (`dist.unpackedSize`) and the jsDelivr file li
 | `@dimforge/rapier3d` 0.21.0 (25 Sep 2026) | Apache-2.0 | 5.0 MB | `rapier_wasm3d_bg.wasm` 3.08 MB + 0.34 MB JS glue |
 | `@dimforge/rapier3d-simd` 0.21.0 | Apache-2.0 | 5.2 MB | `rapier_wasm3d_bg.wasm` 3.29 MB |
 | `@dimforge/rapier3d-compat` 0.21.0 | Apache-2.0 | 15.0 MB | `rapier.mjs` 4.34 MB (WASM inlined) |
-| `jolt-physics` 1.1.0 (11 Jul 2026) | MIT | 46.4 MB (seven builds) | `jolt-physics.wasm.wasm` 2.02 MB + 0.96 MB JS; multithreaded build 2.48 MB WASM; `wasm-compat` single file 3.22 MB |
+| `jolt-physics` 1.1.0 (11 Jul 2026; now 1.1.2, still MIT, 13 Dec 2026) | MIT | 46.4 MB (seven builds) | `jolt-physics.wasm.wasm` 2.02 MB + 0.96 MB JS; multithreaded build 2.48 MB WASM; `wasm-compat` single file 3.22 MB |
 | `cannon-es` 0.20.0 (12 Aug 2022) | MIT | 0.77 MB | `cannon-es.js` 0.35 MB, no WASM |
 | `@recast-navigation/wasm` 0.43.1 (7 Apr 2026) | MIT (Recast itself: zlib) | 2.0 MB | `recast-navigation.wasm.wasm` 0.34 MB + 0.56 MB JS; compat single file 1.01 MB |
 
@@ -121,7 +121,7 @@ Recast builds navmeshes and Detour queries them; Unreal and Godot both use them 
 - Confirmed: grid and A* with 20000 budget (`navgrid.js:26`, `:122`); 0.6 m clearance is at `game-server.js:229-231`, not `navgrid.js:106`.
 - Partly: NPC path modes are at `game-server.js:273-284`, roam target at `:235`.
 - Confirmed: `docs/design/2026-09-29-unity-parity.md:157`.
-- Confirmed: per-version folders, latest `packages/game-server/releases/v106/`, `public/lib/releases/v106/`.
+- Confirmed: per-version folders, such as `packages/game-server/releases/v106/` and `public/lib/releases/v106/` (latest on 8 Oct; newer ones exist since).
 - Wrong: the controller is not ray-cast based. It lives in `public/lib/sg-player-controller.js`, snaps to terrain height and platform tops (`:1223`, `:1230`), with gravity, jump and swim (`:1110-1119`, `:1270-1285`).
 - In-house benchmark (Rapier SIMD / Jolt / cannon-es, Node + Chrome + Safari, named hardware).
 - Jolt npm build determinism between Node and browsers (hash test), if Jolt stays an option.

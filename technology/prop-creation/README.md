@@ -2,6 +2,8 @@
 
 Research pass of 2 Nov 2026 for the SmokinGames Prop Creator. Five topics, each in its own file, each written against the creator as it stood that day (`public/creators/prop/`, `public/lib/sg-prop-shapes.js`, `public/lib/sg-prop-starters.js`, `docs/design/2026-10-30-prop-creator-plan.md`: 20 shape kinds, 20 starter items, snap points, quick coat, breaks, Shared library). Every file went through a second verification pass the same day; each claim is marked as read on the source page, seen only in a search summary, or unverified.
 
+That 2 Nov baseline is out of date: later files record more shapes and features, such as Pastry Loaf and Cake, Curtain, Container, joints that swing or open, and blocking by parts (see [real-world-sizes.md](real-world-sizes.md) and [props-that-block-by-parts.md](props-that-block-by-parts.md)).
+
 The plan that uses this research is `docs/design/2026-11-02-prop-creator-plan.md` in the SmokinGames tree.
 
 ## Files
@@ -26,6 +28,15 @@ The plan that uses this research is `docs/design/2026-11-02-prop-creator-plan.md
 5. Parametric pieces beat fixed catalogs: three smart skatepark kinds replace a 651-piece menu; 25 building roles with sizes as fields replace a 200-card kit.
 6. Procedural sources we may rebuild are MIT, BSD or public maths. Blender add-ons (GPL) and unlicensed repos are feature lists only; no code was read.
 7. Trademarks never to appear in our UI, kit names or store text: Roblox, Fortnite, UEFN, Unreal, Minecraft, The Sims, Dreams, Townscaper, Tiny Glade, Tony Hawk, Pro Skater, Activision, Neversoft, ProBuilder, POLYGON, skate. We say skatepark pieces, building kit, block kit.
+
+## Defaults the files still disagree on (open, 13 Dec 2026)
+
+These are design choices with no single right answer, so they are listed here for the owner to settle rather than picked:
+
+- Skatepark grid: 0.3 m with a 0.1 m fine grid ([modular-building-kits.md](modular-building-kits.md) section 10), or keep 0.01 m ([03-skatepark-pieces-and-ramp-editors.md](03-skatepark-pieces-and-ramp-editors.md) section 3).
+- Turn step and keys: R turns 90 degrees (modular-building-kits.md), an Angle snap of 15 degrees (03), or Shift for 45 degrees with G, R and S as tool keys ([04-machinery-vehicles-mechanisms.md](04-machinery-vehicles-mechanisms.md)). So "R" means "turn 90 degrees" in one file and "Turn tool" in another.
+- The ramp shape's name and fields: "Transition profile" (modular-building-kits.md), "Transition" (03) or "Ramp face" ([05-open-generators-and-libraries.md](05-open-generators-and-libraries.md)).
+- Quarter-pipe height as a share of radius: 50 percent (modular-building-kits.md: 0.9 m high, 1.8 m radius), 75 percent (03), or about 37 percent (05: 2.4 m radius for a 0.9 m ramp). Wikipedia's range is 50 to 75 percent, with low ramps sometimes below 50 (cited in 03).
 
 ## Owner rules every recommendation follows
 

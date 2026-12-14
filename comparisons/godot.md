@@ -1,6 +1,6 @@
 # Godot 4.x compared with SmokinGames
 
-Written 8 October 2026. Godot versions covered: 4.4 (March 2025), 4.5 (September 2025), 4.6 (January 2026). Outside claims carry a link. SmokinGames claims carry file:line, with paths relative to the SmokinGames repository root.
+Written 8 October 2026. Godot versions covered: 4.4 (March 2025), 4.5 (September 2025), 4.6 (January 2026). Not covered below: Godot 4.7 (about 23 Jun 2026: HDR output, AreaLight3D, a VirtualJoystick node, and the new Asset Store replacing the Asset Library; 4.7.2 on 18 Aug 2026) and Godot 4.8 (about 11 Dec 2026: built-in 3D trails, experimental texture streaming in the Forward+ and Mobile renderers only, and decals in the Compatibility renderer, which web export uses) [checked 13 Dec 2026: https://godotengine.org/releases/4.7/, https://godotengine.org/article/maintenance-release-godot-4-7-2/, https://www.gamingonlinux.com/2026/12/godot-4-8-is-out-with-built-in-3d-trails-and-texture-streaming-to-save-vram/]. Outside claims carry a link. SmokinGames claims carry file:line, with paths relative to the SmokinGames repository root.
 
 Godot is a free, MIT-licensed engine built by its community. What SmokinGames can learn from it is less about rendering and more about **how a game is put together**. Everything is a tree of nodes, any tree can be saved and reused, and parts talk to each other through named messages called "signals". The dialogue and quest gap the owner wants to replan is exactly where Godot's plugins are strongest.
 
@@ -16,6 +16,8 @@ Godot is a free, MIT-licensed engine built by its community. What SmokinGames ca
 | Particles | `THREE.Points` emitters updated on the CPU | `public/lib/sg-particle-manager.js:6`, `:197` |
 | Story state | Since v106: declared story variables (player, world or object scope), one condition shape, one action list and eight events, in one rules file run by browser and server | `public/lib/sg-story-rules.js:1-27`, `:39-87` |
 | Baked light | Behind: no lightmaps or probes | `docs/design/2026-09-29-unity-parity.md:44` |
+
+**Status note (13 Dec 2026).** The table above is the 8 Oct measurement at v106. Since then, per [ranked.md](../roadmap/ranked.md) (status of 11 Oct) and [engine-today.md](../smokingames/engine-today.md) (lines marked [6 Dec], v203): dialogue lines and choices have Only if conditions that the server enforces; trigger volumes and When / If / Do triggers came in v118; quests with numbered stages, a quest log and a goal tracker in v120; a dialogue graph view and flow exits in v121. Gaps 1 to 3 in the ranked list below are marked to match.
 
 ---
 
@@ -151,7 +153,7 @@ Godot is a free, MIT-licensed engine built by its community. What SmokinGames ca
 
 ## 14. Editor plugins and the Asset Library
 
-**What Godot gives.** Any folder under `addons/` can add editor panels, inspectors, gizmos (handles you drag in the viewport) and new node kinds. The Asset Library and the newer Asset Store share them; the Asset Store is meant to replace the Asset Library. [Docs: Making plugins](https://docs.godotengine.org/en/stable/tutorials/plugins/editor/making_plugins.html), [Asset Store](https://store.godotengine.org/), [Asset Store announcement](https://godotengine.org/article/introducing-the-godot-asset-store/)
+**What Godot gives.** Any folder under `addons/` can add editor panels, inspectors, gizmos (handles you drag in the viewport) and new node kinds. The Asset Library and the newer Asset Store share them; the Asset Store was meant to replace the Asset Library, and in Godot 4.7 it did [checked 13 Dec 2026: https://godotengine.org/releases/4.7/]. [Docs: Making plugins](https://docs.godotengine.org/en/stable/tutorials/plugins/editor/making_plugins.html), [Asset Store](https://store.godotengine.org/), [Asset Store announcement](https://godotengine.org/article/introducing-the-godot-asset-store/)
 **SmokinGames.** The Studio is one large file (`src/views/developer/studio.html`) with no way for plugins to hook in.
 **Feasibility.** Full.
 **Effort.** Large to do safely: plugins need sandboxing and versions pinned to engine releases.
@@ -169,7 +171,7 @@ Two parts carry over to SmokinGames: a public changelog for each release, and th
 | Plugin | What it gives | Link |
 |---|---|---|
 | **Dialogic 2** | A visual timeline editor. Characters with portraits and moods, text events, choices, conditions, variables, signals out to the game, styles and layouts, text effects, voice lines, save and load. Still in alpha on Godot 4: the latest release is 2.0-alpha-20 (July 2026), and it needs Godot 4.5 or later. | [github.com/dialogic-godot/dialogic](https://github.com/dialogic-godot/dialogic) |
-| **Dialogue Manager** (Nathan Hoad) | Dialogue written in a short, script-like text file. `if`/`elif` conditions, `set` lines that change values, calls into game code, random lines, translations (CSV/PO) and a test-run button. It keeps no state of its own: the game owns the variables. Version 4 targets Godot 4.6+. | [github.com/nathanhoad/godot_dialogue_manager](https://github.com/nathanhoad/godot_dialogue_manager) |
+| **Dialogue Manager** (Nathan Hoad) | Dialogue written in a short, script-like text file. `if`/`elif` conditions, `set` lines that change values, calls into game code, random lines, translations (CSV/PO) and a test-run button. It keeps no state of its own: the game owns the variables. Version 4 targets Godot 4.6+ per its README, but the v4.0.0 to v4.1.0 releases are titled "for Godot 4.7" [checked 13 Dec 2026: https://github.com/nathanhoad/godot_dialogue_manager/releases/tag/v4.0.0]. | [github.com/nathanhoad/godot_dialogue_manager](https://github.com/nathanhoad/godot_dialogue_manager) |
 | **Questify** | A graph-based quest editor and manager for Godot 4. Each quest is a graph from a Start node to an End node, run by a singleton that sends signals as it goes. Also works from C#. Lightly maintained (last commit March 2026). | [github.com/TheWalruzz/godot-questify](https://github.com/TheWalruzz/godot-questify) |
 | **QuestSystem** | A small quest addon where each quest is a resource, driven through a singleton you can extend. Custom quest types, saving, and CSV/POT translation. Version 2 needs Godot 4.4+; version 1 covers 4.0-4.3. Maintained (2.0.2, August 2026). | [github.com/shomykohai/quest-system](https://github.com/shomykohai/quest-system) |
 | **Other quest plugins** | More are listed under a "quest" search in the Asset Library. | [Asset Library: quest](https://godotengine.org/asset-library/asset?filter=quest) |
@@ -180,7 +182,7 @@ Two parts carry over to SmokinGames: a public changelog for each release, and th
 3. Dialogue can **send events** that a quest listens for.
 4. Translation by key from day one.
 
-SmokinGames has objectives and dialogue on the server (`packages/game-server/dialogue.js`, `packages/game-server/objectives.js`). Since v106 they share story variables, conditions and actions through one rules file (`packages/game-server/story-rules.js`, a byte copy of `public/lib/sg-story-rules.js`): an objective can complete on a condition, and a dialogue choice can run actions. Dialogue lines and choices still cannot check a condition, and there is no quest graph.
+SmokinGames has objectives and dialogue on the server (`packages/game-server/dialogue.js`, `packages/game-server/objectives.js`). Since v106 they share story variables, conditions and actions through one rules file (`packages/game-server/story-rules.js`, a byte copy of `public/lib/sg-story-rules.js`): an objective can complete on a condition, and a dialogue choice can run actions. At v106 dialogue lines and choices could not check a condition, and there was no quest graph. By v203 lines and choices have Only if conditions, and quests with numbered stages came in v120 (see the status note at the top).
 
 **Browser feasibility.** Full. The server already runs dialogue and objectives, so conditions belong there too.
 **Effort.** Medium-large: 4-6 weeks for variables, conditions, events, a quest graph and the Studio panels.
@@ -191,9 +193,9 @@ SmokinGames has objectives and dialogue on the server (`packages/game-server/dia
 
 | Rank | Gap | Why it matters | Effort |
 |---|---|---|---|
-| 1 | ~~Shared game variables~~ (built in v106), with conditions in dialogue (still open) | Gives characters memory, and makes branching stories and quests possible | Small (what is left) |
-| 2 | Signals: clickable "when X, then Y" wiring in the Studio | The event-trigger UI the owner asked for | Medium |
-| 3 | Quest graph (steps, branches, rewards) built on the existing objectives | Story goals beyond a flat list | Medium |
+| 1 | ~~Shared game variables~~ (built in v106), ~~with conditions in dialogue~~ (built by v203) | Gives characters memory, and makes branching stories and quests possible | Small (what is left) |
+| 2 | ~~Signals: clickable "when X, then Y" wiring in the Studio~~ (Triggers card, v118) | The event-trigger UI the owner asked for | Medium |
+| 3 | Quest graph (steps, branches, rewards) built on the existing objectives (numbered stages with On complete and On fail came in v120; whether branches are drawn as a graph is not recorded) | Story goals beyond a flat list | Medium |
 | 4 | Dialogue as a text script with a test-run button (Dialogue Manager style) | Typing scripts is much faster for writers than filling in forms | Medium |
 | 5 | Localisation by key | Cheap now, costly later; needed by 1 and 4 | Small-medium |
 | 6 | Reusable groups with per-copy changes (scene instancing) | Build once, place many times; less copying | Large |

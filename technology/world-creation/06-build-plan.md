@@ -70,4 +70,4 @@ Marching cubes is World Creator plan Step 3. Keep it after steps 1-9 so heightfi
 ## 12. Variant layers (later)
 Seasons or before/after versions of one level (Unreal Data Layers): a layer toggle on props and ground rules.
 
-License checks done 2 Nov: every code source in `04-methods.md` now has its exact license; terrainHydrology has none, so Step 6 uses the Génevaux paper only. Legal check: the 3D simplex patent expiry, before any step ships simplex noise. The World Creator Step 10 gravity blocker is cleared (`sgGravityAt`, `sg-scene-manager.js:2493`, committed and in v151).
+License checks done 2 Nov: every code source in `04-methods.md` now has its exact license; terrainHydrology has none, so Step 6 uses the Génevaux paper only. Legal check: the 3D simplex patent expiry, before any step ships simplex noise. Google Patents lists it as expired (anticipated 8 Jan 2022), which it labels an assumption, not a legal conclusion [checked 13 Dec 2026: https://patents.google.com/patent/US6867776]. The World Creator Step 10 gravity blocker is cleared (`sgGravityAt`, `sg-scene-manager.js:2493`, committed and in v151).

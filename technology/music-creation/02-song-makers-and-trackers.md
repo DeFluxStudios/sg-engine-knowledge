@@ -1,8 +1,8 @@
 # Song makers and trackers
 
 ## Bosca Ceoil and Bosca Ceoil Blue
-- License: Blue (a Godot rebuild) is MIT [read 2 Nov]. Correction: the original's repo has no LICENSE file at its root and its README states no license; only the Blue README names the original as BSD-2-Clause-Views [read 2 Nov]. The SiON claim was not found. Permissive either way, but our rule is still to write our own.
-- Blue opens and edits original .ceol files and promises to convert older songs forward [read 2 Nov]. Version 3.1 added a browser version (not Safari), better screen scaling and new shortcuts; the interactive tutorial already existed, and 3.1 added online documentation [read 2 Nov] (itch.io devlog; corrected).
+- License: Blue (a Godot rebuild) is MIT [read 2 Nov]. Correction: the original's repo has no LICENSE file at its root and its README states no license; only the Blue README names the original as BSD-2-Clause-Views [read 2 Nov]. The SiON claim was not found. Permissive either way, but our rule is still to write our own. The original repo (TerryCavanagh/boscaceoil) is now archived, read-only, with its last push on 11 Jul 2024 [checked 13 Dec 2026: https://github.com/TerryCavanagh/boscaceoil].
+- Blue opens and edits original .ceol files and promises to convert older songs forward [read 2 Nov]. Version 3.1 added a browser version (not Safari), better screen scaling and new shortcuts; the interactive tutorial already existed, and 3.1 added online documentation [read 2 Nov] (itch.io devlog; corrected). The current release is 3.1.2-stable [checked 13 Dec 2026: https://github.com/yurisizov/boscaceoil-blue].
 - What the user sees: a grid of short patterns, one per instrument, 16 steps by default; an arrangement grid that places patterns along the song; simple instrument choices; a per-pattern key and scale lock, so no wrong note can be placed [recall].
 - Weak points: few sounds, little effect control, nothing game-linked.
 - Why it matters: the closest model for a Studio default. A working song in minutes.

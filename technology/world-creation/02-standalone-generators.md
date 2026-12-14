@@ -5,11 +5,11 @@ All commercial; studied from docs and forums only, nothing bought. All [S].
 | Tool | License and price | Strength | Weak point |
 |---|---|---|---|
 | World Machine | Free non-commercial version; paid licenses | Node graph; erosion "devices"; selectors (masks by height or slope); famous erosion | Interface widely called dated or clunky |
-| Gaea 2 (QuadSpinner) | Perpetual licenses; free Community Edition is non-commercial only; Windows only | Praised erosion and node interface | Some users report bugs; mostly CPU, some nodes on the GPU |
-| World Creator (BiteTheBytes) | Free Community Edition; yearly plan (some tiers capped under $100k revenue) or perpetual | Runs fully on the GPU: filters, erosion and sculpting show almost at once | Shallower node control than Gaea or Houdini |
+| Gaea 3 (QuadSpinner; this note first described Gaea 2) | Perpetual licenses with paid major upgrades; free Community Edition is non-commercial only; Windows x64 only [checked 13 Dec 2026: https://quadspinner.com/FAQ] | Praised erosion and node interface | Some users report bugs; mostly CPU, some nodes on the GPU |
+| World Creator (BiteTheBytes) | No Community Edition is listed any more; an Individual license for up to $200K annual revenue, a Company license with pricing on request, and a perpetual license with 12 months of updates; World Creator 4 is in Early Access [checked 13 Dec 2026: https://www.bitethebytes.com/products/world-creator/pricing] | Runs fully on the GPU: filters, erosion and sculpting show almost at once | Shallower node control than Gaea or Houdini |
 | Houdini heightfields (SideFX) | Commercial; free Apprentice version | Full procedural control; separate thermal, hydraulic and precipitation erosion | Steep learning curve [K] |
 
-Sources: World Machine https://planetside.co.uk/forums/index.php?msg=255434, https://forum.world-machine.com/t/gaea-2-vs-worldmachine/7183/2, https://cgpress.org/archives/world-machine-updated-with-speed-boosts-and-a-new-ui.html. Gaea https://quadspinner.com/Support/FAQ/Licensing, https://quadspinner.com/FAQ, https://polycount.com/discussion/comment/2702143. World Creator https://www.world-creator.com/en/buy.phtml, https://www.tripo3d.ai/blog/best-3d-terrain-generators-for-game-development (a vendor blog; treat as soft).
+Sources: World Machine https://planetside.co.uk/forums/index.php?msg=255434, https://forum.world-machine.com/t/gaea-2-vs-worldmachine/7183/2, https://cgpress.org/archives/world-machine-updated-with-speed-boosts-and-a-new-ui.html. Gaea https://quadspinner.com/Support/FAQ/Licensing, https://quadspinner.com/FAQ, https://polycount.com/discussion/comment/2702143. World Creator https://www.bitethebytes.com/products/world-creator/pricing (the old https://www.world-creator.com/en/buy.phtml address now redirects there), https://www.tripo3d.ai/blog/best-3d-terrain-generators-for-game-development (a vendor blog; treat as soft).
 
 ## Houdini's order of work, worth copying as our default order
 

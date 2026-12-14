@@ -28,7 +28,7 @@ So the widgets are there. What is missing is a **layout system** a game maker ca
 | Engine | Tool | How layout works | Source |
 |---|---|---|---|
 | Unreal | UMG (Unreal Motion Graphics) designer | Drag widgets onto a canvas in a visual editor | [UMG docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-for-unreal-engine) |
-| Unreal | Common UI plugin | A library of ready widgets, shared "style data", and cross-platform support "such as those found in Fortnite" | [Common UI docs (5.8)](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-ui-plugin-for-advanced-user-interfaces-in-unreal-engine) |
+| Unreal | Common UI plugin | A library of ready widgets, shared "style data", and cross-platform support "such as those found in Fortnite" | UE 5.9 came out about 11 Dec 2026, not re-checked [checked 13 Dec 2026: https://80.lv/articles/unreal-engine-5-9-is-here-with-ai-tools-browser-builds-new-license/]; [Common UI docs (5.8)](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-ui-plugin-for-advanced-user-interfaces-in-unreal-engine) |
 | Godot | Control nodes | Each Control has anchors and offsets; Containers arrange children; anchor presets (corners, center, full rect) are one click | [Size and anchors](https://docs.godotengine.org/en/stable/tutorials/ui/size_and_anchors.html), [Containers](https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html) |
 | Godot | Themes | One theme resource sets fonts, colors and box styles for every control | [GUI skinning](https://docs.godotengine.org/en/stable/tutorials/ui/gui_skinning.html) |
 | Unity | UI Toolkit | Structure in UXML (an HTML-like file), style in USS (a CSS-like file), edited visually in UI Builder | [UI Toolkit manual](https://docs.unity3d.com/Manual/UIElements.html) |
@@ -43,15 +43,17 @@ The common pattern is clear. All three keep **structure**, **style** and **behav
 |---|---|---|---|---|
 | HTML/CSS overlay | Normal page elements placed over the `<canvas>` | Menus, HUD, inventory, quest log, settings; text and accessibility | Cannot appear inside a VR headset or on a 3D object | [MDN CSS flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox) |
 | three-mesh-ui | UI panels built as three.js meshes | Panels in VR or floating over objects | Last npm release 6.5.4 on 24 March 2023, so it looks unmaintained | [npm registry](https://registry.npmjs.org/three-mesh-ui), [README](https://raw.githubusercontent.com/felixmariotto/three-mesh-ui/master/README.md) |
-| pmndrs/uikit | "Build performant 3D user interfaces for threejs" | In-world and VR UI, actively released | Another dependency to track per three.js version | [README](https://raw.githubusercontent.com/pmndrs/uikit/main/README.md); `@pmndrs/uikit` 1.0.76 published 1 Sept 2026 ([npm](https://registry.npmjs.org/@pmndrs/uikit)) |
+| pmndrs/uikit | "Build performant 3D user interfaces for threejs" | In-world and VR UI, actively released | Another dependency to track per three.js version | [README](https://raw.githubusercontent.com/pmndrs/uikit/main/README.md); `@pmndrs/uikit` 1.0.76 published 1 Sept 2026 ([npm](https://registry.npmjs.org/@pmndrs/uikit)); now 1.0.78, and its license field reads "SEE LICENSE IN LICENSE", which was not checked (13 Dec 2026) |
 
-**For SmokinGames:** use the HTML overlay for everything flat on the screen (all of item 51). Keep in-world panels (a sign over a shop, a VR wrist menu) as a later, separate option, and if it comes, prefer uikit, because three-mesh-ui has had no release for three and a half years. Note that three.js itself is now at 0.186.1 ([npm](https://registry.npmjs.org/three)) while SmokinGames targets 0.182, so any in-scene UI library must be checked against the pinned version.
+**For SmokinGames:** use the HTML overlay for everything flat on the screen (all of item 51). Keep in-world panels (a sign over a shop, a VR wrist menu) as a later, separate option, and if it comes, prefer uikit, because three-mesh-ui has had no release for three and a half years. Note that three.js itself is now at 0.187.0 (was 0.186.1 when written) [checked 13 Dec 2026: https://registry.npmjs.org/three/latest], while SmokinGames serves its own r184 copy (the npm copy is 0.182; see [captured-scenery.md](captured-scenery.md)), so any in-scene UI library must be checked against the served version.
 
 **Phones.** CSS anchors only work on phones if the layout respects the notch and rounded corners. The CSS `env(safe-area-inset-*)` values give those margins ([MDN env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env)). Each anchor preset in the Studio should add the safe-area margin automatically.
 
 ---
 
 ## 3. How the big engines do input actions and rebinding
+
+> For input (sections 3 to 5 and the input ranks below), the newer [input/ folder](input/README.md) (30 Oct 2026, engine v148) is the one kept up to date; its 12-step [plan](input/plan.md) wins over the rebinding and prompt ranks here, and its [engine-today](input/engine-today.md) has newer line numbers for `sg-input-manager.js`. Note added 13 Dec 2026.
 
 | Engine | System | Key idea | Rebinding | Source |
 |---|---|---|---|---|
@@ -65,11 +67,13 @@ The shared idea: **game code never names a key.** It names an action. A settings
 
 ## 4. Browser input facts that matter
 
+> The deeper, newer notes on the Gamepad API (mappings, browser support, polling) are in [input/browser-gamepad-api.md](input/browser-gamepad-api.md) (pointer added 13 Dec 2026). This table keeps the short version.
+
 | Topic | What the source says | For SmokinGames | Source |
 |---|---|---|---|
 | `KeyboardEvent.code` vs `key` | `code` "represents a physical key on the keyboard (as opposed to the character generated by pressing the key)" and "isn't altered by keyboard layout" | Store bindings by `code`, so WASD stays in the same place on a French AZERTY keyboard. Show the *label* using `key` or the keyboard layout lookup. | [MDN KeyboardEvent.code](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code) |
 | Keyboard layout lookup | `navigator.keyboard.getLayoutMap()` turns a `code` into the letter printed on that player's key; MDN marks it experimental and not in every browser | Use it when present, fall back to the code name | [MDN Keyboard.getLayoutMap](https://developer.mozilla.org/en-US/docs/Web/API/Keyboard/getLayoutMap) |
-| Gamepad API | Published as a W3C **Working Draft**, 10 July 2025 | Poll `navigator.getGamepads()` each frame | [W3C Gamepad](https://www.w3.org/TR/gamepad/), [MDN Using the Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API) |
+| Gamepad API | Published as a W3C **Working Draft**, now dated 19 November 2026 (was 10 July 2025) [checked 13 Dec 2026: https://www.w3.org/TR/gamepad/] | Poll `navigator.getGamepads()` each frame | [W3C Gamepad](https://www.w3.org/TR/gamepad/), [MDN Using the Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API) |
 | Standard mapping | When `gamepad.mapping` is `"standard"`, button 0 is the bottom face button, 1 the right one, and so on, whatever the brand | Bind actions to standard button numbers; only offer raw numbers when mapping is empty | [W3C Gamepad, Remapping section](https://www.w3.org/TR/gamepad/#remapping) |
 | Pointer Lock | `requestPointerLock()` hides the cursor and gives raw mouse movement for camera control; it must follow a user gesture such as a click | Ask for it on the first click into the game; release it when a menu opens | [MDN Pointer Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API) |
 | Touch | Pointer Events treat mouse, pen and touch the same way | Draw on-screen sticks and buttons as HTML in the same overlay as the HUD, bound to the same actions | [MDN Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) |
@@ -93,6 +97,8 @@ The gamepad cannot tell the page what brand it is in a reliable field; the `id` 
 5. **Settings screen.** A ready widget lists actions, listens for one press to rebind, saves the choice per player, and shows Kenney glyphs.
 
 ## Ranked upgrades
+
+> For input (sections 3 to 5 and the input ranks below), the newer [input/ folder](input/README.md) (30 Oct 2026, engine v148) is the one kept up to date; its 12-step [plan](input/plan.md) wins over the rebinding and prompt ranks here, and its [engine-today](input/engine-today.md) has newer line numbers for `sg-input-manager.js`. Note added 13 Dec 2026.
 
 | Rank | Upgrade | Why | Effort | Source |
 |---|---|---|---|---|

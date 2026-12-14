@@ -16,7 +16,7 @@
 | libigl | MPL-2.0 [read 2 Nov, LICENSE.MPL2] | We write our own |
 | three-mesh-bvh | MIT, Copyright 2018 Garrett Johnson [read 2 Nov, LICENSE] | Can ship with its notice |
 | MakeHuman | Code AGPL; bundled assets (base mesh, proxies, MHCLO clothes, textures) CC0 1.0 [read 2 Nov, LICENSE.md] | Code study only; CC0 assets usable |
-| MB-Lab | Python code GPL-3.0; data files AGPL-3.0; models made with it AGPL-3.0 by default [read 2 Nov, license.txt] | Study only; do not use its meshes |
+| MB-Lab (archived) | Python code GPL-3.0; data files AGPL-3.0; models made with it AGPL-3.0 by default [read 2 Nov, license.txt] | Study only; do not use its meshes |
 | Godot depth-adjustment shader | CC0 [read 2 Nov] | May use |
 | Blender Shrinkwrap, Surface Deform, Mesh Deform | GPL | Study only |
 | Roblox, Marvelous Designer, Character Creator, Daz, Second Life, VRoid | Closed products | Learn from public docs |

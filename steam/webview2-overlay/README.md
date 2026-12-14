@@ -2,7 +2,7 @@
 
 ## Question
 
-The game ships on Steam inside a custom C++ WebView2 shell (Microsoft.Web.WebView2 1.0.2849.39, Steamworks SDK 1.63). Can the Steam overlay draw over the WebView2 window? What are all known ways to make it work, and how proven is each?
+The game ships on Steam inside a custom C++ WebView2 shell (Microsoft.Web.WebView2 1.0.2849.39, Steamworks SDK 1.63). (Note 13 Dec 2026: both are behind; the current Steamworks SDK is 1.65 and the latest stable WebView2 SDK is 1.0.4370.26; see `../wrapper-choice/README.md`.) Can the Steam overlay draw over the WebView2 window? What are all known ways to make it work, and how proven is each?
 
 Terms used once:
 - **Steam overlay**: the Steam UI (friends, store, achievements popups) that Steam draws on top of a game when the player presses Shift+Tab.

@@ -13,7 +13,7 @@ Terms used: **CC0** gives up all rights, so no credit is needed. **CC BY 4.0** (
 
 ## Headline
 
-1. **Remove or replace 3 Khronos models and the 3 Adobe Fuse characters**: DamagedHelmet (part is CC BY-NC, no commercial use), DragonAttenuation (Stanford license, no commercial use without permission) and BrainStem (Poser EULA, restricted content). Details in "Must be removed or replaced".
+1. **Remove or replace 3 Khronos models and the 3 Adobe Fuse characters**: DamagedHelmet (part is CC BY-NC, no commercial use), DragonAttenuation (Stanford license, no commercial use without permission) and BrainStem (Poser EULA, restricted content). Details in "Must be removed or replaced". **Final state:** four Khronos models were removed in the end, these three plus Duck (see "Done in SmokinGames" at the end of this page). The three Fuse characters still ship, pending the owner's decision.
 2. **The catalog header "All models CC0" is wrong**: 8 of the 21 Khronos models and every Sketchfab model need a CC BY credit, 3 must go, and one Khronos model (Duck) is under Sony's SCEA license, not a Creative Commons one.
 3. **All 46 Sketchfab models are CC BY 4.0 today**: none is Standard, Editorial, non-commercial or share-alike. But 6 credits name the author differently from how Sketchfab shows them, and two flora records store the license as `[object Object]` (a bug in our record, not on Sketchfab).
 4. **Kenney, Poly Haven and Quaternius items are CC0**, as our files claim.
@@ -106,7 +106,7 @@ Records with a different author name: **Oak Tree \| Game Ready**: we credit "map
 
 ## Adobe Fuse characters (checked 9 Oct 2026)
 
-Files: `cand-fuse-civilian-1`, `cand-fuse-civilian-2`, `cand-fuse-woman` (".Fuse Civilian 1", ".Fuse Civilian 2", ".Fuse Woman 1" by Leonardo Carvalho on Sketchfab). That they were built in Adobe Fuse is inferred from their names; **needs local check** (for example, Fuse's bone names or the "Fuse" material names in the files).
+Files: `cand-fuse-civilian-1`, `cand-fuse-civilian-2`, `cand-fuse-woman` (".Fuse Civilian 1", ".Fuse Civilian 2", ".Fuse Woman 1" by Leonardo Carvalho on Sketchfab). That they were built in Adobe Fuse was first inferred from their names. This is now settled: the local check below found a Mixamo skeleton and Fuse's material names, and the Sketchfab description of ".Fuse Civilian 1" says "This character can be easily created with Adobe Fuse software" and "mixamo rig", with the tags fuse and mixamo [checked 13 Dec 2026: https://api.sketchfab.com/v3/models/6fc4bddf4d364e6b9fa2f050011e03ce].
 
 **What Adobe's terms say.** The [Fuse Product Specific Terms of Use](https://wwwimages2.adobe.com/content/dam/cc/en/legal/servicetou/Fuse-Product-Specific-Terms-en_US-20240618.pdf) (updated 18 June 2024, read in full):
 - "Animation Data" includes "Fuse 3D animation models" (section 1.1), data "owned by or licensed to Adobe".
@@ -160,7 +160,7 @@ All CC0 per the [Poly Haven license page](https://polyhaven.com/license) ("Our a
 
 ## Character bases cut into Forge parts
 
-The inventory lists "base: 60 parts". If those parts are cut from the 8 Sketchfab character bases (the catalog's Character Bases section), every part needs the CC BY 4.0 credit of the base it came from, shown wherever the part is offered or used. **Needs local check**: which base each part comes from.
+The inventory lists "base: 60 parts". If those parts are cut from the 10 Sketchfab character bases (the catalog's Character Bases section; the local check below counts 10 bases with 6 parts each), every part needs the CC BY 4.0 credit of the base it came from, shown wherever the part is offered or used. **Needs local check**: which base each part comes from.
 
 ## Must be removed or replaced
 
@@ -172,7 +172,7 @@ The inventory lists "base: 60 parts". If those parts are cut from the 8 Sketchfa
 
 Not removals, but must change before shipping:
 - **Catalog header**: replace "All models CC0" with per-model licenses, and show the credits above (8 Khronos files under CC BY, Duck under SCEA, 46 Sketchfab models).
-- **Duck.glb**: keep, but ship the SCEA license text and Sony's copyright notice with it.
+- **Duck.glb**: the advice here was to keep it and ship the SCEA license text and Sony's copyright notice with it. In the end it was removed with the other three (see "Done in SmokinGames" below).
 - **CesiumMilkTruck.glb, AntiqueCamera.glb**: keep, but do not let the Cesium or UX3D logos suggest those companies endorse a game.
 - **Two flora records** (`jagobo-cherry-blossom-trees`, `sereib-japanese-cherry-tree`): the stored license is `[object Object]`; write "CC BY 4.0".
 - **Lantern2.glb** and the Kenney character pack: confirm the source (needs local check).
@@ -183,7 +183,7 @@ Not removals, but must change before shipping:
 1. That each file name in the inventory is the Khronos model of the same name (in particular `Lantern2.glb` = `LightsPunctualLamp`).
 2. Which Kenney pack the `kenney_character-*` files came from, and its shipped `License.txt`.
 3. Which Sketchfab base each of the 60 "base" Forge parts and the 7 "fox" parts come from.
-4. That the three .Fuse characters really were made in Adobe Fuse, and whether they are shipped or cut into Forge parts (Adobe's terms do not allow it; see above).
+4. That the three .Fuse characters really were made in Adobe Fuse, and whether they are shipped or cut into Forge parts (Adobe's terms do not allow it; see above). Answered: they were made in Fuse, and they ship (answer 4 below).
 5. Where credits are shown to players and game makers today (`public/sg-assets/characters/credits.json`, `public/sg-assets/flora/credits.json`), and whether published games carry them.
 
 ## Local check answers (SmokinGames working tree, 9 Oct 2026)
@@ -211,7 +211,7 @@ Answered from the SmokinGames files, after the four removals and the license fix
 
 Each part row in `public/sg-assets/parts/manifest.json` carries its base's credit (title, author, Sketchfab URL), and /credits lists one row per base. The 7 fox parts (`fox-head`, `fox-torso`, `fox-tail`, four `fox-leg-*`) are cut from `data/academy/models/khronos/Fox.glb` (`FOX` in `tools/cut-parts.js`), which is byte-identical to the Khronos Fox. They now carry the Fox credit: CC BY 4.0, rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, model by PixelMannen (CC0), linking `Models/Fox` in glTF-Sample-Assets (until now they said "CC0" and linked the old glTF-Sample-Models repo).
 
-**4. The three .Fuse characters ship.** `public/sg-assets/characters/` has `fuse-civilian-1`, `fuse-civilian-2` and `fuse-woman` (.glb and .ktx2.glb); they are current bases in the characters manifest (not marked older), so the Studio offers them, and 18 Forge parts are cut from them. They came from Sketchfab (`tools/fetch-character-source.js`; sources in `assets_src/characters/cand-fuse-*/src/`). The Sketchfab download's own `license.txt` says CC-BY-4.0 by Leonardo Carvalho. Signs they were made with Adobe Fuse: the source node is `civilian 1.fbx` (`Civilian 2.fbx`, `woman 1.fbx`), each has a 65-bone Mixamo skeleton (`mixamorig*`), and the materials are Fuse's (Body, Hair, Shoes, Bottom, Beard, Moustache). Whether Adobe's Fuse terms let a Fuse-made mesh be passed on for others to reuse was not checked; that is a risk for the owner to decide, and nothing was changed.
+**4. The three .Fuse characters ship.** `public/sg-assets/characters/` has `fuse-civilian-1`, `fuse-civilian-2` and `fuse-woman` (.glb and .ktx2.glb); they are current bases in the characters manifest (not marked older), so the Studio offers them, and 18 Forge parts are cut from them. They came from Sketchfab (`tools/fetch-character-source.js`; sources in `assets_src/characters/cand-fuse-*/src/`). The Sketchfab download's own `license.txt` says CC-BY-4.0 by Leonardo Carvalho. Signs they were made with Adobe Fuse: the source node is `civilian 1.fbx` (`Civilian 2.fbx`, `woman 1.fbx`), each has a 65-bone Mixamo skeleton (`mixamorig*`), and the materials are Fuse's (Body, Hair, Shoes, Bottom, Beard, Moustache). Adobe's Fuse terms were checked (see "Adobe Fuse characters" above), and the verdict there is that these three must go. Removal is pending the owner's decision; nothing was changed at the time of this check.
 
 **5. Where credits show today.** The `/credits` page (`src/routes/viewRoutes.js`, built by `src/services/CreditsService.js` on the server) lists character bases, Forge parts (one row per body they were cut from), creatures, the model catalog (now with each Khronos model's author, model page and license), animations, flora (`public/sg-assets/flora/credits.json`), developer-added trees, an Unverified list and third-party code notices. `/api/credits/flora` gives the flora lists as JSON. The Studio has a Credits button to `/credits`. Players: a tier-1 game gets a "Credits" link to `/credits?game=<slug>` added at serve time (`injectGameRuntime` in `gameserver.js`), and `?game=` narrows the page to what that game's page loads. A tier-2 game (its own container, not served through `injectGameRuntime`) gets the same link written into its live copy at Publish (`src/services/LiveSnapshot.js`), so a tier-2 game published before that code carries it only after its next Publish. A game downloaded or exported outside the platform does not carry it.
 

@@ -2,7 +2,7 @@
 
 ## Shell choice
 
-Superseded 5 Nov 2026: the plan is our own WebView2 shell, with Electron (MIT) only as the fallback (steam/wrapper-choice/README.md). Electron notes below apply to that fallback. One Chromium on Windows, macOS and Steam Deck, so the Gamepad API and WebHID behave as in Chrome.
+Superseded 5 Nov 2026: the plan is our own WebView2 shell, with Electron (MIT) only as the fallback (steam/wrapper-choice/README.md). Electron notes below apply to that fallback. Only Electron would give one Chromium on Windows, macOS and Steam Deck, so that the Gamepad API and WebHID behave as in Chrome. The chosen shells do not: inside WebView2 the Gamepad API stops working when AllowHostInputProcessing is on, so the Windows shell reads pads through Steam Input instead, and the Deck build uses a Linux WebKitGTK shell with no WebHID (see [steam/steam-input-webview2](../../steam/steam-input-webview2/README.md)).
 
 WebHID in Electron [checked] https://www.electronjs.org/docs/latest/tutorial/devices
 - No browser prompt; the app picks the device or shows its own picker in the session `select-hid-device` event.
@@ -17,6 +17,8 @@ Tauri 2: much smaller, but on Linux and Steam Deck its web engine is WebKitGTK (
 NW.js and CEF would work but are bigger with no extra benefit.
 
 ## Steam Input (resolved 30 Oct)
+
+> **Out of date (13 Dec 2026):** for the Steamworks settings, follow [steam/steam-input-webview2](../../steam/steam-input-webview2/README.md), which reads every pad through `ISteamInput` in the C++ shell, keeps the Gamepad API only for runs outside Steam, and quotes Valve's advice to "opt all controller into Steam Input". What that costs: the page loses the light bar and the PlayStation button names unless the shell passes Steam's button names through. The notes below are kept as a record.
 
 [checked] https://partner.steamgames.com/doc/features/steam_controller/steam_input_gamepad_emulation_bestpractices
 - With Steam Input on, "the controller will show up in your game as an Xbox controller". PlayStation names and extras are lost to the page, and extra inputs are folded (touchpad click and Options both become Start).
@@ -41,6 +43,6 @@ The engine keeps reading `navigator.getGamepads()`. Every source becomes that sh
 Sources:
 1. Browser Gamepad API (default everywhere).
 2. Our WebHID module for PlayStation pads, merged into the same pad by vendor and product id.
-3. Native bridge in the Electron main process: Steam Input under Steam, otherwise SDL3. About 250 Hz, changed state through a `contextBridge` preload over a MessagePort.
+3. Native bridge in the Electron main process: Steam Input under Steam, otherwise SDL3. About 250 Hz, changed state through a `contextBridge` preload over a MessagePort. Superseded: the WebView2 shell reads `ISteamInput` on a 16 ms timer (about 60 Hz) and posts the state to the page ([our-shell-tests](../../steam/our-shell-tests/README.md)).
 
 New page file `public/lib/sg-native-gamepad.js`, loaded before the input manager: with a bridge it wraps `getGamepads`, fires `gamepadconnected` and `gamepaddisconnected`, and sends rumble back; with no bridge it does nothing. Two sources reporting the same pad count once.

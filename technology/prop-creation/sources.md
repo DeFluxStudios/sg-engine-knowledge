@@ -13,6 +13,7 @@ Read:
 - https://docs.unity3d.com/Packages/com.unity.progrids@3.0/manual/index.html
 - https://docs.unity.com/en-us/engine/6000.6/manual/working-with-scenes/scenes-manage-gameobjects/grid-snapping/grid-snap
 - https://docs.unity.com/en-us/engine/6000.6/manual/working-with-scenes/scenes-manage-gameobjects/grid-snapping/snap-increments
+  (both 6000.6 pages: that version is now marked Unsupported; 6000.7 is current and 6000.3 is the LTS version [checked 13 Dec 2026])
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/modeling-tools-in-unreal-engine (Create group: 7 tools; the Shapes and Mirror pages would not render)
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/cubegrid-tool-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-snapping-in-unreal-engine
@@ -38,7 +39,7 @@ Read:
 Search only:
 - https://www.fab.com/listings/70c451a3-729a-4786-833d-79016f1eb205
 - https://www.turbosquid.com/it/3d-models/modular-skatepark-ramp-elements-set-game-ready-3d-model-2599353
-- https://strategywiki.org/wiki/Tony_Hawk%27s_Pro_Skater_2/Park_Editor (403)
+- https://strategywiki.org/wiki/Tony_Hawk%27s_Pro_Skater_2/Park_Editor (403 in this pass; read through the wiki API in the skatepark pass)
 - https://steamcommunity.com/app/703080/discussions/0/1637549649110141363 (Valheim snap)
 - https://polycount.com/discussion/comment/2542872
 - https://www.tripo3d.ai/blog/explore/modular-environment-kits-and-snap-grid-standards
@@ -94,7 +95,7 @@ Search only:
 - https://docs.indreams.me/en/create/resources/edit-mode-guide/coat/guides
 - https://shapes.inc/fandom/tiny-glade/building-tools
 - https://gamingonlinux.com/2024/06/tiny-glade-is-a-gorgeous-castle-doodling-game-thats-real-clever-to-relax-with
-- https://strategywiki.org/wiki/Tony_Hawk%27s_Pro_Skater_2/Park_Editor (403)
+- https://strategywiki.org/wiki/Tony_Hawk%27s_Pro_Skater_2/Park_Editor (403 in this pass; read through the wiki API in the skatepark pass)
 - https://www.gamespot.com/articles/tony-hawks-pro-skater-2-hands-on/1100-2573021/
 - https://craftdex.net/pt/guides/how-many-blocks-in-minecraft
 - https://minecraft.wiki/w/Java_Edition_1.21
@@ -198,10 +199,10 @@ Read:
 - https://github.com/Syomus/ProceduralToolkit (MIT; README only)
 - https://github.com/HumSaw/furngen (MIT)
 - https://github.com/princeton-vl/infinigen and https://arxiv.org/html/2406.11824v1 (BSD-3; 79 generators stated, table sums to 75)
-- https://github.com/DavidAlphaFox/OpenHome3D
+- https://github.com/DavidAlphaFox/OpenHome3D (a fork; upstream is https://github.com/yuyou-dev/OpenHome3D, MIT [checked 13 Dec 2026])
 - https://github.com/UnMondodiBonobo/ProceduralTableAndChairs (no license file; do not read code)
 - https://github.com/gromgull/cgajs (Apache-2.0; last commit 3 Apr 2017)
-- https://github.com/ranjian0/building_tools (GPL; feature list only)
+- https://github.com/ranjian0/building_tools (MIT, not GPL as first written [checked 13 Dec 2026: https://github.com/ranjian0/building_tools]; it runs on Blender's Python API, so rewrite rather than port; feature list only)
 - https://github.com/BorisTheBrave/sylves (MIT)
 - https://github.com/mxgmn/WaveFunctionCollapse (MIT)
 - https://www.cg.tuwien.ac.at/research/publications/2003/Wonka-2003-Ins/ (abstract)
@@ -228,7 +229,7 @@ Search only:
 - https://history.siggraph.org/?p=207955
 - https://esri.github.io/cityengine-sdk/html/cgaref/cgareference/cgaindex.html
 - https://en.wikipedia.org/wiki/Model_synthesis
-- https://github.com/btfranklin/Greebler (license unverified)
+- https://github.com/btfranklin/Greebler (MIT, archived [checked 13 Dec 2026: https://github.com/btfranklin/Greebler])
 - https://github.com/damianiRiccardo90/ProceduralMeshProject
 - https://github.com/rainerhessmer/drh-horology/blob/BrowserBased/csg/InvoluteSpurGearBuilder.html
 - https://sortal.org/gallery/chair.html
@@ -245,4 +246,4 @@ Search only:
 
 Read (permissive licenses: MIT, BSD, Apache, Unity Companion for docs only): ProceduralToolkit README, FurnGen README, Infinigen paper, cgajs, Sylves, WFC license. All of it becomes our own JavaScript; nothing was copied.
 
-Not read (GPL or no license): Archimesh, Archipack, Extra Objects, Greeble Generator, Bolt Factory, building_tools, OhMyGear, Pipe Systems, drh-horology, ProceduralTableAndChairs. Feature lists and manuals only.
+Not read (GPL or no license, except building_tools, which is MIT but runs on Blender's Python API): Archimesh, Archipack, Extra Objects, Greeble Generator, Bolt Factory, building_tools, OhMyGear, Pipe Systems, drh-horology, ProceduralTableAndChairs. Feature lists and manuals only.

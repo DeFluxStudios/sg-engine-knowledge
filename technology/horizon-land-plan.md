@@ -49,16 +49,7 @@ G10 rebuild: change the scene by a transition (sceneLoaded); the ring matches th
 
 ## Gates
 
-- G1 ring past all 4 sides when On with boundary.enabled; 0 meshes when Off or when the boundary is off
-- G2 no land on sides a horizon-mode ocean covers (same three conditions as sg-water-manager line 250)
-- G3 raycasts miss the ring; sgTerrainHeightAtOrNull stays null outside; scene and world package bytes match between On and Off
-- G4 seam: height 0.05 m or less and normal angle 10 degrees or less at 200 points per edge, on generated, package-baked and lake-carved edges
-- G5 no visible copies: rings 2-3 correlate under 0.5 with the mirrored heights
-- G6 concave polygon side gets no land
-- G7 budget: 60k triangles or fewer, 12 draw calls or fewer in view, 3000 trees or fewer, build 40 ms or less (runs last, load recorded)
-- G8 GPU picture at three headings, noon and night: no edge band, far edge fades (Off picture is the red reference)
-- G9 two rebuilds give the same hash
-- G10 rebuild on sceneLoaded transition, none of the old ring left
+The short list of gates G1 to G10 that stood here repeated the GATES list above almost word for word, so it was cut on 13 Dec 2026. See the GATES list near the top of this page.
 
 ## Risks
 

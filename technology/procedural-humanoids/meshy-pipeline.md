@@ -1,5 +1,7 @@
 # Meshy's humanoid stages and our procedural version
 
+> Shorter copy of [Meshy-style humanoids versus procedural](../../comparisons/meshy-humanoids-procedural.md); that page is the one kept up to date.
+
 Meshy facts come from the sources at the end; Meshy's stages run on learned models, and we re-implement each one with plain geometry, no AI. The "Our version" column is our proposal. Every stage ends up as a Studio control with a recommended default.
 
 | Stage | What Meshy does | What it solves | Our version |
@@ -9,7 +11,7 @@ Meshy facts come from the sources at the end; Meshy's stages run on learned mode
 | Refine | A second pass textures the chosen preview | Keeps shape and look separate | The Coat tab; a coat-only edit never rebuilds the shape |
 | Remesh | `target_polycount` 100 to 300,000 (default 30,000), quad or triangle | Generated meshes come out messy and dense | Our template is all quads from the start. A face-count number with no max runs our existing simplifier |
 | Texture | Color plus roughness, metal and normal maps | Realistic surfaces | Procedural skin and cloth; color and bump baked from the same noise so they match |
-| Rig | Humanoids and four-legged only. Markers on chin, shoulders, elbows, wrists, groin, knees, ankles. Symmetry on, height in meters. Over 300,000 faces must be remeshed first. No face bones or tails. Mixamo skeleton, FBX or GLB | Finding the joints on an unknown mesh | We build the body, so every joint is known exactly. For model files you open: Mixamo-style markers with a first guess from mesh slices |
+| Rig | Humanoids and four-legged only. Markers on chin, shoulders, elbows, wrists, groin, knees, ankles. Symmetry on, height in meters. Over 380,000 triangles must be remeshed first (the API asks for 300,000 or fewer). No face bones or tails. Mixamo skeleton, FBX or GLB | Finding the joints on an unknown mesh | We build the body, so every joint is known exactly. For model files you open: Mixamo-style markers with a first guess from mesh slices |
 | Animate | Walk and run on the Mixamo skeleton | Reuse motion on any body | Output our 21-joint biped with the existing bone names, so every library move plays; a retarget map for outside skeletons |
 
 ## Known Meshy faults and how we avoid them
@@ -23,7 +25,7 @@ Fault list below is from user reports and the rigging explainer in the sources, 
 - **Mixamo:** you place markers, a template skeleton is fitted, then weights are added.
 - **Tripo:** claims a T-pose, Mixamo-ready rig with preset moves (vendor claim, not checked).
 - **Rodin:** quad 4K to 50K faces or triangle 2K to 500K, T or A pose switch, PBR textures.
-- **MakeHuman:** closest in spirit: one all-quad base mesh (about 14,766 faces, figure not re-checked against MakeHuman's files) plus blended shape targets limited by region. Code and base targets are AGPL, so we write our own and use none of its files.
+- **MakeHuman:** closest in spirit: one all-quad base mesh (about 14,766 faces, figure not re-checked against MakeHuman's files) plus blended shape targets limited by region. Its code is AGPL, but its core assets (base mesh, targets and modifiers) are CC0, a public-domain dedication; an earlier version of this note called the targets AGPL. We still write our own code and copy none of its code [checked 13 Dec 2026: https://static.makehumancommunity.org/about/license.html].
 - **VRoid, Ready Player Me:** not researched in depth; generally a template body with slider shapes and swappable parts on one fixed skeleton, like our parts by slot.
 
 ## Sources

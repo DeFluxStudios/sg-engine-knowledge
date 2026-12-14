@@ -1,5 +1,7 @@
 # 4. Store page and Next Fest, February 2027
 
+> **Out of date (13 Dec 2026):** Valve canceled the February 2027 Steam Next Fest about 1 Dec 2026; the next fest runs 14-21 June 2027 and registration closes 25 April 2027, so the February calendar and schedule below are kept only as a record [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/ and https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027]. See [store-assets-and-demo](../../steam/store-assets-and-demo/README.md), the one Steam calendar page in these notes.
+
 ## Next Fest Feb 2027 calendar
 Source: [read 2 Nov] https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 (times Pacific)
 
@@ -27,13 +29,15 @@ Weak points [the checklist https://ziva.sh/docs/steam-next-fest-demo-checklist, 
 - One entry ever, so a weak demo uses up the only chance.
 
 ## A back-planned schedule for Pastry Cats [inference]
-- By 1 Dec 2026: owner pays the fee (if chosen), creates the base app and the demo app.
+- By 1 Dec 2026: Steam Direct fee paid; base app and demo app created.
 - By 15 Dec: store page complete (capsules, 5 or more gameplay screenshots, description, trailer) and marked ready for review.
 - Before 10 Jan: page public; register for Next Fest.
 - By 15 Jan: demo build passes our gates on the owner's PC and Steam Deck; submit before 18 Jan.
 - 18 Jan to 22 Feb: fixes only, no new content (matches the no-live-hotfix rule).
 
 ## Store page assets
+> Shorter copy of [store-assets-and-demo](../../steam/store-assets-and-demo/README.md) for asset sizes, trailer rules and the demo rule; that page is the one kept up to date (the extra items below were copied there on 13 Dec 2026).
+
 - Required graphics [read 2 Nov] https://partner.steamgames.com/doc/store/assets: header capsule 920x430, small capsule 462x174, main capsule 1232x706, vertical capsule 748x896, screenshots at least 1920x1080 (16:9), shortcut icon 256x256 (.ico or .png), app icon 184x184 (.jpg), library capsule 600x900, library hero 3840x1240 (.png), library logo 1280 wide and/or 720 tall (.png), library header 920x430, event cover 800x450. Optional: page background 1438x810, event header 1920x622. Valve says the older smaller sizes are no longer accepted (since Aug 2024).
 - Our capture tool makes ten sizes for FoxCraft 2.0 [ours] `tools/foxcraft2-store-art-capture.js`, with placeholder art. Steam's list is longer than ten (shortcut icon, app icon, event cover), so check the tool's sizes against the list above.
 - Review rules from file 01: readable title on capsules, gameplay-only screenshots, no outside links.

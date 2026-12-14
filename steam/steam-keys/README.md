@@ -1,4 +1,4 @@
-# Steam keys: may SmokinGames sell or give its developers' Steam keys through StreamDeals offers?
+# Steam keys: what Valve allows when a developer sells or gives away its keys outside Steam
 
 Read 5 Nov 2026. Every Valve page below was fetched and quoted word for word that day, then fetched again and checked a second time. Research notes, not legal advice.
 
@@ -6,7 +6,7 @@ A Steam key is a code a player types into Steam to unlock a game. Valve gives ke
 
 ## Question
 
-Before deciding on StreamDeals game offers (owner, 5 Nov 2026: "must check steam terms on selling or giving keys and volume"): what do Valve's own terms say about selling and giving away Steam keys outside Steam, and how many keys can a game get?
+What do Valve's own terms say about selling and giving away Steam keys outside Steam, and how many keys can a game get?
 
 Only Valve pages count as the source of a rule here. Anything else is marked "reported".
 
@@ -101,7 +101,7 @@ Only Valve pages count as the source of a rule here. Anything else is marked "re
 - K: "Steam keys are a free service, so we ask you to use good judgment and follow basic guidelines and rules around requesting and selling them." No page read states a revenue share on keys sold off Steam. RP says nothing about keys.
 - SSA (binds players, not stores): players may not "sell, charge others for the right to use, or transfer any Subscriptions other than if and as expressly permitted by this Agreement ... or as otherwise specifically permitted by Valve." It mentions ordering "through an authorized reseller of Valve" and never defines the term.
 
-## What SmokinGames may do with its developers' keys
+## What a developer may do with its own keys
 
 - Sell Default Release keys for games, demos and add-ons that are also on Steam, at a price no better than Steam's for longer than "a reasonable amount of time".
 - Sell pre-orders, if the keys unlock on the Steam release day.
@@ -114,7 +114,7 @@ Only Valve pages count as the source of a rule here. Anything else is marked "re
 
 - Sell beta, dev comp or Playtest keys, or put Playtest keys in paid bundles or subscriptions.
 - Turn off keys sold honestly (stolen, fraudulent or refunded keys may be turned off).
-- Suggest Valve backs StreamDeals or SmokinGames.
+- Suggest Valve backs the seller or the developer.
 - Give out keys for a demo that is not also on Steam.
 
 ## Not found on any public Valve page
@@ -127,13 +127,11 @@ Only Valve pages count as the source of a rule here. Anything else is marked "re
 - What an "authorized reseller of Valve" is.
 - Chargebacks and soundtrack keys.
 
-## Open items for the owner
+## Open items
 
-Only the owner can check these in Steamworks:
+Only the account owner can check these in Steamworks:
 
 1. Read the signed Steam Distribution Agreement (the menu it sits under was not checked).
 2. Open the key request screen for each game: which types and how many it offers.
 3. Look at Key Stats for each game.
 4. Send a support ticket with the "not found" questions: https://help.steampowered.com/en/wizard/HelpWithPublishing?issueid=919. K invites this: "We're always happy to review your request for Steam keys in advance if it would be helpful".
-
-Related: business/game-affiliate-offers (not in the public copy), the StreamDeals plan that depends on this.

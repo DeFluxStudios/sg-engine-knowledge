@@ -1,5 +1,7 @@
 # SmokinGames model-making tools today
 
+> **Out of date (13 Dec 2026):** the engine now has photo intake with a chroma-key or GrabCut cut-out, photo slots, texture from photos and mask helpers, and the Forge files listed here were renamed in engine v203 (for example `tissue-forge-manager.js` is now `public/creators/character/character-creator.js`). See [engine-today.md](../technology/animated-objects/engine-today.md) and [forges-today.md](../forges/forges-today.md).
+
 An inventory of every tool in SmokinGames that makes or reshapes a 3D model, as the code stands at smokingames commit `d076410` (engine v111, 10 Oct 2026). Every `file:line` is at that commit. The working tree has uncommitted edits to `tissue-forge-manager.js` and `forge-ui.js`, so line numbers can move by a few lines.
 
 ## The short answer

@@ -9,15 +9,15 @@ Evidence marks: **[checked]** = a primary source or the code confirms it. **[sea
 | `browser-gamepad-api.md` | What every browser gives through the Gamepad API, the rules all browsers apply, controller name strings and vendor/product ids |
 | `rumble-and-haptics.md` | Rumble support per browser, trigger rumble, the `effects` list, safe calling pattern |
 | `webhid-playstation.md` | WebHID permission rules, DualSense and DualShock 4 report sizes, the Bluetooth checksum |
-| `native-shells-and-steam.md` | Electron, Tauri, NW.js and CEF; Steam Input; SDL3; the one-input-shape bridge design |
+| `native-shells-and-steam.md` | Electron, Tauri, NW.js and CEF; Steam Input; SDL3; the one-input-shape bridge design. Shell choice and Steam Input advice superseded, see [steam/steam-input-webview2](../../steam/steam-input-webview2/README.md) |
 | `phone-play.md` | Touch play on a phone: portrait lag causes and fixes, main buttons, More menu, drag to look (engine v174, v175) |
 | `licenses.md` | What we may use, read only, or take facts from |
 | `engine-today.md` | SmokinGames input code at commit b292ced, with file:line |
-| `plan.md` | The 12 shippable steps with Studio UI, defaults and tests; owner decisions |
+| `plan.md` | The 12 shippable steps with Studio UI, defaults and tests; owner decisions. Step 12 and decisions 1-2 superseded by the WebView2 shell (see the banner in the file) |
 
 ## Items resolved on 30 Oct (were [unverified] in the report)
 
-- Chrome secure-page rule: Chrome had not enforced it as of Feb 2024; only warnings shipped (see `browser-gamepad-api.md`).
+- Chrome secure-page rule: Chrome had not enforced it as of Feb 2024; only warnings shipped (see `browser-gamepad-api.md`). Not re-checked after Feb 2024.
 - Firefox rumble: no `playEffect`; only the old `pulse` (Firefox 55+), per MDN compat data.
 - Electron WebHID grants: last for the WebContents lifetime only; saving them is the app's job.
 - Steamworks per-controller-type Steam Input opt-in exists (Application > Steam Input); the game then sees an Xbox controller.

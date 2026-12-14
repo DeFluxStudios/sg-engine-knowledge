@@ -30,7 +30,7 @@ Short version: Collectables (v151) run entirely in the browser, and the game ser
 - Browser: `public/lib/sg-achievements.js` (197 lines). It keeps the profile in localStorage plus `SG.save` / Steam Cloud (the newer copy wins), takes the server's decision in `sgAchievements.unlock(id)` (189), and syncs Steam via `sgGameConfig.steam.achievements` (Studio > Goals > Achievements > Steam name) through `SG.steam.unlockAchievement` (141-148). `_resendSteam` re-sends all unlocked achievements.
 - No Steam stats or progress pop-ups, and no other platforms.
 - Site-wide profile achievements (`src/services/achievementService.js`, called from `src/routes/profileRoutes.js:99,141,169`) are separate from in-game ones.
-- Docs: `docs/games/foxcraft2/steam/achievements.md` lists 126 achievements (252 pictures, 256x256 JPG, unlocked and gray locked). The Steam API name table in `store-kit.md` covers only 26. `docs/design/2026-10-30-studio-story-tools-gaps.md:126`: achievement text is not in the translated lines.
+- Docs: `docs/games/foxcraft2/steam/achievements.md` lists 126 achievements (252 pictures, 256x256 JPG, unlocked and gray locked). The Steam API name table in `store-kit.md` covers only 26. (Update 13 Dec 2026: this was the 2 Nov reading. As of 6 Dec 2026 FoxCraft 2.0 has 106 achievements, so 212 pictures, and all 106 have their own Steam name; see [publishing/steam/03-achievements-and-cloud.md](../../publishing/steam/03-achievements-and-cloud.md).) `docs/design/2026-10-30-studio-story-tools-gaps.md:126`: achievement text is not in the translated lines.
 
 ## Side by side
 | Area | Best practice (01-03) | SmokinGames |

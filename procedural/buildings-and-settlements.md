@@ -1,6 +1,6 @@
 # Buildings and settlements: grammars, tile solvers, kits, roads and a "Village maker"
 
-Checked 10 Oct 2026. This page goes deeper than the buildings part of [models-without-ai.md](models-without-ai.md) (section 2.3, which already covers Müller 2006, CityEngine and the original WFC). It serves roadmap item 32 in [../roadmap/ranked.md](../roadmap/ranked.md) (line 55). License words (CC0, MIT and so on) are explained in [asset-licenses.md](asset-licenses.md).
+Checked 10 Oct 2026. This page goes deeper than the buildings part of [models-without-ai.md](models-without-ai.md) (section 2.3, which already covers Müller 2006, CityEngine and the original WFC). It serves roadmap item 32 in [../roadmap/ranked.md](../roadmap/ranked.md) (line 59). License words (CC0, MIT and so on) are explained in [asset-licenses.md](asset-licenses.md).
 
 How dates were found: github.com and its API could not be reached, so "last release" means the publish time of the newest version in the npm registry (the public package list for JavaScript), read from `https://registry.npmjs.org/<name>`. Where a project is not on npm, the date is marked "not checked".
 
@@ -41,7 +41,7 @@ Quality is judged from READMEs only; no code was run. Package links point at the
 | [Quaternius Medieval Village MegaKit](https://quaternius.itch.io/medieval-village-megakit) | Free "Standard" tier; full kit 300+ grid-snapping walls, roofs, doors, stairs | CC0 on the [itch.io page](https://quaternius.itch.io/medieval-village-megakit) and [OpenGameArt](https://opengameart.org/node/174568); the [Quaternius page](https://quaternius.com/packs/medievalvillagemegakit.html) does not show it in plain HTML |
 | [Quaternius Ultimate Modular Ruins](https://quaternius.com/packs/ultimatemodularruins.html) | 90 models | CC0, kit page |
 
-Warning: Quaternius published a new [Quaternius Asset License (QAL) v1.0](https://quaternius.com/license.html), dated 28 Aug 2026. It allows free use in games without credit, but forbids passing the models on as assets, "whether for free or for payment". That is not CC0. A Studio asset library that lets users download the raw models could break it. Before adding any Quaternius pack, check which license came in that exact download, and keep the copy from the CC0 release if that is the one we have. Kenney pages still say CC0.
+Warning: Quaternius published a new [Quaternius Asset License (QAL) v1.0](https://quaternius.com/license.html), dated 28 Aug 2026. It allows free use in games without credit, but forbids passing the models on as assets, "whether for free or for payment". That is not CC0. A Studio asset library that lets users download the raw models could break it. Before adding any Quaternius pack, check which license came in that exact download, and keep the copy from the CC0 release if that is the one we have. In short: the pack pages still say CC0, while the site-wide QAL v1.0 (28 Aug 2026) says the version in force when you obtained the asset governs [checked 13 Dec 2026: https://quaternius.com/license.html and the pack pages linked above]. Kenney pages still say CC0.
 
 ## 4. SmokinGames today (checked against smokingames commit 481b2a2)
 

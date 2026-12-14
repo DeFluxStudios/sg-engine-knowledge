@@ -1,5 +1,7 @@
 # Plan: procedural humanoid maker in the Studio
 
+> **Out of date (13 Dec 2026):** much of this plan has since been built as the person maker (`sg-person-maker.js`) with an outfit module and an Island Dad preset, and it uses heat-diffusion weights rather than the geodesic voxel binding default named here. See [character-from-parts engine today](../../forges/character-from-parts/05-engine-today.md) and [layered clothing engine today](../../rigging/layered-clothing/04-engine-today.md).
+
 Same method as the animal recipe: numbers make a body, the body knows its own joints, the coat is separate, and the output is the existing 21-joint biped so every move plays. Procedural only, our own code, no GPL files, everything made by clicking in the Studio, every option a Studio control with the recommended default.
 
 ## Build steps
@@ -38,6 +40,7 @@ Same method as the animal recipe: numbers make a body, the body knows its own jo
     Test first: LOD at half the faces still has every bone and region.
 17. **Models you open.** Slice-based joint guess plus draggable markers with symmetry.
     Test first: on each of the 17 library bases the guess lands within 5 cm of the known joints.
+    (Note 13 Dec 2026: the 17 bases were counted at an older commit. The base list now has 20 entries, 10 of them live and 10 retired, so the test would run on the 10 live bases; see [character-from-parts engine today](../../forges/character-from-parts/05-engine-today.md).)
 18. **Studio wiring.** Person body type in the Creature Creator, undo for every control, saves load the same.
     Test first: every control is reachable by clicking and changes the saved recipe.
 

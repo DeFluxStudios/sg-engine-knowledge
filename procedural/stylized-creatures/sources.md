@@ -35,7 +35,7 @@ How checked (pass of 2 Nov): [read 2 Nov] = page opened and compared with our fi
 | https://discourse.threejs.org/t/triangulation-of-sdfs/80861 | read 2 Nov (author meshes SDFs with E. Hartmann's method; sharp edges unsolved) | forum |
 | https://devtalk.blender.org/t/gsoc-2024-draft-smooth-boolean-nodes-and-material-blending/33953 | read 2 Nov (smooth union, difference, intersection on OpenVDB grids) | forum about GPL software, never copy |
 | https://iquilezles.org/articles/distfunctions/ | blocked (404 to our fetcher) | snippet license unconfirmed: write our own from the maths |
-| https://iquilezles.org/articles/smin/ | search 2 Nov (page exists, quadratic smin confirmed in summaries) | snippet license unconfirmed: write our own |
+| https://iquilezles.org/articles/smin/ | read 13 Dec 2026 (page loads; quadratic smin as quoted; earlier: search 2 Nov) | snippet license unconfirmed: write our own |
 | https://threejs.org/examples/webgl_marchingcubes.html | read 2 Nov | MIT (three.js LICENSE via GitHub API) |
 | https://paulbourke.net/geometry/polygonise/ | read 2 Nov; corrected: no license stated | no license stated: build our own table, do not paste |
 | isosurface npm package (Mikola Lysenko), https://github.com/mikolalysenko/isosurface | read 2 Nov (npm registry and GitHub LICENSE) | MIT |

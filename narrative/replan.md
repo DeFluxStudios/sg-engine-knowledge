@@ -2,7 +2,7 @@
 
 Written 8 Oct 2026, against engine v103. Built from `smokingames/narrative-today.md` (what exists, with file:line) and `narrative/how-others-do-it.md` (how Ink, Yarn, articy, Dialogic, RPG Maker, the Creation Kit, Unreal, Unity and Roblox do it). SmokinGames paths are relative to the SmokinGames repository root. The file:line references were taken from those two pages; they were rechecked against commit 2d9c5a4 (engine v106) on 8 Oct 2026, and moved ones are fixed in place.
 
-**Status at commit 2d9c5a4 (engine v106).** Step 0 is built (v105): Studio goals and achievements work on the game server. Step 1 is built (v106): `story-rules.js` shared by browser and server (`public/lib/sg-story-rules.js`, byte copy `packages/game-server/story-rules.js`), `story.vars`, and a Story section in the Studio with variables, Test a condition and Problems (`src/views/developer/studio.html:13042-13068`). Part of step 2 is built: choices carry actions (`dialogue.js:12`), but nodes and choices have no conditions. Achievements are already rules (section 3.10). Steps 3 to 11 are not built; the story editor design (`narrative/story-editor-design.md`) now supersedes the Studio UI in section 5.
+**Status at commit 2d9c5a4 (engine v106).** Step 0 is built (v105): Studio goals and achievements work on the game server. Step 1 is built (v106): `story-rules.js` shared by browser and server (`public/lib/sg-story-rules.js`, byte copy `packages/game-server/story-rules.js`), `story.vars`, and a Story section in the Studio with variables, Test a condition and Problems (`src/views/developer/studio.html:13042-13068`). Part of step 2 is built: choices carry actions (`dialogue.js:12`), but nodes and choices have no conditions. Achievements are already rules (section 3.10). Steps 3 to 11 are not built; the story editor design (`narrative/story-editor-design.md`) now supersedes the Studio UI in section 5. **Status update (13 Dec 2026):** the status above is v106. Later releases built most of the steps: the story checker (v117), triggers (v118), NPC pages (v119), quests with a quest log (v120), the dialogue graph view and flow exits (v121), and camera shots and sequences (v115); dialogue conditions were seen at v203. See the status lines in [ranked.md](../roadmap/ranked.md). This page does not record which data shape was shipped.
 
 ## 1. The idea in one paragraph
 
@@ -82,9 +82,11 @@ Each action kind carries a fixed "runs on" mark, and the Studio shows it beside 
 
 ### 3.4 Events (one list, mostly naming what exists)
 
-One list of event names, each with its arguments. Many already fire: `sg:objectiveComplete`, `sg:dialogueEnd` (sg-dialogue-manager.js:17-20), the 12 model hooks (sg-entity-manager.js:20), the sound-on-event list (studio.html:3319-3351), zone legs (zones.js:1-14). Built in v106: `level.won`, `level.lost`, `objective.done`, `var.changed`, `item.gained`, `resource.gained`, `npc.killed`, `achievement.unlocked` (`sg-story-rules.js:78-87`). New: `trigger.enter`, `trigger.leave`, `interact` (press to use), `var.changed`, `quest.stageReached`, `timer`, `scene.started`, `item.picked`, `npc.killed`. On the server, `progress.js` counts any named event (progress.js:19-23), and since v105 achievements are decided by `story.js` from events with the shared rules (progress.js:4-6).
+One list of event names, each with its arguments. Many already fire: `sg:objectiveComplete`, `sg:dialogueEnd` (sg-dialogue-manager.js:17-20), the 12 model hooks (sg-entity-manager.js:20), the sound-on-event list (studio.html:3319-3351), zone legs (zones.js:1-14). Built in v106: `level.won`, `level.lost`, `objective.done`, `var.changed`, `item.gained`, `resource.gained`, `npc.killed`, `achievement.unlocked` (`sg-story-rules.js:78-87`). New: `trigger.enter`, `trigger.leave`, `interact` (press to use), `quest.stageReached`, `timer`, `scene.started`, `item.picked`. (`var.changed` and `npc.killed` were listed here too, but they were already built in v106.) On the server, `progress.js` counts any named event (progress.js:19-23), and since v105 achievements are decided by `story.js` from events with the shared rules (progress.js:4-6).
 
 ### 3.5 Triggers (new)
+
+> Superseded (13 Dec 2026): the later design in [story-editor-design.md](story-editor-design.md) section 2.3 uses a different shape (`story.beats` with `then` and `runs` in place of `do` and `once`). Which shape v118 shipped is not recorded here.
 
 ```js
 scene.triggers = [{
@@ -99,6 +101,8 @@ scene.triggers = [{
 Trigger volumes are new models with url `__trigger_volume__`, a box or a circle, the same pattern as today's `__goal_zone__` (studio.html:12479). They are dragged and sized in the viewport, and the same handles replace the six typed numbers on zone legs (studio.html:8357-8370, `sgSetLegAABB`). The server checks entry each tick, as `zones.js` already does for legs and ports.
 
 ### 3.6 Quests (new; today's objectives become stage goals)
+
+> Superseded (13 Dec 2026): the later design in [story-editor-design.md](story-editor-design.md) section 2.3 keeps quests in `story.quests`, with stages as a list of `{ n, journal }` instead of an object keyed by number. Which shape v120 shipped is not recorded here.
 
 ```js
 sgGame.quests = { wolves: {
@@ -281,7 +285,7 @@ Each step ships as its own engine release, with old games proven unchanged by th
 | 8 | Flow conditional exits | A branching demo reaches both endings in the walker | S |
 | 9 | Line ids, export and import of lines as CSV, voice per line | Every node has a unique line id; a round trip loses no text | S-M |
 | 10 | Text view for dialogue; background talk; quest roles | Text round trip; the best-match pick is seeded and repeatable | M |
-| 11 | Cutscene timeline that runs actions on a clock (roadmap item 5) | Separate plan | L |
+| 11 | Cutscene timeline that runs actions on a clock (roadmap item 9) | Separate plan | L |
 
 Steps 0 to 3 come first: they fix today's silent server failures and give every later step one rules file and a checker.
 

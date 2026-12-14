@@ -2,7 +2,7 @@
 
 Date: 10 Oct 2026. SmokinGames commit `481b2a2` (engine v109). Read-only survey; nothing in smokingames or mmobuilder was changed.
 
-Sources: SmokinGames claims cite `file:line` at `481b2a2`. Blender claims link the Blender manual (docs.blender.org, `latest` = the 4.x/5.x line). The manual pages were not fetched in this session; the links follow the manual's known layout and should be opened to confirm wording. Two rows (retargeting add-ons, root motion) rest on general knowledge, not the manual, and are marked "search copy". mmobuilder has no rigging or animation code of its own outside `depreciated/` (only a copy of three.js `SkeletonUtils.js` at `mmobuilder/public/libs/three/examples/jsm/utils/SkeletonUtils.js`), so it adds nothing in this area.
+Sources: SmokinGames claims cite `file:line` at `481b2a2`. Blender claims link the Blender manual (docs.blender.org, `latest` = the 4.x/5.x line). The manual pages were not fetched in this session; the links follow the manual's known layout and should be opened to confirm wording. A later review fetched all of these links on 10 Oct 2026, fixed 5 dead ones and read 8 claims against the page text; see [review-notes.md](review-notes.md). Two rows (retargeting add-ons, root motion) rest on general knowledge, not the manual, and are marked "search copy". mmobuilder has no rigging or animation code of its own outside `depreciated/` (only a copy of three.js `SkeletonUtils.js` at `mmobuilder/public/libs/three/examples/jsm/utils/SkeletonUtils.js`), so it adds nothing in this area.
 
 ## Words used once
 
@@ -35,6 +35,8 @@ Sources: SmokinGames claims cite `file:line` at `481b2a2`. Blender claims link t
 Searched and not found in the Forge: keyframe posing on a timeline, IK, bone constraints, shape keys, a pose library, clip layering, curve editing, root motion.
 
 ## Gap table
+
+The effort figures here are this page's own guesses on its own scale; [forge-roadmap.md](forge-roadmap.md) holds the one estimate to plan by.
 
 | Blender feature | Forge today | Gap | Plain-Forge design | Effort | Value |
 |---|---|---|---|---|---|

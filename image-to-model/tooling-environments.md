@@ -57,7 +57,7 @@ The Tencent license is the deciding factor, not the code. In plain words (2.1 LI
 TRELLIS itself is MIT, but its README warns that some sub-parts have their own licenses (TRELLIS README lines 329-333; TRELLIS.2 README lines 316-320). Reading those licenses:
 
 - **diffoctreerast** is a derivative of Inria's Gaussian-splatting rasteriser and keeps its terms: use "for research purposes ... non-commercially" ([diffoctreerast LICENSE](https://raw.githubusercontent.com/JeffreyXiang/diffoctreerast/master/LICENSE), lines 27-29). The mip-splatting rasteriser installed by `--mipgaussian` comes from the same Inria code ([diff-gaussian-rasterization LICENSE](https://raw.githubusercontent.com/graphdeco-inria/diff-gaussian-rasterization/main/LICENSE.md), lines 34-35). Both are needed only to render Gaussian-splat or radiance-field previews, not to get a mesh.
-- **nvdiffrast** (used for texture baking in the demo) and **nvdiffrec** (TRELLIS.2's material renderer) are NVIDIA non-commercial; see section 3.
+- **nvdiffrast** (used for texture baking in the demo) and **nvdiffrec** (TRELLIS.2's material renderer) are NVIDIA non-commercial; see section 3. A second route now avoids both: ComfyUI's native TRELLIS.2 nodes (31 Aug 2026) remove nvdiffrast and nvdiffrec, need no compiled CUDA extensions, and add a UV unwrap node and normal and AO bakes [checked 13 Dec 2026: https://blog.comfy.org/p/trellis2-and-pixal3d-are-now-native].
 - **pymeshfix** is AGPL-3 and **igraph** is GPL (PyPI classifiers, [pymeshfix](https://pypi.org/pypi/pymeshfix/json), [igraph](https://pypi.org/pypi/igraph/json)).
 - Modified **FlexiCubes** is Apache-2.0 ([FlexiCubes LICENSE](https://raw.githubusercontent.com/nv-tlabs/FlexiCubes/main/LICENSE.txt)); **CuMesh** and **FlexGEMM** are MIT ([CuMesh](https://raw.githubusercontent.com/JeffreyXiang/CuMesh/main/LICENSE), [FlexGEMM](https://raw.githubusercontent.com/JeffreyXiang/FlexGEMM/main/LICENSE)); **utils3d** is MIT ([LICENSE](https://raw.githubusercontent.com/EasternJournalist/utils3d/main/LICENSE)).
 
@@ -99,7 +99,7 @@ The Stability AI Community License allows free commercial use only for organizat
 
 | Item | ComfyUI | ComfyUI-3D-Pack | ComfyUI-Hunyuan3DWrapper |
 |---|---|---|---|
-| License | **GPL-3.0** ([LICENSE](https://raw.githubusercontent.com/comfyanonymous/ComfyUI/master/LICENSE)) | MIT ([LICENSE](https://raw.githubusercontent.com/MrForExample/ComfyUI-3D-Pack/main/LICENSE)) | No LICENSE file found on `main` or `master` (fetch returned 404); treat as "all rights reserved" until clarified. It bundles Tencent's Hunyuan code, so the Tencent license applies too |
+| License | **GPL-3.0** ([LICENSE](https://raw.githubusercontent.com/Comfy-Org/ComfyUI/master/LICENSE); the repo moved from comfyanonymous to Comfy-Org [checked 13 Dec 2026: https://github.com/Comfy-Org/ComfyUI]) | MIT ([LICENSE](https://raw.githubusercontent.com/MrForExample/ComfyUI-3D-Pack/main/LICENSE)) | Tencent Hunyuan 3D 2.0 Community License, in `LICENSE.txt` (dated 21 Jan 2025). The first check on 11 Oct looked for `LICENSE` without `.txt` and got a 404 [checked 13 Dec 2026: https://raw.githubusercontent.com/kijai/ComfyUI-Hunyuan3DWrapper/main/LICENSE.txt]. The territory limits of the Hunyuan license therefore apply to the node code too |
 | Python / CUDA | Not pinned; current requirements include `torch`, `transformers>=4.50.3`, frontend packages ([requirements.txt](https://raw.githubusercontent.com/comfyanonymous/ComfyUI/master/requirements.txt)) | Tested on Windows 10/11, Python 3.12, CUDA 12.4, torch 2.5.1 ([README](https://raw.githubusercontent.com/MrForExample/ComfyUI-3D-Pack/main/README.md), lines 21-24) | Windows 11, Python 3.12, torch 2.6.0 + CUDA 12.6 ([readme](https://raw.githubusercontent.com/kijai/ComfyUI-Hunyuan3DWrapper/main/readme.md), lines 30-39) |
 | Compiled parts | — | spconv-cu126, cumm, nerfacc, slangtorch, plus prebuilt wheels and runtime C++ builds (needs Visual Studio Build Tools or gcc, README line 30); uses **nvdiffrast** for texture baking (line 279) | Prebuilt `custom_rasterizer` wheel or build from source (readme lines 39, 57-58) |
 | Notable packages | — | **pymeshlab** (GPL-3), **pymeshfix** (AGPL-3), **igraph** (GPL), open3d, libigl (MPL-2.0), rembg, realesrgan, kiuikit (Apache-2.0) ([requirements.txt](https://raw.githubusercontent.com/MrForExample/ComfyUI-3D-Pack/main/requirements.txt)) | **pymeshlab**, xatlas, diffusers ([requirements.txt](https://raw.githubusercontent.com/kijai/ComfyUI-Hunyuan3DWrapper/main/requirements.txt)) |
@@ -128,11 +128,11 @@ The 3D-Pack's `install.py` runs `pip install` through `subprocess` and force-rei
 | Item | Meshy API | Tripo API | Hunyuan3D on Tencent Cloud |
 |---|---|---|---|
 | Auth | API key sent as `Authorization: Bearer msy_...` ([Meshy auth docs](https://docs.meshy.ai/api/authentication)) | API key from the platform; credits are separate from Web App credits ([Tripo help](https://www.tripo3d.ai/help/credit/how-do-credits-work), search copy only) | Tencent Cloud account with signed API requests; regions `ap-singapore` and `na-siliconvalley` ([API doc](https://www.tencentcloud.com/document/product/1284/75281), search copy only) |
-| Price per generation | Image to 3D: Meshy-6 20 credits without texture, 30 with; older models 5 / 15 ([pricing page](https://docs.meshy.ai/api/pricing); page renders numbers in script, so figures are **search copy only**, 11 Oct 2026) | Credits at **$0.01 each**; one model about 25-50 credits, so about **$0.25-0.50**; rigging 25 credits ([Tripo OpenAPI announcement](https://www.tripo3d.ai/blog/announcement-tripo-openapi-platform-payment-system), search copy only; page returns 403 to scripts) | Pro edition postpaid **$0.02 per credit**; packs 1,000 credits for $15 to 100,000 for $1,350; 200 free credits; credits per job not found (search copy only, 11 Oct 2026). A reseller lists $0.02 per image ([Atlas Cloud](https://www.atlascloud.ai/es/providers/tencent), search copy only) |
+| Price per generation | Image to 3D: 20 credits without texture, 30 with (said for Meshy-6 on 11 Oct; the same for the current meshy-7.1 [checked 13 Dec 2026: https://docs.meshy.ai/en/api/pricing]); older models 5 / 15 ([pricing page](https://docs.meshy.ai/api/pricing); page renders numbers in script, so the 11 Oct figures were **search copy only**) | Credits at **$0.01 each**; one model about 25-50 credits, so about **$0.25-0.50**; rigging is $0.25 per task, stated in dollars (was listed as 25 credits) [checked 13 Dec 2026: https://developers.tripo3d.ai/en/models/rig] ([Tripo OpenAPI announcement](https://www.tripo3d.ai/blog/announcement-tripo-openapi-platform-payment-system), search copy only; page returns 403 to scripts) | Pro edition postpaid **$0.02 per credit**; packs 1,000 credits for $15 to 100,000 for $1,350; 200 free credits; credits per job not found (search copy only, 11 Oct 2026). A reseller lists $0.02 per image ([Atlas Cloud](https://www.atlascloud.ai/es/providers/tencent), search copy only) |
 | Rate limits | 20 requests per second on all paid tiers; 10-100 tasks queued at once by tier; Enterprise 100 rps ([rate limits](https://docs.meshy.ai/api/rate-limits)) | Not read | 3 concurrent Pro jobs, 1 Rapid job, 20 requests per second by default (search copy only) |
 | Output formats | GLB, FBX, OBJ, USDZ and others (per Meshy API endpoint list; not re-checked field by field) | GLB, FBX, OBJ and others (not re-checked) | GLB/OBJ (not re-checked) |
 | Who owns outputs | **Free plan: Meshy owns the output**; **paid plan: you own it**. Meshy gets a worldwide license to your content to run the service; anything posted to the Community is CC0 or CC BY-NC ([Terms of Use](https://www.meshy.ai/terms-of-use), section 3.2-3.3) | Help pages say paid users own outputs and may use them commercially; free users may not. Another Tripo page says free outputs are CC BY 4.0. They conflict ([help page](https://www.tripo3d.ai/help/privacy-policy/can-i-use-models-commercially), search copy only; [Terms](https://www.tripo3d.ai/terms) return 403 to scripts) | Not found in English docs; if model 2.x terms carry over, the territory limits (no EU/UK/South Korea) would matter. Unverified |
-| Training on uploads | Terms forbid you using outputs to train competing AI; Meshy uses "Aggregated Statistics", which it says exclude Customer Input and Output ([Terms of Use](https://www.meshy.ai/terms-of-use)). The [privacy policy](https://www.meshy.ai/privacy-policy) keeps data "as long as we deem necessary" | Help page says Tripo will not train on paid users' inputs/outputs; no such promise for free users (search copy only) | Not found |
+| Training on uploads | Terms forbid you using outputs to train competing AI; since the Terms update of 4 Dec 2026 (section 2.9), Meshy may train, validate and improve its services on non-Enterprise customers' inputs and outputs, with opt-out by email. The 11 Oct reading said its "Aggregated Statistics" excluded Customer Input and Output, which no longer holds [checked 13 Dec 2026: https://www.meshy.ai/cs/terms-of-use]. Unreleased art uploaded on a non-Enterprise plan may be trained on ([Terms of Use](https://www.meshy.ai/terms-of-use)). The [privacy policy](https://www.meshy.ai/privacy-policy) keeps data "as long as we deem necessary" | Help page says Tripo will not train on paid users' inputs/outputs; no such promise for free users (search copy only) | Not found |
 | Latency | Asynchronous tasks you poll or receive by webhook; typically minutes (not measured here) | Asynchronous tasks (not measured) | Asynchronous jobs (not measured) |
 
 Hosted APIs avoid every install and dependency problem above: you upload an image and download a file. The trade-offs are cost per model, sending reference images to a third party (Tencent's endpoints are in Singapore and Silicon Valley), and terms that can change. Meshy's free-plan clause is the sharpest trap: outputs made on a free account belong to Meshy.
@@ -161,7 +161,7 @@ Hosted APIs avoid every install and dependency problem above: you upload an imag
 | **pymeshfix** | AGPL-3 | Yes to run in-house; network use by others triggers source release | [PyPI](https://pypi.org/pypi/pymeshfix/json) |
 | **igraph** | GPL | As pymeshlab | [PyPI](https://pypi.org/pypi/igraph/json) |
 | **bpy** (Blender as Python module) | GPL-3.0 | As pymeshlab | [PyPI](https://pypi.org/pypi/bpy/json) |
-| **ComfyUI** | GPL-3.0 | As pymeshlab | [LICENSE](https://raw.githubusercontent.com/comfyanonymous/ComfyUI/master/LICENSE) |
+| **ComfyUI** | GPL-3.0 | As pymeshlab | [LICENSE](https://raw.githubusercontent.com/Comfy-Org/ComfyUI/master/LICENSE) |
 | **CGAL** (Hunyuan 2.1 Docker) | Mostly GPL-3 / LGPL, or paid commercial license | As pymeshlab | [cgal.org](https://www.cgal.org/license.html) |
 | xatlas (UV unwrapping) | MIT (C++ and Python wrapper) | Yes | [LICENSE](https://raw.githubusercontent.com/jpcy/xatlas/master/LICENSE), [PyPI](https://pypi.org/pypi/xatlas/json) |
 | torchmcubes | MPL-2.0 (file-level copyleft: share changes to its own files only) | Yes | [LICENSE](https://raw.githubusercontent.com/tatsy/torchmcubes/master/LICENSE) |
@@ -208,6 +208,7 @@ Hosted APIs avoid every install and dependency problem above: you upload an imag
 | TRELLIS | kaolin, spconv, xformers, flash-attn, FlexiCubes, utils3d | Apache-2.0 / BSD / MIT | Yes |
 | TRELLIS.2 | code + weights | MIT | Yes |
 | TRELLIS.2 | nvdiffrast, nvdiffrec | NVIDIA NC | **No** |
+| TRELLIS.2 (ComfyUI native nodes) | no nvdiffrast or nvdiffrec; runs inside ComfyUI (GPL-3) [checked 13 Dec 2026: https://blog.comfy.org/p/trellis2-and-pixal3d-are-now-native] | MIT model, GPL-3 host | In-house only |
 | TRELLIS.2 | CuMesh, FlexGEMM, flash-attn | MIT / BSD | Yes |
 | TripoSR | code + weights | MIT | Yes |
 | TripoSR | torchmcubes | MPL-2.0 | Yes |
@@ -225,7 +226,7 @@ Hosted APIs avoid every install and dependency problem above: you upload an imag
 | ComfyUI-3D-Pack | node code | MIT | Yes |
 | ComfyUI-3D-Pack | nvdiffrast | NVIDIA NC | **No** |
 | ComfyUI-3D-Pack | pymeshlab, pymeshfix, igraph | GPL / AGPL | GPL |
-| ComfyUI-Hunyuan3DWrapper | node code | none found | **Unclear** |
+| ComfyUI-Hunyuan3DWrapper | node code | Tencent Hunyuan 3D 2.0 Community (`LICENSE.txt`) | as Hunyuan |
 | ComfyUI-Hunyuan3DWrapper | Hunyuan code + weights | Tencent Community | as Hunyuan |
 | UniRig | code + weights | MIT | Yes |
 | UniRig | bpy 4.2 | GPL-3 | GPL |
@@ -252,7 +253,7 @@ Hosted APIs avoid every install and dependency problem above: you upload an imag
 
 **Example: Hunyuan3D 2.1 shape + texture, 29 GB VRAM**, so it needs a 48 GB card such as an NVIDIA L40S (a 24 GB RTX 4090 can only do shape, or texture in low-VRAM mode).
 
-GPU rental prices read 11 Oct 2026 from [RunPod pricing](https://www.runpod.io/pricing): L40S $0.79/h (Community Cloud) or $1.09/h (Secure Cloud); RTX 4090 $0.34/h or $0.74/h; A100 PCIe $1.19/h Community. "Community Cloud" runs on hosts owned by third parties; for unreleased game art, the Secure Cloud price is the fair one.
+GPU rental prices read 11 Oct 2026 from [RunPod pricing](https://www.runpod.io/pricing): L40S $0.79/h (Community Cloud) or $1.09/h (Secure Cloud); RTX 4090 $0.34/h or $0.74/h; A100 PCIe $1.19/h Community. On 13 Dec 2026 the page listed RTX 4090 at $0.89/h and A100 PCIe at $2.09/h (Secure), with no community rate, and L40S still at $1.09/h, so the table below holds [checked 13 Dec 2026: https://www.runpod.io/pricing]. "Community Cloud" runs on hosts owned by third parties; for unreleased game art, the Secure Cloud price is the fair one.
 
 | Use pattern | Hours/month | GPU cost at $1.09/h (L40S Secure) |
 |---|---|---|
@@ -271,7 +272,7 @@ All figures are **estimates** and will change with GPU market prices.
 **Disqualified as shipped** (a non-commercial piece sits in the normal path):
 
 - **InstantMesh** (requires nvdiffrast).
-- **TRELLIS** and **TRELLIS.2** with texturing (nvdiffrast, nvdiffrec; TRELLIS's preview renderers are Inria research-only). TRELLIS shape-only mesh export without those renderers is MIT, but it is not the documented setup and would need re-engineering and re-checking.
+- **TRELLIS** and **TRELLIS.2** with texturing (nvdiffrast, nvdiffrec; TRELLIS's preview renderers are Inria research-only). TRELLIS shape-only mesh export without those renderers is MIT, but it is not the documented setup and would need re-engineering and re-checking. **Update (13 Dec 2026):** this no longer holds for TRELLIS.2 run through ComfyUI's native nodes, which drop nvdiffrast and nvdiffrec [checked 13 Dec 2026: https://blog.comfy.org/p/trellis2-and-pixal3d-are-now-native]; see the conditions list below.
 - **TripoSG** as shipped (diso is CC BY-NC). Usable only after swapping the mesh extractor.
 - **ComfyUI-3D-Pack** texture baking (nvdiffrast).
 - **Hunyuan3D 2.x** (and the ComfyUI wrapper) for any game played in the EU, UK or South Korea: the license forbids using the *outputs* there. For a web game reachable worldwide this is effectively disqualifying.
@@ -282,6 +283,7 @@ All figures are **estimates** and will change with GPU market prices.
 - **TripoSR** (MIT all the way: model, weights, torchmcubes MPL-2.0, rembg MIT with Apache-2.0 u2net). The cleanest chain, and the lowest quality.
 - **UniRig** (MIT) for rigging, run in-house only; its Blender (`bpy`) dependency is GPL, which is fine as long as it is never shipped inside the product.
 - **ComfyUI** itself (GPL-3) as an in-house tool only, never bundled into the Studio, and only with vetted nodes.
+- **TRELLIS.2 through ComfyUI's native nodes** (MIT model, no nvdiffrast or nvdiffrec), in-house only under the same ComfyUI conditions [checked 13 Dec 2026: https://blog.comfy.org/p/trellis2-and-pixal3d-are-now-native]. Check the licenses of the other models its pipeline loads before relying on it.
 - **Meshy** and **Tripo** hosted APIs on a **paid** plan, accepting per-model fees, uploading reference art to a third party, and terms that can change.
 
 **RigNet** is GPL and needs paid Maya for FBX, and is old; not worth the setup.

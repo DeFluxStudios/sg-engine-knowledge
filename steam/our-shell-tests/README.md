@@ -4,7 +4,7 @@
 What does our own Windows shell for Steam, GameShell.exe, do today, and what did testing it on the owner's PC show? A shell is a program that packs our web game into a normal desktop app with its own window.
 
 ## Short answer
-- GameShell.exe is our own C++ program on WebView2 (Microsoft's Chromium-based web view). It builds with Steamworks SDK 1.63. It opens the live game (online mode) or a copy inside the build (offline mode).
+- GameShell.exe is our own C++ program on WebView2 (Microsoft's Chromium-based web view). It builds with Steamworks SDK 1.63. (Note 13 Dec 2026: the current SDK is 1.65; see `../wrapper-choice/README.md`.) It opens the live game (online mode) or a copy inside the build (offline mode).
 - On 4 Nov 2026 it held 60 frames per second at 1280x800, the same as Chrome. But it had one freeze of 8 to 10 seconds in each run. The cause is not known yet.
 - Testing found a bug: the shell made `window.SG` read-only, so the achievements module crashed. Saves, level progress and achievements failed in every Steam build. It is fixed.
 - The Steam overlay is **still unproven**. Steam was never logged in on this PC, so no overlay test ran.

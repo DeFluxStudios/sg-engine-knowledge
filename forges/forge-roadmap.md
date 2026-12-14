@@ -1,5 +1,7 @@
 # Forge roadmap: Blender-quality tools without the clutter
 
+> **Out of date (13 Dec 2026):** items 0, 1 and 2 are done as of engine v203: Undo and Redo cover every edit, New asks before losing work, the plain names are in, and all 32 forge gates were green on 6 Dec. The Flora Creator now makes plants from a preset and a seed, and a Texture Creator with procedural presets exists, so items 8 and 31 overlap [technology/texture-creation/06-build-plan.md](../technology/texture-creation/06-build-plan.md). See [forges-today.md](forges-today.md). The "Where things stand" list below is the October record.
+
 Written 10 Oct 2026 against SmokinGames commit `481b2a2` (engine v109). mmobuilder has no git history, so its line numbers are as of this date (paths are under the inner `mmobuilder/` folder of the MMOBuilder working copy, the live copy). mmobuilder is read only. Anything useful is rebuilt inside SmokinGames, never copied across as-is.
 
 This page merges the six Forge surveys and the three mmobuilder surveys in this repo into one ranked plan. The detail and links are in those pages:
@@ -9,7 +11,7 @@ This page merges the six Forge surveys and the three mmobuilder surveys in this 
 - `forges/workspace-without-bloat.md` (how Blender organizes its tools, and where people find it overwhelming)
 - `mmobuilder/survey.md`, `mmobuilder/asset-oriented-programming.md`, `mmobuilder/voxel-world-generators.md`
 
-**About the Blender links.** Nobody opened the Blender manual pages in the sessions that wrote these surveys. The links were written from the manual's known layout (`docs.blender.org/manual/en/latest/...`), so treat every one as a search copy until someone opens it. Two rows (retargeting add-ons and root motion) rest on general knowledge, not the manual.
+**About the Blender links.** Nobody opened the Blender manual pages in the sessions that wrote these surveys. The links were written from the manual's known layout (`docs.blender.org/manual/en/latest/...`), so treat every one as a search copy until someone opens it. Two rows (retargeting add-ons and root motion) rest on general knowledge, not the manual. A later review fetched all of these links on 10 Oct 2026, fixed 5 dead ones and read 8 claims against the page text; see [review-notes.md](review-notes.md).
 
 ## Terms (each explained once)
 
@@ -31,7 +33,7 @@ This page merges the six Forge surveys and the three mmobuilder surveys in this 
 - There is **no keyframe posing**. Animate only plays existing clips or bakes motion driven by sliders.
 - There is **no point, line or face editing**, no **picture layout or painting**, no **material editor**, and no **tree made from settings**. The Flora Forge only prepares imported files (`flora-forge.js:168-180`).
 - mmobuilder has a working **voxel world generator** (`public/js/asset-creator.js:1085-1167`), seeded **Perlin noise**, a smooth random-looking pattern that repeats exactly for the same seed (`public/js/genesis.js:30-96`), and **assets that carry their own behavior** inside the model file (`public/js/unified-script-manager.js:70-93`, `public/js/AssetSystem.js:116-190`).
-- **mmobuilder's code has no "generous attribution".** It records one seller per asset (`server/commerceManager.js:158-167`), and the credit is lost when someone remixes the asset (`public/js/asset-creator.js:2472-2541`). The SmokinGames credits page is already ahead (`src/services/CreditsService.js:1-35`, `:195-210`). Credit that follows a piece back through everything it came from is a new SmokinGames design, built on CreditsService.
+- **mmobuilder's code has no "generous attribution".** The full finding is in [asset-oriented-programming.md](../mmobuilder/asset-oriented-programming.md). Credit that follows a piece back through everything it came from is a new SmokinGames design, built on CreditsService.
 - **Gate status is unproven.** The last nightly run (8 Oct, tree `e61a9e7`) fell back to the software renderer partway through. Most red Forge gates therefore need a clean rerun on `481b2a2` before they count as real defects (`reports/nightly/latest.md:5-7`). That rerun is item 0.
 
 ## Workspace rules (every item must follow these)
@@ -84,7 +86,7 @@ This is not a feature. Rerun the 26 Character Forge gates and the 6 Flora Forge 
 |---|---|
 | User gets | Every button says what it does |
 | Plain Forge design | Renames: Download GLB becomes **Download model file**, Auto-Weight becomes **Fit skin to bones**, Skin influence becomes **Bone reach**, Generate Rig becomes **Build skeleton**, Low-Poly becomes **Simple body**, Join becomes **Attach to body**, and headSize becomes **Head size**. In the Flora Forge: Tier / lod0 becomes **Detail level: Near / Far**, Triangle budget becomes **Detail (shape count)**, Texture size becomes **Picture sharpness: Low / Medium / High / Highest**, and Leaf cut-out becomes **Leaf edge: Soft to Sharp**. The four hover-only tips are dropped and their meaning moves into the labels ("Rig as animal (four legs)"). Skeleton buttons stop using color to carry meaning |
-| Blender match | Blender's own interface guidelines warn against jargon. Here the Forges go further than Blender |
+| Blender match | Blender's own interface guidelines warn against jargon (search copy only: the guidelines overview page does not say so, and a subpage was not opened [checked 13 Dec 2026: https://developer.blender.org/docs/features/interface/human_interface_guidelines/]). Here the Forges go further than Blender |
 | mmobuilder reuse | None |
 | Effort | S |
 | Depends on | none |
@@ -96,7 +98,7 @@ This is not a feature. Rerun the 26 Character Forge gates and the 6 Flora Forge 
 |---|---|
 | User gets | Type what you want ("mirror", "smooth", "save") and do it, wherever it lives |
 | Plain Forge design | A **Find an action** box at the top of Tools (Ctrl+K; on phones it sits in the Menu). Each result shows its label, the step it belongs to and its shortcut key. Actions from another step show grayed with **Go to step**. A right-click or long press on any result offers **Add to My tools**. The My tools group stays hidden until something is added |
-| Blender match | Menu Search (F3) and Quick Favorites (Q) (`https://docs.blender.org/manual/en/4.1/interface/controls/templates/operator_search.html`, search copy) |
+| Blender match | Menu Search (F3) and Quick Favorites (Q) (`https://docs.blender.org/manual/en/4.1/interface/controls/templates/operator_search.html`, search copy; that page covers Operator Search, not F3, and the claim that F3 hides actions from other modes is unproven, see `forges/review-notes.md`) |
 | mmobuilder reuse | None |
 | Effort | M |
 | Depends on | 2 (search works on the plain names) |
