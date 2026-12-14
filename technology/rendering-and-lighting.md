@@ -6,7 +6,7 @@ Written 8 Oct 2026. It covers the drawing technology open to a three.js engine, 
 
 | Area | What the engine does | Where |
 |---|---|---|
-| Renderer | `THREE.WebGLRenderer` (WebGL 2). The engine serves its own three.js copy, which is r184; only the npm copy in `node_modules` is 0.182 (corrected 13 Dec 2026, see [captured-scenery.md](captured-scenery.md) section on the three.js version) | `public/lib/sg-scene-manager.js:91`, `public/lib/three/build/three.core.js:6`, `node_modules/three/package.json` |
+| Renderer | `THREE.WebGLRenderer` (WebGL 2). The engine serves its own three.js copy, which is r184; only the npm copy in `node_modules` is 0.182 (corrected 13 Dec 2026, see [captured-scenery.md](captured-scenery.md) SmokinGames section) | `public/lib/sg-scene-manager.js:91`, `public/lib/three/build/three.core.js:6`, `node_modules/three/package.json` |
 | Shadows | PCF soft shadow maps. The Studio offers Off, Single or Cascaded, and Cascaded is the default (three.js CSM addon: 3 cascades, 200 m, 2048 px maps) | `sg-scene-manager.js:95-96`, `sg-scene-manager.js:811-819`, `sg-sky-manager.js:1907-1985` |
 | Environment light | The sky is drawn into a small cube map, which is filtered with PMREM and used as the scene's environment map | `sg-sky-manager.js:1807-1880` |
 | Look (post effects) | Lazy EffectComposer chain: render, bloom (UnrealBloomPass), vignette, output, SMAA (order corrected 13 Dec 2026 to match [photoreal-lighting-web.md](photoreal-lighting-web.md) section 3 and its local checks, which read the chain in code). Tone mapping options are none, linear, Reinhard, ACES, AgX and Neutral. Runs in play mode only | `sg-scene-manager.js:112-241` |

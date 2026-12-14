@@ -194,7 +194,7 @@ SmokinGames has objectives and dialogue on the server (`packages/game-server/dia
 | Rank | Gap | Why it matters | Effort |
 |---|---|---|---|
 | 1 | ~~Shared game variables~~ (built in v106), ~~with conditions in dialogue~~ (built by v203) | Gives characters memory, and makes branching stories and quests possible | Done |
-| 2 | ~~Signals: clickable "when X, then Y" wiring in the Studio~~ (Triggers card, v118) | The event-trigger UI the owner asked for | Medium |
+| 2 | ~~Signals: clickable "when X, then Y" wiring in the Studio~~ (Triggers card, v118) | The event-trigger UI the owner asked for | Done |
 | 3 | Quest graph (steps, branches, rewards) built on the existing objectives (numbered stages with On complete and On fail came in v120; whether branches are drawn as a graph is not recorded) | Story goals beyond a flat list | Medium |
 | 4 | Dialogue as a text script with a test-run button (Dialogue Manager style) | Typing scripts is much faster for writers than filling in forms | Medium |
 | 5 | Localisation by key | Cheap now, costly later; needed by 1 and 4 | Small-medium |

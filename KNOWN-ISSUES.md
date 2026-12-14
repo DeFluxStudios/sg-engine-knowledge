@@ -24,6 +24,6 @@ These came up in the 13 Dec 2026 check for repeated and out-of-date facts and we
 
 - DINOv3 and RMBG-2.0 in the TRELLIS.2 pipeline: only a third-party card says so.
 - The current Xbox Accessibility Guidelines address: devdocs.xbox.com redirects to the docs home page in automated reads, and the Microsoft Learn copy calls itself an archive.
-- A citable page for the WebKitGTK license; the steamworks.js last commit date; the Blender 3.5 notes section on hair assets; IRC 2024 stair and ceiling values; the Godot CSG quotes.
+- A citable page for the WebKitGTK license; the steamworks.js last commit date; IRC 2024 stair and ceiling values; the Godot CSG quotes.
 - The character-replacements date (8 or 9 Oct) in procedural/character-replacements.md.
 - Perspective error ("several percent" vs "not measured") in technology/prop-creation/.

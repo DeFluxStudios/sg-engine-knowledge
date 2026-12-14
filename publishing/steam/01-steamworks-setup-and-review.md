@@ -2,7 +2,7 @@
 
 ## The fee
 - Steam Direct costs $100 per app. It is not refunded, but Valve pays it back once the app earns $1,000 in adjusted gross revenue. Only an Admin on the partner account can pay, and only the payer can use the app credit. [read 2 Nov] https://partner.steamgames.com/doc/gettingstarted/appfee
-- A demo is not a separate paid app: it is a demo-type app made from the base game in Steamworks. [recall; corrected 2 Nov: the Next Fest page does not describe demo apps, so confirm on Valve's demos page before relying on it] Still open: the Dec 8 Q&A was postponed when the February fest was canceled (Valve promised an update early in 2027), so as of 13 Dec 2026 ask in a Steamworks support ticket or at the June 2027 fest Q&A (steam/OPEN-ITEMS.md).
+- A demo is not a separate paid app: it is a demo-type app made from the base game in Steamworks. [recall; corrected 2 Nov: the Next Fest page does not describe demo apps, so confirm on Valve's demos page before relying on it] Still open: the Dec 8 Q&A was postponed when the February fest was canceled (Valve promised an update early in 2027) [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/], so as of 13 Dec 2026 ask in a Steamworks support ticket or at the June 2027 fest Q&A (steam/OPEN-ITEMS.md).
 - Paying the $100 fee for a game is the studio owner's decision, not something to plan around in these notes.
 
 ## Two reviews

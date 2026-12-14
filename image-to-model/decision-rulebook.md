@@ -261,4 +261,4 @@ Smallest useful first. Effort: S = days, M = 1-3 weeks, L = more than 3 weeks. A
 | B10 | Geodesic voxel skinning for blob and serpent meshes | M | D24 without a template |
 | B11 | Quadruped and bird templates (own CC0 bases, procedural-characters.md:82). The engine already has a 22-joint four-legged rig, so the evaluation rates the quadruped part M and only the bird part L (see [rigging/animals](../rigging/animals/README.md)) | L | Animals |
 | B12 | PatchMatch fill, delighting, material preset library | M | D14-D16 quality |
-| B13 | Server/publish extras: Instant Meshes, BBW, optional photogrammetry path (Instant Meshes gets little upkeep: its last push was 2022-01-03, per a search copy; consider AutoRemesher or Blender QuadriFlow) [checked 13 Dec 2026: https://github.com/wjakob/instant-meshes] | M | Hero quality |
+| B13 | Server/publish extras: Instant Meshes, BBW, optional photogrammetry path (Instant Meshes gets little upkeep: its last push was in early 2022 (2022-01-03 per a search copy; GitHub would not show the date); consider AutoRemesher or Blender QuadriFlow) [checked 13 Dec 2026: https://github.com/wjakob/instant-meshes] | M | Hero quality |

@@ -1,6 +1,6 @@
 # Models without AI: how AI 3D generators work, and the procedural ways to match them
 
-Status: research note, 8 Oct 2026. Outside links were checked on 8 Oct 2026; where a page could only be read from a search copy, the line says so. Section 1 is a shorter copy of [AI image-to-3D tools](../image-to-model/ai-tools-evaluated.md) sections 1.1 to 1.4; that page is the one kept up to date. It also covers TRELLIS.2, Hunyuan3D 2.5 and 3.0, and each tool's license (Hunyuan's territory clause is the main reason that page advises against it). Its table is the 8 Oct 2026 summary.
+Status: research note, 8 Oct 2026. Outside links were checked on 8 Oct 2026; where a page could only be read from a search copy, the line says so. Section 1 is a shorter copy of [AI image-to-3D tools](../image-to-model/ai-tools-evaluated.md) sections 1.1 to 1.4; that page is the one kept up to date. It also covers TRELLIS.2, Hunyuan3D 2.5 and 3.0, and each tool's license (Hunyuan's territory clause is the main reason that page advises against it). The table in section 1 below is the 8 Oct 2026 summary.
 
 ## 1. How AI 3D generators work, in plain words
 
