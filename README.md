@@ -158,6 +158,21 @@ The Forges are now called Creators in the Studio. Most of these pages keep the o
 | `mmobuilder/asset-oriented-programming.md` | mmobuilder: asset-oriented programming and attribution |
 | `mmobuilder/voxel-world-generators.md` | mmobuilder voxel and world generators: what exists, and how SmokinGames could use it |
 
+## technology: added 19 Dec 2026
+
+New pages from a December 2026 research pass. Each was checked on the date it gives and adapted for this repo on 19 Dec 2026; none is checked against the engine's code yet.
+
+| File | What it holds |
+|---|---|
+| `technology/many-small-lights-webgl2.md` | Many small moving lights on WebGL 2 (three.js): fireflies, sparks and candles that light nearby surfaces, and what each method costs |
+| `technology/photoreal-render-pipeline-web.md` | A photoreal browser scene from real materials, made models and a real sky, with rules of thumb and the TRELLIS.2 license limit |
+| `technology/blender-lighting-and-render.md` | Blender lighting and render settings for cinematic stills and clips, with a worked dusk example |
+| `technology/fluid-simulation.md` | Fluid simulation: Mantaflow ink and smoke settings, browser fluid options, and when footage beats a bake |
+| `technology/game-feel-physics.md` | Game feel physics: springs, shake, squash, trails, cloth and dice, with libraries, licenses and calm-mode rules |
+| `technology/game-front-end-and-opening.md` | The game front end and opening: title, menus, saves, store and the first minute, and the words for each part |
+| `technology/web-intro-video-delivery.md` | Short silent 4K and 1080p intro loops on a web page: codecs, encoding settings, autoplay rules and banding |
+| `technology/local-text-to-speech.md` | Local text-to-speech for characters and a narrator: models, licenses, voice control and what fits which use |
+
 ## publishing
 
 | File | What it holds |
