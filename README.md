@@ -131,6 +131,56 @@ The Forges are now called Creators in the Studio. Most of these pages keep the o
 | `forges/review-notes.md` | Review notes: forges and mmobuilder pages (history, 10 Oct 2026) |
 | `forges/character-from-parts/README.md` | Building characters from parts |
 
+## Research added 19 Dec 2026
+
+These pages were adapted on 19 Dec 2026 from private research notes. Each page says when it was written or checked.
+
+### design-research
+
+| File | What it holds |
+|---|---|
+| `design-research/attention-and-gamers.md` | Attention research and what it means for players and game design |
+| `design-research/first-look-comprehension-testing.md` | Testing whether new players understand a screen at first look |
+| `design-research/genre-demographics-and-persona-profiles.md` | Who plays which genres, with invented example personas |
+| `design-research/synthetic-user-research.md` | Using language-model personas for early concept research, and its limits |
+| `design-research/finding-your-own-voice.md` | A method and blind test for giving an AI storyteller a distinct voice |
+
+### art-craft
+
+| File | What it holds |
+|---|---|
+| `art-craft/skia-python-masterclass.md` | Drawing game art in code with Skia for Python |
+| `art-craft/drawing-the-human-form.md` | Drawing the human form: proportion, gesture, folds, color and motion |
+
+### card-games
+
+| File | What it holds |
+|---|---|
+| `card-games/magic-the-gathering-mechanics.md` | How Magic: The Gathering's mechanics work, in plain words |
+| `card-games/card-combo-and-synergy-design.md` | Designing card combos and synergy, and stopping runaway loops |
+| `card-games/card-game-balance-and-economy.md` | A general guide to card game balance and card economy |
+
+### ai-memory
+
+| File | What it holds |
+|---|---|
+| `ai-memory/memory-system-mechanics.md` | The math and mechanics behind retrieval-based AI memory |
+| `ai-memory/literature-2026-12/README.md` | A literature review of AI memory research in four parts (Dec 2026) |
+
+### research-tools
+
+| File | What it holds |
+|---|---|
+| `research-tools/gap-areas-resource-pack.md` | Open resources for research areas with little coverage so far |
+| `research-tools/gap-areas-resources.csv` | The same resources as a table |
+
+### tool-cards and papers
+
+| File | What it holds |
+|---|---|
+| `tool-cards/README.md` | 69 cards on open-source and source-available tools: what each does, its license and what to borrow |
+| `papers/README.md` | Citations for 80 papers: 19 open-access with license, 61 cited only |
+
 ## rigging
 
 | File | What it holds |
@@ -157,6 +207,21 @@ The Forges are now called Creators in the Studio. Most of these pages keep the o
 | `mmobuilder/survey.md` | mmobuilder survey |
 | `mmobuilder/asset-oriented-programming.md` | mmobuilder: asset-oriented programming and attribution |
 | `mmobuilder/voxel-world-generators.md` | mmobuilder voxel and world generators: what exists, and how SmokinGames could use it |
+
+## technology: added 19 Dec 2026
+
+New pages from a December 2026 research pass. Each was checked on the date it gives and adapted for this repo on 19 Dec 2026; none is checked against the engine's code yet.
+
+| File | What it holds |
+|---|---|
+| `technology/many-small-lights-webgl2.md` | Many small moving lights on WebGL 2 (three.js): fireflies, sparks and candles that light nearby surfaces, and what each method costs |
+| `technology/photoreal-render-pipeline-web.md` | A photoreal browser scene from real materials, made models and a real sky, with rules of thumb and the TRELLIS.2 license limit |
+| `technology/blender-lighting-and-render.md` | Blender lighting and render settings for cinematic stills and clips, with a worked dusk example |
+| `technology/fluid-simulation.md` | Fluid simulation: Mantaflow ink and smoke settings, browser fluid options, and when footage beats a bake |
+| `technology/game-feel-physics.md` | Game feel physics: springs, shake, squash, trails, cloth and dice, with libraries, licenses and calm-mode rules |
+| `technology/game-front-end-and-opening.md` | The game front end and opening: title, menus, saves, store and the first minute, and the words for each part |
+| `technology/web-intro-video-delivery.md` | Short silent 4K and 1080p intro loops on a web page: codecs, encoding settings, autoplay rules and banding |
+| `technology/local-text-to-speech.md` | Local text-to-speech for characters and a narrator: models, licenses, voice control and what fits which use |
 
 ## publishing
 
