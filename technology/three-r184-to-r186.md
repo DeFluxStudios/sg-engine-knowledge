@@ -2,6 +2,8 @@
 
 Research note. Scope: every change between three.js r184 (npm `three@0.184.0`) and r186 (`three@0.186.0`, latest patch `0.186.1`) that can touch an engine using `WebGLRenderer`, `onBeforeCompile` shader patches, `EffectComposer` passes (RenderPass, UnrealBloomPass, ShaderPass, OutputPass, SMAAPass, GTAOPass, LUTPass), CSM (cascaded shadow maps), InstancedMesh, Sprite, KTX2Loader, DRACOLoader, GLTFLoader, SkinnedMesh retargeting (`SkeletonUtils.retargetClip`), Water and Sky.
 
+**Update (13 Dec 2026):** three.js has moved on. The newest npm release is now `three@0.187.0` (r187, out around 30 Oct 2026), and r187 fixes the CSM bug described in section 4, so the better upgrade target is r187, not 0.186.1 [checked 13 Dec 2026: https://registry.npmjs.org/three/latest]. See section 11 for what r187 changes.
+
 The SmokinGames engine code is not visible from this repo. Every statement about the engine is phrased as "if the engine does X, it must Y" and anything specific is marked **needs local check**.
 
 Terms used once:
@@ -22,10 +24,10 @@ Terms used once:
 
 | Risk | Area | Version | What happens |
 |---|---|---|---|
-| Breaks build (shader compile error) | CSM + iridescence | r186 | `CSMShader.lights_fragment_begin` still writes `material.iridescenceF0`, a field removed from `PhysicalMaterial` in r186 → shader fails to compile for any material with iridescence once CSM is active. |
+| Breaks build (shader compile error) | CSM + iridescence | r186 (fixed in r187) | `CSMShader.lights_fragment_begin` still writes `material.iridescenceF0`, a field removed from `PhysicalMaterial` in r186 → shader fails to compile for any material with iridescence once CSM is active. |
 | Breaks build (JS TypeError at render) | Custom `ShaderMaterial` with `lights: true` | r186 | Renderer now sets `uniforms.sunLights`, `sunLightShadows`, `sunShadowMatrix`, `sunShadowCascade`. Hand-written uniform lists without these crash. Uniforms merged from `UniformsLib.lights` are fine. |
 | Breaks build (shader compile error) | onBeforeCompile patches that call `computeMultiscattering(...)`, `computeMultiscatteringIridescence(...)`, `BRDF_GGX_Multiscatter(...)` or read `material.iridescenceF0`, `iridescenceFresnelDielectric/Metallic` | r186 | Functions changed signature or were removed; struct fields renamed. |
-| Breaks visuals silently | CSM + `MeshStandardMaterial`/`MeshPhysicalMaterial` | r186 | CSM's replacement `lights_fragment_begin` never sets the new `material.dfg` and `material.multiScatteringCompensation`, which r186 direct and indirect lighting now read → wrong (likely black or missing) specular highlights. |
+| Breaks visuals silently | CSM + `MeshStandardMaterial`/`MeshPhysicalMaterial` | r186 (fixed in r187) | CSM's replacement `lights_fragment_begin` never sets the new `material.dfg` and `material.multiScatteringCompensation`, which r186 direct and indirect lighting now read → wrong (likely black or missing) specular highlights. |
 | Breaks visuals silently | onBeforeCompile replaces whole `#include <lights_fragment_begin>` / `lights_physical_pars_fragment` with a copy taken from r184 | r186 | Same missing-field problem as CSM; plus diffuse is now reduced by Fresnel (energy conservation), so lit materials look slightly different. |
 | Breaks visuals silently | Sky | r186 | `up` uniform removed (always +Y); clouds, sun disc and `cloudSpeed` default rewritten. |
 | Breaks visuals silently | Normal maps on back faces / mirrored objects | r185 | `FLIP_SIDED` tangent flip moved from `defaultnormal_vertex` to `normal_vertex` (now flips `vBitangent`); `DOUBLE_SIDED` branch now also runs for `flatShading`. |
@@ -42,7 +44,7 @@ Terms used once:
 
 ## Upgrade checklist
 
-Bump to `three@0.186.1`, then: (1) search the engine for `ShaderMaterial` / `RawShaderMaterial` with `lights: true` and make sure their uniforms come from `UniformsUtils.merge([ UniformsLib.lights, ... ])` or add the four `sun*` uniforms; (2) if CSM from `examples/jsm/csm` is used, patch or wrap `CSMShader.lights_fragment_begin` (see the CSM section) before release, and test one standard and one iridescent material under CSM; (3) grep onBeforeCompile code for `inverseTransformDirection`, `computeMultiscattering`, `BRDF_GGX_Multiscatter`, `iridescenceF0`, `iridescenceFresnelDielectric`, `transformedTangent`, `FLIP_SIDED`, `FLAT_SHADED` and any full-chunk copies of `lights_*`, `normal_*`, `defaultnormal_vertex`, `shadowmap_*` taken from older three.js, and re-copy them from r186; (4) if Sky is used, remove any write to `sky.material.uniforms.up` and re-tune cloud settings; (5) re-check glTF assets that use texture rotation or GPU instancing; (6) check DRACO/KTX2 decoder paths still resolve in the production bundle; (7) look at the console for the new warnings listed below. Each item is **needs local check** against the SmokinGames workspace.
+Bump to `three@0.186.1` (now better: `three@0.187.0`, see section 11; on r187 step (2) is not needed), then: (1) search the engine for `ShaderMaterial` / `RawShaderMaterial` with `lights: true` and make sure their uniforms come from `UniformsUtils.merge([ UniformsLib.lights, ... ])` or add the four `sun*` uniforms; (2) if CSM from `examples/jsm/csm` is used, patch or wrap `CSMShader.lights_fragment_begin` (see the CSM section) before release, and test one standard and one iridescent material under CSM; (3) grep onBeforeCompile code for `inverseTransformDirection`, `computeMultiscattering`, `BRDF_GGX_Multiscatter`, `iridescenceF0`, `iridescenceFresnelDielectric`, `transformedTangent`, `FLIP_SIDED`, `FLAT_SHADED` and any full-chunk copies of `lights_*`, `normal_*`, `defaultnormal_vertex`, `shadowmap_*` taken from older three.js, and re-copy them from r186; (4) if Sky is used, remove any write to `sky.material.uniforms.up` and re-tune cloud settings; (5) re-check glTF assets that use texture rotation or GPU instancing; (6) check DRACO/KTX2 decoder paths still resolve in the production bundle; (7) look at the console for the new warnings listed below. Each item is **needs local check** against the SmokinGames workspace.
 
 ---
 
@@ -104,13 +106,15 @@ New defines/placeholders the program builder now fills (`three@0.186.0/src/rende
 
 ## 4. CSM (cascaded shadow maps, `examples/jsm/csm/`)
 
+> Fixed in r187 (see the end of this section and section 11).
+
 - `CSM.js`, `CSMShader.js`, `CSMHelper.js`: unchanged between r184 and r186.
 - `CSMFrustum.js` (r185): new `zFar` field and `reversedDepth` option; cascade split uses `alpha = ( breaks[i] * far - near ) / ( far - near )`. With a normal depth buffer (`zNear=-1, zFar=1`) behavior is unchanged. `CSMShadowNode.js` changes are WebGPU-only.
 - **The real risk is that CSM did not change while the chunks it replaces did.** `CSM._injectInclude()` overwrites the global `ShaderChunk.lights_fragment_begin` and `ShaderChunk.lights_pars_begin` with its own copies (`three@0.186.0/examples/jsm/csm/CSM.js:417-418`). In r186:
   - `CSMShader.js:38` still contains `material.iridescenceF0 = Schlick_to_F0( material.iridescenceFresnel, 1.0, dotNVi );` but the struct field no longer exists → **compile error for iridescent materials**.
   - CSM's copy never sets `material.dfg` or `material.multiScatteringCompensation`, which r186's `RE_Direct_Physical` and `RE_IndirectSpecular_Physical` read (`lights_physical_pars_fragment.glsl.js:529,557`) → **standard/physical materials get undefined values; specular likely wrong or black, without any error**.
   - CSM's copy also lacks the `NUM_SUN_LIGHTS` loop (irrelevant unless the new `SunLight` addon is used).
-  - Required change if the engine uses WebGL CSM: after CSM injects its chunk, insert the r186 `#ifdef STANDARD … material.dfg … multiScatteringCompensation … #endif` block and the new iridescence lines into `ShaderChunk.lights_fragment_begin` (or keep a patched local copy of `CSMShader.js`). Then test visually. This was found by reading the files, not from the release notes; an upstream fix may appear in a later release. **needs local check** (whether the engine uses CSM.js or its own cascade code).
+  - Required change if the engine uses WebGL CSM: after CSM injects its chunk, insert the r186 `#ifdef STANDARD … material.dfg … multiScatteringCompensation … #endif` block and the new iridescence lines into `ShaderChunk.lights_fragment_begin` (or keep a patched local copy of `CSMShader.js`). Then test visually. This was found by reading the files, not from the release notes. **Fixed upstream in r187:** in r187 `CSMShader.js` writes `iridescenceF0Dielectric` and `iridescenceF0Metallic` and sets `material.dfg` and `multiScatteringCompensation`, so no patch is needed on r187 [checked 13 Dec 2026: https://raw.githubusercontent.com/mrdoob/three.js/r187/examples/jsm/csm/CSMShader.js]. On r186 the patch above is still required. **needs local check** (whether the engine uses CSM.js or its own cascade code).
 
 ## 5. Objects
 
@@ -155,4 +159,14 @@ New defines/placeholders the program builder now fills (`three@0.186.0/src/rende
 
 ## 10. Safe / no change for the listed classes
 
-Identical files between `three@0.184.0` and `three@0.186.1`: `EffectComposer.js`, `RenderPass.js`, `ShaderPass.js`, `OutputPass.js`, `SMAAPass.js`, `LUTPass.js`, `CSM.js`, `CSMShader.js`, `CSMHelper.js`, `SkinnedMesh.js`, `SkeletonUtils.js`, `Water.js`, `Water2.js`, all of `libs/basis/` and `libs/draco/` decoders. Changes only internal (no API change): `UnrealBloomPass` (unless its blur uniforms are touched), `GTAOPass`, `Sprite`. Not covered here: the r187 changes (PMREM rewrite, removal of `CubeUVReflectionMapping`, viewport/scissor pixel-ratio change) — read the "186 → 187" section of the migration guide before going further.
+Identical files between `three@0.184.0` and `three@0.186.1`: `EffectComposer.js`, `RenderPass.js`, `ShaderPass.js`, `OutputPass.js`, `SMAAPass.js`, `LUTPass.js`, `CSM.js`, `CSMShader.js`, `CSMHelper.js`, `SkinnedMesh.js`, `SkeletonUtils.js`, `Water.js`, `Water2.js`, all of `libs/basis/` and `libs/draco/` decoders. Changes only internal (no API change): `UnrealBloomPass` (unless its blur uniforms are touched), `GTAOPass`, `Sprite`. Not covered here: the r187 changes (PMREM rewrite, removal of `CubeUVReflectionMapping`, viewport/scissor pixel-ratio change) — read the "186 → 187" section of the migration guide before going further (a short summary is now in section 11).
+
+## 11. r186 → r187 (short)
+
+This section was added on 13 Dec 2026 from the migration guide's "186 → 187" section [checked 13 Dec 2026: https://raw.githubusercontent.com/wiki/mrdoob/three.js/Migration-Guide.md]. The package diff was not redone for r187.
+
+- **CSM fixed.** The r186 CSM bug in section 4 is fixed in r187's `CSMShader.js`, so checklist step (2) is not needed [checked 13 Dec 2026: https://raw.githubusercontent.com/mrdoob/three.js/r187/examples/jsm/csm/CSMShader.js].
+- **PMREM** (the prefiltered environment maps used for image-based lighting) now uses cube render targets, and `CubeUVReflectionMapping` was removed. Code that checks for or sets that mapping must change.
+- **`setViewport()` and `setScissor()`** no longer scale by the pixel ratio when a render target is bound. Code that draws into render targets with a viewport or scissor should be re-checked.
+- **Iridescence thickness** uniforms and fields were renamed. Shader patches that touch iridescence should be re-copied from r187.
+- **Looking ahead:** the guide already has a "187 → 188" section that removes `iblIrradiance`. That breaks the foliage translucency patch; see [foliage-lighting.md](foliage-lighting.md). r188 was not on npm on 13 Dec 2026.

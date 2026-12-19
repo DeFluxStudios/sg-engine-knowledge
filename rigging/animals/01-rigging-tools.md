@@ -21,7 +21,7 @@ Sources opened 2 Nov 2026 unless an entry says otherwise; see sources.md for eac
 - Lesson: rebuild from the guide without losing work, matching our rule that every choice stays editable.
 
 **Cascadeur** (commercial; free edition bans commercial use; AutoPosing is ML and excluded)
-- 2025.3 added a Quadruped tab to Quick Rigging: pick Humanoid or Quadruped, map joint slots, generate. Alpha, aimed at cats and dogs; horses called hard (CG Channel). Pro is named only for four-legged AutoPosing, not for rigging; no full-support date found (the 2026.1 and 2026.2 posts improve AutoPosing only). Indie $96/year, Pro $396/year. [read 2 Nov] https://cascadeur.com/blog/view/cascadeur-2025-3-new-inbetweening-quadrupeds , https://www.cgchannel.com/2025/11/nekki-releases-cascadeur-2025-3/
+- 2025.3 added a Quadruped tab to Quick Rigging: pick Humanoid or Quadruped, map joint slots, generate. Alpha, aimed at cats and dogs; horses called hard (CG Channel). Pro is named only for four-legged AutoPosing, not for rigging; no full-support date found (the 2026.1 and 2026.2 posts improve AutoPosing only). Cascadeur 2026.3 (late Nov 2026, about 26 Nov) adds IK Chains to "rig and pose spider legs, tails, tentacles" [checked 13 Dec 2026: https://cascadeur.com/blog/view/cascadeur-2026-3-mcp-facial-animation-creature-animation; date from https://www.cgchannel.com/2026/11/nekki-releases-cascadeur-2026-3-and-offers-40-off-for-black-friday/]. Indie $96/year, Pro $396/year. [read 2 Nov] https://cascadeur.com/blog/view/cascadeur-2025-3-new-inbetweening-quadrupeds , https://www.cgchannel.com/2025/11/nekki-releases-cascadeur-2025-3/
 
 ## One-click riggers online
 
@@ -58,6 +58,6 @@ Sources opened 2 Nov 2026 unless an entry says otherwise; see sources.md for eac
 2. The user drags the guide onto the mesh, then generates; rebuilding from the guide is valued.
 3. Dog or cat is the default animal everywhere. Horses (long hoofed legs) and paws and toes are the known hard cases.
 4. Clips carry the motion, IK plants the feet. Fully procedural gaits appear in games (Spore, Rain World), not in stock tools.
-5. Unfilled gaps: an editable gait table, a body-type fit check, more than four legs outside custom code.
+5. Unfilled gaps: an editable gait table, a body-type fit check, more than four legs outside custom code (narrowing: Cascadeur 2026.3 IK Chains now cover spider legs, tails and tentacles).
 
 Still not researched: Unity Animation Rigging, Red Dead Redemption 2 horse talks, Ubisoft and Naughty Dog animal talks, and ML systems such as mode-adaptive neural networks (only to rule them out).

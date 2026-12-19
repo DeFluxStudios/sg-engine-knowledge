@@ -1,5 +1,7 @@
 # Stylized humanoids, procedurally (30 Oct 2026)
 
+> This is the page kept up to date for these methods; [technology/procedural-humanoids/procedural-humanoid-methods.md](../technology/procedural-humanoids/procedural-humanoid-methods.md) is a shorter copy. The build plan in [technology/procedural-humanoids/plan.md](../technology/procedural-humanoids/plan.md) has its own, longer list of Studio controls, which differs from the "Studio controls" section below.
+
 Target: a stylized game man (gray spiky hair, beard, floral Hawaiian shirt, black shorts, sandals, holding a drink with a red cocktail umbrella). Clean proportions, flat-ish textures. Rule: procedural maths only. No learned models, no copied GPL code. Every choice is a Studio control with a recommended default.
 
 ## How AI tools get there, and the procedural stand-in for each stage
@@ -16,7 +18,7 @@ Meshy's own docs say its rigging works best on a "standard humanoid with clearly
 
 ## Body: two choices (build both, morph template is the default)
 
-1. **Template mesh plus morph targets (recommended default).** One hand-built quad body with clean edge loops; sliders blend shape deltas (height, weight, muscle, belly, head size). This is how MakeHuman works. MakeHuman code is AGPL, and its base mesh/targets are CC0 since v1.1 (makehumancommunity.org, license page). We may study the method; we may only use the CC0 assets after checking the license file, never the code. Strength: fixed topology means fixed skeleton, fixed UVs, fixed clothing fit.
+1. **Template mesh plus morph targets (recommended default).** One hand-built quad body with clean edge loops; sliders blend shape deltas (height, weight, muscle, belly, head size). This is how MakeHuman works. MakeHuman code is AGPL, and its base mesh/targets are CC0 since the 2020 license change; before that they were treated as AGPL source, and only exports made through the program were CC0 [checked 13 Dec 2026: https://static.makehumancommunity.org/oldsite/faq/what_changed_regarding_the_license_in_2020.html, stored copy]. We may study the method; we may only use the CC0 assets after checking the license file, never the code. Strength: fixed topology means fixed skeleton, fixed UVs, fixed clothing fit.
 2. **Implicit body (like our animals).** Capsules/metaballs per bone, smooth union (Inigo Quilez, "smooth minimum", iquilezles.org), polygonized by marching cubes or dual contouring (Ju et al. 2002, "Dual Contouring of Hermite Data", SIGGRAPH). Freer shapes (pot belly, cartoon chunks), but topology is not loop-aligned, so joints bend worse and UVs must be generated. Fix: retopologize by projecting the template mesh onto the implicit surface (shrinkwrap), which keeps the good loops.
 
 Recommended path: implicit shapes are allowed as "sculpt" inputs, and the template is always shrinkwrapped onto them before rigging.
@@ -78,7 +80,7 @@ Recommended path: implicit shapes are allowed as "sculpt" inputs, and the templa
 - Template skeleton (our 21-joint biped plus finger chains and a prop socket) is fitted from the body parameters: joint = weighted average of named template vertices (e.g., elbow = center of the elbow loop). Exact and procedural.
 - Weights for the body: authored once on the template, then carried by morphs (topology is fixed).
 - Weights for anything else (implicit bodies, new props, hair): 
-  - Heat diffusion: Baran and Popovic 2007, "Automatic Rigging and Animation of 3D Characters" (Pinocchio, SIGGRAPH). Solve a Laplace equation per bone. Pinocchio code is MIT-like license but re-implement anyway.
+  - Heat diffusion: Baran and Popovic 2007, "Automatic Rigging and Animation of 3D Characters" (Pinocchio, SIGGRAPH). Solve a Laplace equation per bone. The Pinocchio library itself is LGPL; only its DemoUI sample is MIT, so re-implement anyway [checked 13 Dec 2026: https://github.com/pmolodo/Pinocchio].
   - Geodesic voxel binding: Dionne and de Lasa 2013, "Geodesic Voxel Binding for Production Character Meshes" (SCA). Voxelize, measure geodesic distance inside the volume from each bone, falloff to weights. Robust to messy and non-closed meshes like hair and beards; best default for extras.
   - Bounded biharmonic weights: Jacobson et al. 2011 (SIGGRAPH), smoother but heavier to solve.
 - Smoothing: dual quaternion skinning (Kavan et al. 2008, "Geometric Skinning with Approximate Dual Quaternion Blending", TOG) to stop the elbow and shoulder collapse; Studio option, default on.

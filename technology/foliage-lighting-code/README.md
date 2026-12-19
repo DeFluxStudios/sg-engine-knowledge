@@ -1,5 +1,9 @@
 # Foliage lighting patches (three.js r186)
 
+> Checked against three.js r186 (three@0.186.1). The npm registry now lists 0.187.0 as the latest release [checked 13 Dec 2026: https://registry.npmjs.org/three]; r187 is not yet checked. These patches throw when an `#include` anchor moves, so run the tests against 0.187.0 before upgrading. The pinned version below is unchanged.
+
+> **Warning (13 Dec 2026): the translucency patch breaks on three.js r188.** The patch scales `iblIrradiance`, and the migration guide's "187 → 188" section says `iblIrradiance` is removed and `RE_IndirectSpecular()` loses its `irradiance` parameter. r188 was not on npm on 13 Dec 2026. Details are in [`../foliage-lighting.md`](../foliage-lighting.md) [checked 13 Dec 2026: https://raw.githubusercontent.com/wiki/mrdoob/three.js/Migration-Guide.md].
+
 License: MIT, SmokinGames Dev
 
 Small add-ons for `MeshStandardMaterial` / `MeshPhysicalMaterial` that make leaf cards, grass and tree impostors look less flat and stop their undersides going bright or blue. Why that happens, with three.js file:line references, is in [`../foliage-lighting.md`](../foliage-lighting.md).

@@ -1,6 +1,6 @@
 # Prop creation research 4: machinery, vehicles and mechanisms as props
 
-Date: 2 Nov 2026. Researched against the Prop Creator as it exists (public/creators/prop/, public/lib/sg-prop-shapes.js, docs/design/2026-10-30-prop-creator-plan.md): 15 shape kinds, ~20 starter items, snap points with drag-to-snap, grid default 0.01 m, quick coat, breaks, Shared library. The gap this report covers: machine parts, vehicle parts, moving joints, and the platform conventions for exposing them.
+Date: 2 Nov 2026. Researched against the Prop Creator as it exists (public/creators/prop/, public/lib/sg-prop-shapes.js, docs/design/2026-10-30-prop-creator-plan.md): 20 shape kinds (the first draft said 15; the `SHAPES` table had 20 keys that day, see [05-open-generators-and-libraries.md](05-open-generators-and-libraries.md)), ~20 starter items, snap points with drag-to-snap, grid default 0.01 m, quick coat, breaks, Shared library. The gap this report covers: machine parts, vehicle parts, moving joints, and the platform conventions for exposing them.
 
 Verification marks: **[read]** = the source page was fetched and read; **[search]** = summarized from a search engine result only, numbers should be re-checked before being used as a spec; **[unverified]** = stated in the first draft but not found on the cited page in the 2 Nov check pass.
 
@@ -34,7 +34,7 @@ Names: "Tony Hawk's Pro Skater", "Create-A-Park" and "THPS" are Activision trade
 
 **2025 remake (3+4) Create a Park** [read: https://www.screenhype.co.uk/tony-hawks-pro-skater-34-create-a-park-guide/]. 15 piece categories: Quarter Pipes, Ramps, Funboxes, Pools, Floors, Rails, Decorations, Props, Landmarks, Dynamic Props, Smart Sweeps, Smart Lumps, Smart Rails, Special, Goals. Three parametric "smart" kinds: Smart Sweeps (quarter-pipe style, editable length, shape and twist), Smart Lumps (funbox style, editable height, width and elevation), Smart Rails (editable shape, height and direction) edited by dragging on-canvas markers (the guide lists "plus, circle, diamond, etc." with an on-screen key explaining each marker). 6 goal kinds (High Score, SKATE, COMBO, Secret Tape, Collect, Smash). Controls: rotate and raise/lower before placing, placing locks the piece, ride mode toggle spawns at the cursor with no time limit; touching pieces snap with a glowing outline.
 
-**Original (2000) Park Editor** [search: https://strategywiki.org/wiki/Tony_Hawk%27s_Pro_Skater_2/Park_Editor, Giant Bomb]. Pieces move on a square grid; nothing stacks except Risers (platform pieces in several sizes and heights); a Gap Tool makes a named gap from two marker pieces; Starts category holds spawn points; a piece budget meter limits the park. Exact piece count not confirmed anywhere; do not cite "a billion".
+**Original (2000) Park Editor** [search: https://strategywiki.org/wiki/Tony_Hawk%27s_Pro_Skater_2/Park_Editor, Giant Bomb; the StrategyWiki page was later read in full through the wiki API, see [03-skatepark-pieces-and-ramp-editors.md](03-skatepark-pieces-and-ramp-editors.md)]. Pieces move on a square grid; nothing stacks except Risers (platform pieces in several sizes and heights); a Gap Tool makes a named gap from two marker pieces; Starts category holds spawn points; a piece budget meter limits the park. Exact piece count not confirmed anywhere; do not cite "a billion".
 
 **Skater XL DIY map editor** [search]: ramps, custom drawn lines, movable props (banks, benches, planters, rails, bike racks, stairs); reviews call it limited. No grid or count data.
 
@@ -78,7 +78,7 @@ Web physics for reference [search: sbcode.net Rapier tutorial, docs.rs rapier]: 
 - Chains and tracks: every sandbox builds them as a hinge chain of identical links (Besiege tank treads [search]); a generator needs link length, pitch, link count, path curve. This is our `Copies` + `Along curve` with a hinge between neighbors.
 
 ### 3.4 Game-editor primitive sets (for reference on what a "shape" list looks like)
-Unity ProBuilder [search: docs.unity3d.com ProBuilder Shapes]: 12 shapes: Arch (inner radius, depth, radial cuts), Cone (radius, height, subdivisions), Cube, Cylinder, Door (width, height, ledge height, leg width), Pipe (radius, height, thickness), Plane, Prism, Sphere, Sprite, Stairs (size, step count, build sides; Curved Stairs in 4.x), Torus. Our 15 shapes already cover or exceed this; Door, Stairs and Arch are the missing building ones (research topic for buildings, not this report).
+Unity ProBuilder [search: docs.unity3d.com ProBuilder Shapes]: 12 shapes: Arch (inner radius, depth, radial cuts), Cone (radius, height, subdivisions), Cube, Cylinder, Door (width, height, ledge height, leg width), Pipe (radius, height, thickness), Plane, Prism, Sphere, Sprite, Stairs (size, step count, build sides; Curved Stairs in 4.x), Torus. Our 20 shapes already cover or exceed this; Door, Stairs and Arch are the missing building ones (research topic for buildings, not this report).
 
 ## 4. UI conventions, defaults, grid and snap numbers seen
 

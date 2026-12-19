@@ -21,7 +21,7 @@ Every page was opened on 2 Nov 2026; "read 2 Nov" means opened and the claim che
 | https://discussions.unity.com/t/character-orientation-with-respect-to-origin/858300 | read 2 Nov (corrected: no LookAt advice in it) | forum |
 | https://discussions.unity.com/t/mario-galaxy-like-circular-gravity/400489 | read 2 Nov (corrected: not about camera-relative moving) | forum |
 | https://discussions.unity.com/t/how-to-make-a-good-spherical-gravity/147712 | read 2 Nov | forum |
-| https://docs.godotengine.org/en/4.2/classes/class_area3d.html | read 2 Nov | Godot engine MIT; docs CC BY 3.0 [recall, footer not shown] |
+| https://docs.godotengine.org/en/4.2/classes/class_area3d.html | read 2 Nov (pinned to 4.2; current release is 4.8, out about 11 Dec 2026 [checked 13 Dec 2026: https://www.gamingonlinux.com/2026/12/godot-4-8-is-out-with-built-in-3d-trails-and-texture-streaming-to-save-vram/]) | Godot engine MIT; docs CC BY 3.0 [recall, footer not shown] |
 | https://forum.godotengine.org/t/applying-gravity-only-when-not-on-floor/133261 | read 2 Nov | forum |
 | https://forum.godotengine.org/t/how-to-let-players-control-a-3d-characters-local-gravity-at-runtime/58131 | read 2 Nov | forum |
 | https://forum.godotengine.org/t/player-aligning-to-gravity/91688/2 | read 2 Nov | forum |

@@ -2,6 +2,8 @@
 
 Research notes for the SmokinGames engine and Studio, and research on Steam, controllers and shipping games. Public copy: https://github.com/smokingames/sg-engine-knowledge. The private working copy also holds business, legal, pricing and Steam market research, which the public copy leaves out (`publish-public.mjs` builds it). Text is CC BY 4.0 and code is MIT (see `LICENSE`).
 
+**Checked 13 Dec 2026.** The notes were checked for repeated and out-of-date facts. Wrong facts were fixed in place with a `[checked 13 Dec 2026: link]` marker, pages that describe an older engine state got an "Out of date" banner, and near-copies point to the one copy kept up to date. Things that need the private code or an owner decision are listed in [KNOWN-ISSUES.md](KNOWN-ISSUES.md).
+
 Layout: one folder per area. Larger topics get their own folder with a `README.md`. An area with many topics has an `INDEX.md`; start there when one exists. Claims about other tools cite a source. Claims about SmokinGames cite a file and line. Some older pages measure an older engine version and say which.
 
 ## smokingames
@@ -9,14 +11,14 @@ Layout: one folder per area. Larger topics get their own folder with a `README.m
 | File | What it holds |
 |---|---|
 | `smokingames/engine-today.md` | SmokinGames engine today: a measured inventory (v106, updated in part 6 Dec 2026 for v203) |
-| `smokingames/narrative-today.md` | Storyline, goals, dialogue and triggers in SmokinGames today |
+| `smokingames/narrative-today.md` | Storyline, goals, dialogue and triggers in SmokinGames (measured 8 Oct 2026, engine v106; out of date, much of it was built later, see engine-today and the ranked roadmap's status) |
 
 ## roadmap
 
 | File | What it holds |
 |---|---|
-| `roadmap/ranked.md` | Ranked roadmap |
-| `roadmap/look-and-nature-plan.md` | Look and nature plan (checked 10 Oct 2026, engine v109) |
+| `roadmap/ranked.md` | Ranked roadmap (written 8 Oct 2026; status lines for v122 on 11 Oct and v203 on 6 Dec 2026 say which items are built) |
+| `roadmap/look-and-nature-plan.md` | Look and nature plan (checked 10 Oct 2026, engine v109; mostly built in v111, v113 and v116, though the r186 upgrade is not recorded as done, so kept as a record) |
 | `roadmap/review-notes.md` | Review notes: which outside links were opened and checked |
 
 ## narrative
@@ -24,7 +26,7 @@ Layout: one folder per area. Larger topics get their own folder with a `README.m
 | File | What it holds |
 |---|---|
 | `narrative/how-others-do-it.md` | How other tools build stories, quests, dialogue and triggers |
-| `narrative/replan.md` | Replan: storyline, quests, dialogue and event triggers |
+| `narrative/replan.md` | Replan: storyline, quests, dialogue and event triggers (8 Oct 2026; its Studio UI and its trigger and quest data shapes are superseded by the story editor design) |
 | `narrative/story-editor-design.md` | Story editor: design |
 | `narrative/story-editor-patterns.md` | Story editor patterns: how the best narrative tools lay out their editors |
 
@@ -67,11 +69,13 @@ Layout: one folder per area. Larger topics get their own folder with a `README.m
 | `technology/gtao-foliage-code/README.md` | GTAO that sees through leaves (three.js r186) |
 | `technology/input/README.md` | Controllers: PlayStation and other gamepads in the browser and in native shells |
 | `technology/input/phone-play.md` | Playing on a phone: why portrait lagged, the on-screen button layout, traps and checks (16 Nov 2026) |
-| `technology/engine-v176-v177.md` | Shaders compiled during loading, goals on screen, count-from, talking styles, demo line-ups, engine pinning (17 Nov 2026) |
+| `technology/engine-v176-v177.md` | Shaders compiled during loading, goals on screen, count-from, talking styles, demo line-ups, engine pinning, plus camera walls, v186-v188 rooms and stairs, and a server walk-on branch (16-19 Nov 2026) |
 | `technology/luts/README.md` | Color grading lookup tables (LUTs) |
 | `technology/music-creation/README.md` | Music creation |
 | `technology/procedural-humanoids/README.md` | Procedural humanoids |
 | `technology/prop-creation/README.md` | Prop creation: what other platforms offer, and what we take from it |
+| `technology/prop-creation/real-world-sizes.md` | Real-world sizes in meters for the Prop Creator kinds table (6 Nov 2026) |
+| `technology/prop-creation/props-that-block-by-parts.md` | Props that block by their parts, and lights, swings and gates that react (8 Dec 2026) |
 | `technology/smart-brushes/README.md` | Smart brushes |
 | `technology/texture-creation/README.md` | Texture creation |
 | `technology/world-creation/README.md` | World creation |
@@ -113,6 +117,7 @@ Superseded: `technology/input/native-shells-and-steam.md` (native shells, Steam 
 | `image-to-model/smokingames-tools-today.md` | SmokinGames model-making tools today |
 | `image-to-model/tooling-environments.md` | Image-to-3D and auto-rigging tools: what you must install, and what the licenses allow |
 | `image-to-model/code/README.md` | Image to model: code drafts |
+| `image-to-model/data/parts-manifest-shape.md` | Parts and creature manifests: their real shape (measured 10 Oct 2026, engine v112) |
 
 ## forges
 
@@ -145,9 +150,9 @@ The Forges are now called Creators in the Studio. Most of these pages keep the o
 
 | File | What it holds |
 |---|---|
-| `comparisons/unreal.md` | Unreal Engine 5 against SmokinGames |
-| `comparisons/godot.md` | Godot 4.x compared with SmokinGames |
-| `comparisons/unity-and-others.md` | Unity 6 re-check, and the web engines we compete with |
+| `comparisons/unreal.md` | Unreal Engine 5 against SmokinGames (8 Oct 2026, UE 5.6 to 5.8; a note adds 5.9) |
+| `comparisons/godot.md` | Godot 4.x compared with SmokinGames (8 Oct 2026, Godot 4.4 to 4.6; a note adds 4.7 and 4.8) |
+| `comparisons/unity-and-others.md` | Unity 6 re-check, and the web engines we compete with (8 Oct 2026, Unity 6.2; versions of the web engines updated 13 Dec 2026) |
 | `comparisons/meshy-humanoids-procedural.md` | How Meshy makes humanoids, and how we do each step procedurally |
 
 ## mmobuilder
@@ -206,6 +211,8 @@ Start at [`licenses/INDEX.md`](licenses/INDEX.md): license notes for our code de
 | File | What it holds |
 |---|---|
 | `CLAUDE.md` | Working rules for anyone editing this repo |
+| `LICENSE` | License: text is CC BY 4.0 and code is MIT |
+| `KNOWN-ISSUES.md` | What the 13 Dec 2026 check could not fix, and why |
 
 ## How research is added
 

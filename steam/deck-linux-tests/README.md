@@ -66,8 +66,8 @@ Details:
 ## Open items
 
 - WebKitGTK is LGPL (a weak copyleft license). What shipping it with our Linux shell requires of us is not checked. Open.
-- Run on a real Steam Deck, with its GPU, before the about Jan 7 go/no-go call.
-- Give Electron a fair run: point package.json "main" at our electron-main.js.
+- Run on a real Steam Deck, with its GPU, before the about Jan 7 go/no-go call (that date is void: the February 2027 fest was canceled).
+- Give Electron a fair run: point package.json "main" at our electron-main.js. Note: the image used Electron 33.2.1, not the pinned 45.x, which is one more reason the Electron run is no evidence.
 - Get the Fixed Version runtime into the image, and get WebView2 installed under GE-Proton, if we still want that path.
 - ~~Add the 5 missing sounds and the 2 failing scripts (sg-settings.js, sg-prop-joints.js) to the offline bundle.~~ See the update at the top.
 

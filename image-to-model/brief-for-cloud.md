@@ -1,6 +1,6 @@
 # Brief for the cloud agent: our code you cannot see
 
-All SmokinGames citations are at commit d076410 (read with `git show HEAD:<file>`). TFM = `public/forge/tissue-forge-manager.js`. mmobuilder (no git, checked 10 Oct 2026) adds nothing the pipeline needs. Build on these functions. Do not write a parallel system.
+All SmokinGames citations are at commit d076410 (read with `git show HEAD:<file>`). TFM = `public/forge/tissue-forge-manager.js`. mmobuilder (no git, checked 10 Oct 2026) adds nothing the pipeline needs. Build on these functions. Do not write a parallel system. **Paths note (13 Dec 2026):** SmokinGames paths here are as of commit d076410 (engine v111). Engine v203 renamed them: `public/forge/tissue-forge-manager.js` is now `public/creators/character/character-creator.js`, `public/forge/forge-rig.js` is now `public/creators/character/character-rig.js`, and `public/flora-forge/flora-forge.js` is now `public/creators/flora/flora-creator.js`. See [forges-today.md](../forges/forges-today.md). Counts below are the d076410 snapshot; [code/README.md](code/README.md) records 20 character bases at commit 546bb56.
 
 ## Shaping tools (browser, Forge, class methods on TFM)
 
@@ -11,7 +11,7 @@ All SmokinGames citations are at commit d076410 (read with `git show HEAD:<file>
 | Extruder (Draw Shape) | `generateFromSilhouette()` TFM:5821 | Reads `this.silhouettePath` (at least 5 screen points), raycasts the first point onto `this.clayMesh` for placement, builds a `THREE.Shape`, extrudes with a fixed `depth = 1.0` (TFM:5854) and `steps: 8`. The result is a slab of constant depth. |
 | Slice | `sliceMesh(mesh, worldPlane, opts)` TFM:7559 (also :7771) | Cuts a mesh by a world plane. |
 | Assemble | `_assembleParts()` TFM:2112, `_assembledParts()` TFM:8516 | Collects every non-helper mesh under `this.creatureGroup`. Parts placed on a body carry `userData.sgMount`. |
-| Start from base | `async startFromBase(url)` TFM:8190 | Loads one of the 17 bases from the character manifest. |
+| Start from base | `async startFromBase(url)` TFM:8190 | Loads one of the 17 bases from the character manifest (20 by commit 546bb56). |
 | Rig apply | `applyHumanoidRig()` TFM:947 | Puts the 21-joint skeleton on the current body. |
 | Auto weights | `async autoWeight(options)` TFM:10005 | Joins placed parts first (`_joinPlacedParts`), each with its own chain at the joint it was placed on. `options.meshes` weights only the given meshes. Geodesic-style weighting is at TFM:6824 and :10252. |
 | Export | `async exportGLB()` TFM:8898 | three.js GLTFExporter. The key order is not promised to be stable, so byte-for-byte hash tests must run headless. |
@@ -30,11 +30,11 @@ Sides are written `.L`/`.R`, not `_L`/`_R`. `resolveRig(jointNames, usage)` :127
 
 ## Character manifest (`public/sg-assets/characters/manifest.json`)
 
-An array of 17 bases. Each entry: `{ file, id, label, family, sex, older, heightM, srcHeightM, srcMinY, geomHeight, geomMinY, scaleToMeters, tris, verts, joints: { <canon>: "<bone name in file>" } }`. The bases are centimeter-scale (`scaleToMeters` is about 0.006), and import does not rescale.
+An array of 17 bases at d076410 (20 by commit 546bb56, see [code/README.md](code/README.md)). Each entry: `{ file, id, label, family, sex, older, heightM, srcHeightM, srcMinY, geomHeight, geomMinY, scaleToMeters, tris, verts, joints: { <canon>: "<bone name in file>" } }`. The bases are centimeter-scale (`scaleToMeters` is about 0.006), and import does not rescale.
 
 ## Parts manifest (`public/sg-assets/parts/manifest.json`)
 
-Parts are listed by slot. Each entry: `{ id, file, v, source, base, baseLabel, slot, side, pos, kind, tris, bytes, refHeight, mount: { point, normal, up }, footprint, loops, openEdges, donorOpen, donorOpenEdges, credit: { title, author, license, url } }`. `kind` is `limb`, or `body` for the torso, and so on. Chains come already rigged, and only the connecting bone is abstracted. The parent rules are `CANON_PARENT` in `tools/cut-parts.js:83`.
+Parts are a flat array, not grouped by slot; each entry carries its own `slot` (see [data/parts-manifest-shape.md](data/parts-manifest-shape.md)). Each entry: `{ id, file, v, source, base, baseLabel, slot, side, pos, kind, tris, bytes, refHeight, mount: { point, normal, up }, footprint, loops, openEdges, donorOpen, donorOpenEdges, credit: { title, author, licence, url } }` (the real files spell the key `licence`). `kind` is `limb`, or `body` for the torso, and so on. Chains come already rigged, and only the connecting bone is abstracted. The parent rules are `CANON_PARENT` in `tools/cut-parts.js:83`.
 
 ## Builders (Node, run at build or Publish)
 

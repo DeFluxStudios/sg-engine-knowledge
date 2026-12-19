@@ -1,6 +1,6 @@
 # Image to model: the research checked against our own tools
 
-Status: evaluation, 10 Oct 2026. I checked the research in this folder against the code.
+Status: evaluation, 10 Oct 2026 (the research notes it checks carry 11 Oct 2026 dates). I checked the research in this folder against the code. **Out of date (13 Dec 2026):** this evaluation reads the code at commit d076410 (engine v111); since then the Forge files it cites were renamed in engine v203 (for example `tissue-forge-manager.js` is now `public/creators/character/character-creator.js`), and the engine gained photo intake, cut-out and mask tools, so its "Missing" rows for P0 and P1 no longer hold. See [forges-today.md](../forges/forges-today.md) and [engine-today.md](../technology/animated-objects/engine-today.md).
 
 - SmokinGames citations are at commit **d076410** (HEAD). I read them with `git show d076410:<file>`, because `public/forge/tissue-forge-manager.js` has uncommitted edits.
 - mmobuilder has no git, so its citations are dated 10 Oct 2026. They come from [mmobuilder-tools-today.md](mmobuilder-tools-today.md).
@@ -49,10 +49,10 @@ I checked these against what I already know of each project's license. I did not
 |---|---|
 | Hunyuan3D 2.0/2.1 license: no EU, UK or South Korea, and the ban covers the Output too; separate license above 1M monthly users (ai-tools-evaluated.md:45-48) | Correct. This alone rules it out for a game anyone in the EU or UK can open. |
 | TRELLIS is MIT, but its install chain needs NVIDIA nvdiffrast, which is for research or evaluation only (ai-tools-evaluated.md:62, :151) | Correct. nvdiffrast's NVIDIA license is non-commercial. |
-| TripoSR is MIT all the way down; TripoSG pulls in `diso`, which is CC BY-NC (ai-tools-evaluated.md:70-71, :151) | TripoSR MIT: correct. The `diso` license I cannot confirm from memory, so it is still unchecked. |
+| TripoSR is MIT all the way down; TripoSG pulls in `diso`, which is CC BY-NC (ai-tools-evaluated.md:70-71, :151) | TripoSR MIT: correct. The `diso` license is CC BY-NC 4.0, which confirms the claim and tooling-environments.md [checked 13 Dec 2026: https://raw.githubusercontent.com/SarahWeiii/diso/main/LICENSE]. |
 | SF3D: Stability community license, under US$1M revenue (ai-tools-evaluated.md:104) | Correct. |
 | InstantMesh is Apache-2.0, but the Zero123++ weights it needs are CC BY-NC (ai-tools-evaluated.md:111) | Correct. |
-| Meshy free plan: Meshy owns the output and gives it back under CC BY 4.0 (ai-tools-evaluated.md:89) | Plausible. The terms are dated 19 Sep 2026, after my knowledge, so I cannot check it. |
+| Meshy free plan: Meshy owns the output and gives it back under CC BY 4.0 (ai-tools-evaluated.md:89) | Plausible. The terms are dated 19 Sep 2026, after my knowledge, so I cannot check it. (13 Dec 2026: the Terms are now dated 4 Dec 2026; 19 Sep is the 3D-printing addendum, see ai-tools-evaluated.md:89.) |
 | OpenCV.js is Apache-2.0 (classical-methods.md:31) | Correct for OpenCV 4.5 and later. |
 | xatlas, meshoptimizer and three.js are MIT (classical-methods.md:61, :142, :155) | Correct. |
 | Monster Mash `src/` is Apache-2.0, but `third_party/` may be stricter (classical-methods.md:58) | Correct, and the warning is right: port the method, do not take the code. |
@@ -69,7 +69,7 @@ I checked these against what I already know of each project's license. I did not
 
 ### 1.2 The 24 decisions
 
-D1 to D24 (ai-tools-evaluated.md:159-205) cover everything that happens on the way from a photo to a rigged model. Each one appears once in the rulebook table (decision-rulebook.md:70-93). The split into easy, easy-after-template and hard (ai-tools-evaluated.md:207) is fair.
+D1 to D24 (ai-tools-evaluated.md:159-205) cover everything that happens on the way from a photo to a rigged model. Each one appears once in the rulebook table (decision-rulebook.md:55-78). The split into easy, easy-after-template and hard (ai-tools-evaluated.md:207) is fair.
 
 Four decisions are weak or wrong for us:
 
@@ -80,7 +80,7 @@ Four decisions are weak or wrong for us:
 
 ### 1.3 Thresholds it admits are untested
 
-The README (line 15) and decision-rulebook.md:142 say every number is a starting value. The untested numbers are:
+The README (line 22) and decision-rulebook.md:127 say every number is a starting value. The untested numbers are:
 
 - ΔE 12 for the color key
 - the 90% border-cluster rule
@@ -94,7 +94,7 @@ The README (line 15) and decision-rulebook.md:142 say every number is a starting
 - silhouette gates of 0.95, 0.85, 0.75 and 0.90
 - 85% volume kept near each joint
 - texel density between 0.5× and 2× of the median
-- all ten category-suggestion rules (decision-rulebook.md:131-140)
+- all ten category-suggestion rules (decision-rulebook.md:116-125)
 
 Points to note:
 
@@ -104,7 +104,7 @@ Points to note:
 
 ### 1.4 Is the 14-stage pipeline realistic in a browser engine?
 
-The 14 stages are P0 to P13 (decision-rulebook.md:154-167). Most of them are realistic.
+The 14 stages are P0 to P13 (decision-rulebook.md:139-152). Most of them are realistic.
 
 | Stage | Realistic in the browser? |
 |---|---|
@@ -142,8 +142,8 @@ Legend: **SG** = SmokinGames has code for it; **MB** = mmobuilder has code for i
 
 | Stage | SmokinGames today (d076410) | mmobuilder | Verdict |
 |---|---|---|---|
-| P0 Load images | Nothing loads a photo as input. The Forge imports models only (`startImport` :8220). | None | Missing (small) |
-| P1 Cut-out | None | None | Missing |
+| P0 Load images | Nothing loads a photo as input. The Forge imports models only (`startImport` :8220). | None | Missing (small) at d076410; photo intake now exists (`photo-prep-core.js`, see [engine-today.md](../technology/animated-objects/engine-today.md)) |
+| P1 Cut-out | None | None | Missing at d076410; a chroma-key or GrabCut cut-out now exists (`photo-prep-core.js`, mask helpers in `photo-shape.js`, see [engine-today.md](../technology/animated-objects/engine-today.md)) |
 | P2 View and scale | Height exists only as a parameter of the code-built body, `generateHumanoidBaseMesh(H = 2.0)` :5206. The import code deliberately does not rescale (`_importLoader`, comment above the loader). No view handling. | None | Missing (small) |
 | P3 Measure, suggest, symmetry | Symmetry exists only for brushes: `symmetry: true` by default (:57), with the center line from `_bindCenterX` :6391 (used at :6353). Nothing measures a picture. | None | Missing |
 | P4 Category confirm | The Forge's start choices already split work by kind: `createClay` :443, `startFromBase` :8190, `startAnimalRig` :8210, `startBuildFromParts` :8178, `startImport` :8220. Flora is a separate maker. | Asset Creator modes (voxel or shape) | Partial: the choice exists, but not as image categories |
@@ -161,7 +161,7 @@ Legend: **SG** = SmokinGames has code for it; **MB** = mmobuilder has code for i
 
 | Category | SmokinGames | mmobuilder | Verdict |
 |---|---|---|---|
-| Humanoid | 17 bases (`startFromBase` :8190) plus the code-built body :5206. Rigging from surface points with `fitHumanoid`. One 21-joint list (`character-rig.cjs:18`). There is no fit from a photo outline to sliders. | None | **Base and rig covered.** Fitting from an image is missing. The research's MPFB2 base is a possible addition, not a requirement. |
+| Humanoid | 17 bases at d076410, 20 by commit 546bb56 (see [code/README.md](code/README.md)) (`startFromBase` :8190) plus the code-built body :5206. Rigging from surface points with `fitHumanoid`. One 21-joint list (`character-rig.cjs:18`). There is no fit from a photo outline to sliders. | None | **Base and rig covered.** Fitting from an image is missing. The research's MPFB2 base is a possible addition, not a requirement. |
 | Quadruped | `fitQuadruped` (`forge-rig.js:1063`), `startAnimalRig` :8210, test `tools/forge-quad-fit-test.js`. Per project notes, 24 CC0 animals and pre-cut animal parts already exist. | Voxel mob generator (placeholder) | **Rig covered.** Bases exist without morph sliders. Fitting from an image is missing. |
 | Bird / flyer | None found | None | Missing |
 | Serpent / fish | None (no tube sweep tool) | None | Missing |
@@ -195,11 +195,11 @@ The owner's worry is that we fall back to building models out of basic shapes. T
 
 ### 3.2 Where the rulebook itself falls into the trap
 
-- **Prop-boxy with one photo:** "extrude to depth = width" (decision-rulebook.md:115). That turns every object into a box.
-- **Lathe and extrude for any round or flat object**, with handles and straps added as "kit tubes" (:113, D10 :79). That is shapes plus tubes.
-- **Blob/inflate as the default** when no category fits (:116, :140). That gives soft balloon shapes.
-- **The gates reward matching the outline, not quality.** G8 (:234) gives extrude and lathe a pass at IoU ≥ 0.95. Those methods match the mask by construction, so the gate passes a cardboard model.
-- **Flat color per part** as the fill for hidden areas (D14 :83). This is plain-shape texturing.
+- **Prop-boxy with one photo:** "extrude to depth = width" (decision-rulebook.md:100). That turns every object into a box.
+- **Lathe and extrude for any round or flat object**, with handles and straps added as "kit tubes" (:98, D10 :64). That is shapes plus tubes.
+- **Blob/inflate as the default** when no category fits (:101, :125). That gives soft balloon shapes.
+- **The gates reward matching the outline, not quality.** G8 (:219) gives extrude and lathe a pass at IoU ≥ 0.95. Those methods match the mask by construction, so the gate passes a cardboard model.
+- **Flat color per part** as the fill for hidden areas (D14 :68). This is plain-shape texturing.
 
 ### 3.3 What in the rulebook already protects against it
 
@@ -235,7 +235,7 @@ Effort: S = days, M = 1-3 weeks, L = more than 3 weeks. **"Was"** is the ruleboo
 | 2 | B8 tree from image | All of Flora Forge | Map the image to a species preset: height, crown outline, leaf color | S (S); moved earlier, cheapest real win |
 | 3 | B2 cut-out (first version) | None | Color key plus a hand-drawn outline in our own code. Leave OpenCV.js GrabCut for later. | S, then M for GrabCut (M) |
 | 4 | B3 measurements and symmetry | The brush center-line idea (`_bindCenterX` :6391) | 2D measurements, the 50-silhouette test set, suggestion rules as data | S (S) |
-| 5 | B9 humanoid from image | `startFromBase` :8190 (17 bases), `applyHumanoidRig` :947 / `fitHumanoid`, `autoWeight` :10005, `resolveRig` (`character-rig.cjs:127`), retarget (`sg-scene-manager.js:722`), LOD (`build-character-lods.js`) | Landmark clicks plus height mapped onto the 21 joints, then fit body proportions to the outline (Nelder-Mead on the GPU). MPFB2 morph targets are an optional later step. G6 and G7 gates. | M (L) |
+| 5 | B9 humanoid from image | `startFromBase` :8190 (17 bases at d076410; 20 by commit 546bb56), `applyHumanoidRig` :947 / `fitHumanoid`, `autoWeight` :10005, `resolveRig` (`character-rig.cjs:127`), retarget (`sg-scene-manager.js:722`), LOD (`build-character-lods.js`) | Landmark clicks plus height mapped onto the 21 joints, then fit body proportions to the outline (Nelder-Mead on the GPU). MPFB2 morph targets are an optional later step. G6 and G7 gates. | M (L) |
 | 6 | B11 quadruped and bird | `fitQuadruped` (`forge-rig.js:1063`), `startAnimalRig` :8210, the existing animals and animal parts | Same image-fit step as row 5. Bird: a new base and skeleton. | Quadruped M, bird L (L) |
 | 7 | New: closest library model | KTX2 library index, Flora library, `cut-parts.js` | Search by outline measurements; fit by scale plus slice/part-swap (`sliceMesh` :7559) | M (not in the plan) |
 | 8 | B4 prop-flat and prop-round | `generateFromSilhouette` :5821 changed to take the mask outline and a depth setting; three.js `LatheGeometry`; `_buildModelTiers` (`sg-character.js:871`); `ktx2One` | xatlas WASM; photo projection; gates G1-G5, G8, G10-G12 plus the new depth gate | M (M) |
@@ -244,7 +244,7 @@ Effort: S = days, M = 1-3 weeks, L = more than 3 weeks. **"Was"** is the ruleboo
 | 11 | B5 rock | `procedural/rock-code/rock.mjs` (knowledge repo) | **Port it into the engine first.** Then fit its settings to the mask. | S-M (S) |
 | 12 | B12 fill, delighting, materials | None usable (mmobuilder presets are noise) | PatchMatch in a worker; a material preset library | M (M) |
 | 13 | B7 prop-boxy visual hull | `surfaceNet.js` or dual contouring | Carving from 2-3 views | M (M) |
-| 14 | B13 server extras | Our game-server containers | Instant Meshes (BSD) as a server binary; optional BBW (MPL-2.0 libigl) | M (M) |
+| 14 | B13 server extras | Our game-server containers | Instant Meshes (BSD) as a server binary, or AutoRemesher (MIT, still maintained) as the alternative [checked 13 Dec 2026 from a stored copy of 12 Nov 2026: https://github.com/huxingyi/autoremesher]; optional BBW (MPL-2.0 libigl) | M (M) |
 
 **Why this order.**
 
@@ -261,7 +261,7 @@ Each item gives the claim, then what the code shows.
 1. **Bone names (D23, procedural-characters.md:58).**
    - The research says: use the `_L`/`_R` convention, and names must match the Forge biped.
    - The code: our list uses `.L`/`.R` (`character-rig.cjs:18-24`), and any convention is resolved automatically (`character-rig.cjs:84-91`, :127).
-2. **The 21-joint biped "in `public/forge/forge-rig.js`"** (classical-methods.md:97; rulebook :107, B9).
+2. **The 21-joint biped "in `public/forge/forge-rig.js`"** (classical-methods.md:97; rulebook :92, B9).
    - The code: `forge-rig.js` *fits* joints (`fitHumanoid` :163, `templateHumanoid` :446). The fixed joint list itself lives in `tools/character-rig.cjs:18`.
 3. **"No CC0 rigged quadruped base"** (procedural-characters.md:31), so B11 is L.
    - The code: we already rig animals (`fitQuadruped` `forge-rig.js:1063`, `startAnimalRig` :8210). Per project notes we have 24 CC0 animals and pre-cut animal parts.

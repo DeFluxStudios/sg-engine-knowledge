@@ -2,7 +2,7 @@
 
 ## Question
 
-The game ships on Steam inside its own C++ WebView2 shell (Microsoft.Web.WebView2 SDK 1.0.2849.39, Steamworks SDK 1.63). The earlier Steam Deck plan was to run the Windows build under Proton; this note tests that plan. Which WebView2 runtime should it use, and does either one work under Proton?
+The game ships on Steam inside its own C++ WebView2 shell (Microsoft.Web.WebView2 SDK 1.0.2849.39, Steamworks SDK 1.63). (Note 13 Dec 2026: both are behind; the current Steamworks SDK is 1.65 and the latest stable WebView2 SDK is 1.0.4370.26; see `../wrapper-choice/README.md`.) The earlier Steam Deck plan was to run the Windows build under Proton; this note tests that plan. Which WebView2 runtime should it use, and does either one work under Proton?
 
 Terms used once:
 - **WebView2 runtime**: the Microsoft Edge (Chromium) engine that draws the game's web page inside the shell.

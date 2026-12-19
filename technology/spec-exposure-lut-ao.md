@@ -1,8 +1,8 @@
 # Spec: exposure and LUT grading, half-resolution AO, physical sky with haze
 
-Checked 10 Oct 2026, against three.js **0.182.0** with the WebGL renderer (`WebGLRenderer`) and three's own `EffectComposer`. Background and costs are in [photoreal-lighting-web.md](photoreal-lighting-web.md) (sections 1, 3, 7, 8) and [rendering-and-lighting.md](rendering-and-lighting.md); this note is the build sheet.
+Checked 10 Oct 2026, against three.js **0.182.0** (the npm copy; the engine actually serves its own r184 copy, see [captured-scenery.md](captured-scenery.md), corrected 13 Dec 2026; the newest three.js on npm is 0.187.0 [checked 13 Dec 2026: https://registry.npmjs.org/three/latest]) with the WebGL renderer (`WebGLRenderer`) and three's own `EffectComposer`. Background and costs are in [photoreal-lighting-web.md](photoreal-lighting-web.md) (sections 1, 3, 7, 8) and [rendering-and-lighting.md](rendering-and-lighting.md); this note is the build sheet.
 
-**How the sources were checked.** Every line reference below of the form `three@0.182.0 path:NN` points into the real npm package, downloaded with `npm pack` and read file by file (not a search copy). Packages: `three@0.182.0`, `n8ao@2.0.1`, `postprocessing@6.39.5`, `@takram/three-atmosphere@0.19.1` (registry pages: [three](https://registry.npmjs.org/three), [n8ao](https://registry.npmjs.org/n8ao), [postprocessing](https://registry.npmjs.org/postprocessing), [@takram/three-atmosphere](https://registry.npmjs.org/@takram/three-atmosphere)). A Node script then imported every module and built every pass that can be built without a graphics card; results are in "What was run" at the end.
+**How the sources were checked.** Every line reference below of the form `three@0.182.0 path:NN` points into the real npm package, downloaded with `npm pack` and read file by file (not a search copy). Packages: `three@0.182.0`, `n8ao@2.0.1`, `postprocessing@6.39.5`, `@takram/three-atmosphere@0.19.1` (registry pages: [three](https://registry.npmjs.org/three), [n8ao](https://registry.npmjs.org/n8ao), [postprocessing](https://registry.npmjs.org/postprocessing), [@takram/three-atmosphere](https://registry.npmjs.org/@takram/three-atmosphere)). Newer versions as of 13 Dec 2026: n8ao 2.1.1 (still ISC) [checked 13 Dec 2026: https://registry.npmjs.org/n8ao/latest] and postprocessing 6.39.6, whose peer range is now three below 0.188 [checked 13 Dec 2026: https://registry.npmjs.org/postprocessing/latest]; the line references below are for the versions named above. A Node script then imported every module and built every pass that can be built without a graphics card; results are in "What was run" at the end.
 
 **SmokinGames code is not in this repo.** Anything said about it (file names, the current Look chain) is marked **needs local check**.
 
@@ -31,7 +31,7 @@ RenderPass (or N8AOPass, which replaces it)
 
 Order matters: AO must darken linear light before tone mapping; the LUT runs after `OutputPass`, which is where three's own LUT demo puts it ([webgl_postprocessing_3dlut source](https://github.com/mrdoob/three.js/blob/r182/examples/webgl_postprocessing_3dlut.html)). The demo file is not in the npm package, so that ordering was checked only on GitHub.
 
-Current SmokinGames Look chain (`sg-scene-manager.js`, which passes exist and in what order, whether `OutputPass` is used): **needs local check**.
+Current SmokinGames Look chain (`sg-scene-manager.js`, which passes exist and in what order, whether `OutputPass` is used): answered the same day in [photoreal-lighting-web.md](photoreal-lighting-web.md) (local checks): Render, UnrealBloom, Vignette, Output, SMAA, with no AO and no LUT.
 
 ---
 
@@ -81,6 +81,7 @@ const { texture3D } = await new LUTCubeLoader().loadAsync('/luts/warm-film.cube'
 lutPass.lut = texture3D;
 lutPass.enabled = true;
 ```
+Note (13 Dec 2026): there is no `warm-film.cube` file. The LUT files made for this repo are in [luts/](luts/README.md): `neutral.cube`, `warm.cube`, `cool.cube`, `faded-film.cube`, `vivid.cube` and `night.cube`. For the warm look above, load `warm.cube`; for an old-print look, load `faded-film.cube`. The path depends on where the engine serves the files.
 Important: when the composer is used, tone mapping must happen only in `OutputPass`; `RenderPass` writes linear values (see above), so no extra flags are needed. Do not add a second tone-map or sRGB step (for example N8AO's own gamma step, see (b)).
 
 ### Studio controls
@@ -187,7 +188,7 @@ N8AO: `halfRes = true`, `setQualityMode('Performance')` (8 AO samples, 4 denoise
 
 ### Package, versions, license
 - `@takram/three-atmosphere@0.19.1`, **MIT** (`package.json`). Depends on `@takram/three-geospatial 0.9.1`, `astronomy-engine`, `tiny-invariant`, `url-join`, `react-merge-refs` (package.json `dependencies`).
-- Peer dependencies: `three >=0.170.0` and `postprocessing >=6.36.7` (React ones are optional). `postprocessing@6.39.5` (license **Zlib**) declares `three >=0.168.0 <0.187.0`, so 0.182.0 is inside both ranges.
+- Peer dependencies: `three >=0.170.0` and `postprocessing >=6.36.7` (React ones are optional). `postprocessing@6.39.5` (license **Zlib**) declares `three >=0.168.0 <0.187.0`, so 0.182.0 is inside both ranges. Version 6.39.6 widens this to `<0.188.0` [checked 13 Dec 2026: https://registry.npmjs.org/postprocessing/latest].
 - README limitation: GLSL only for the WebGL path; WebGPU has a separate TSL entry (`@takram/three-atmosphere/webgpu`).
 
 ### Does it work with three's EffectComposer? Partly.
@@ -319,8 +320,8 @@ Options and defaults (`src/AerialPerspectiveEffect.ts:151-168`): `sunLight false
 3. Not run (needs a graphics card): `composer.render()`, shader compilation, LUT loading over the network, takram texture loading, every picture test.
 
 ## Needs local check (SmokinGames)
-- Three.js version actually pinned (0.182.0 per the rendering note).
-- Current Look chain in `sg-scene-manager.js`: pass order, whether `OutputPass` is used, current tone curve and exposure default.
+- Three.js version actually pinned. Answered: the engine serves r184; only the npm copy is 0.182.0 ([captured-scenery.md](captured-scenery.md), [photoreal-lighting-web.md](photoreal-lighting-web.md) local checks).
+- Current Look chain in `sg-scene-manager.js`: pass order, whether `OutputPass` is used, current tone curve and exposure default. Partly answered: Render, UnrealBloom, Vignette, Output, SMAA, no AO, no LUT, manual Brightness only ([photoreal-lighting-web.md](photoreal-lighting-web.md) local checks). The build plan is in [look-and-nature-plan.md](../roadmap/look-and-nature-plan.md).
 - Whether any existing pass already applies sRGB or tone mapping (double conversion risk).
 - Scene unit scale (meters?) to set AO radius.
 - Phone target list and frame budget for turning AO on.

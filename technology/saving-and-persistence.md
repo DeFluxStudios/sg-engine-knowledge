@@ -12,7 +12,7 @@ A save is one plain JSON object (JSON is a text format for data: lists, names an
 |---|---|
 | Slot | One named place a save is kept, such as "Slot 1" or "Before the bridge". |
 | Autosave | A save the game makes by itself, without the player asking. |
-| Save format version | A whole number in the save that says how its fields are laid out. |
+| Save format version | A whole number in the save that says how its fields are laid out. (Not the same as the editor's save stamp `_sgVersion`, which is a write time; see [studio-saving-and-server-run.md](studio-saving-and-server-run.md) section 2.) |
 | Migration | Code that upgrades an old save to the current layout. |
 | Checksum | A short number computed from the save's bytes. If the bytes change by accident, the number no longer matches. |
 | Origin | The site's scheme, host and port, such as `https://smokingames.example`. Browsers set storage limits per origin. |
@@ -44,8 +44,8 @@ A save is one plain JSON object (JSON is a text format for data: lists, names an
 
 | Store | Limits and rules | Source |
 |---|---|---|
-| localStorage | Limited to 10 MiB in total for local and session storage, per origin. It only stores text, and every call blocks the page until it finishes. | [MDN: Storage quotas and eviction criteria](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) |
-| IndexedDB | A database in the browser that stores structured data and works without blocking the page. It shares the origin's large quota: in Chrome and Edge, "up to 60% of the total disk size". In Firefox, best-effort data is capped by a group limit (10 GiB on a 500 GiB disk in MDN's example), and persistent data can use up to 50% of the disk. | [MDN: IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API), [MDN quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) |
+| localStorage | Limited to 5 MiB of local storage and 5 MiB of session storage per origin (10 MiB at most overall) [checked 13 Dec 2026: https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria]. It only stores text, and every call blocks the page until it finishes. | [MDN: Storage quotas and eviction criteria](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) |
+| IndexedDB | A database in the browser that stores structured data and works without blocking the page. It shares the origin's large quota: in Chrome and Edge, "up to 60% of the total disk size". In Firefox, best-effort data is capped by a group limit (10 GiB on a 500 GiB disk in MDN's example), and persistent data can use up to 50% of the disk, now capped at 8 TiB [checked 13 Dec 2026: https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria]. | [MDN: IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API), [MDN quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) |
 | OPFS | The origin private file system: files that are "private to the origin of the page and not visible" to the user, with "byte-by-byte file access". `createSyncAccessHandle()` gives fast file access from a worker. | [MDN: Origin private file system](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) |
 | Eviction | Data is "best-effort" by default. When disk space runs low, browsers delete data from the least recently used origin first. Safari, with tracking prevention on, deletes script-made data from an origin that has had no click or tap "in the last seven days of browser use". Eviction deletes all of an origin's data at once, never just part of it. | [MDN quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) |
 | `persist()` | `navigator.storage.persist()` asks for persistent storage and resolves to true if granted. Persistent data is deleted only when the user chooses to. Firefox shows the user a popup. `navigator.storage.persisted()` checks the current state. | [MDN: persist()](https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist), [web.dev: Persistent storage](https://web.dev/articles/persistent-storage) |
@@ -101,7 +101,7 @@ Add one action to the replan's "do" list: `{ save: 'auto', label: 'Reached the v
 - **Game > Saving** tab: number of manual slots (default 3), autosave on or off per event, "Allow export/import", and "Ask to keep data" (calls `persist()`).
 - A **Save point** item in the action picker, with a label field.
 - **Load** and **Save** menus in the play preview, showing the thumbnail, name, play time and date. A **Test migration** button loads saved samples from older game versions.
-- The replan checker (narrative/replan.md:230) gains one check: a game migration that renames a variable to a name that is not declared is an error.
+- The replan checker (narrative/replan.md:234) gains one check: a game migration that renames a variable to a name that is not declared is an error.
 
 ## 8. Ranked list
 

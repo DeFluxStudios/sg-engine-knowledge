@@ -29,7 +29,7 @@ BUILD
 
 GATES (each shown failing once)
 G1 exists/off: run headless with window._sgTHREE set. A two-region scene with boundary.enabled has sgScenery meshes reaching 0.8*distance past all 4 sides. Option Off gives 0. boundary.enabled false gives 0.
-G2 ocean: a horizon-mode ocean gives 0 meshes on the sides it covers.
+G2 ocean: a horizon-mode ocean gives 0 meshes on the sides it covers (same three conditions as sg-water-manager line 250).
 G3 scenery: raycasts at 50 ring points hit nothing. AtOrNull outside the rectangle stays null. The saved scene and world package bytes match between On and Off, apart from the setting.
 G4 seam: 200 points per edge, height gap 0.05 m or less and normal angle 10 degrees or less, run on a generated region AND a package-baked region AND a lake-carved edge. Red case: shift the fold by half a step.
 G5 repeats: in rings 2 and 3, the correlation between the land height and the region's own mirrored height stays under 0.5 (shows the mirror copy is gone). Red case: blend turned off.
@@ -49,16 +49,7 @@ G10 rebuild: change the scene by a transition (sceneLoaded); the ring matches th
 
 ## Gates
 
-- G1 ring past all 4 sides when On with boundary.enabled; 0 meshes when Off or when the boundary is off
-- G2 no land on sides a horizon-mode ocean covers (same three conditions as sg-water-manager line 250)
-- G3 raycasts miss the ring; sgTerrainHeightAtOrNull stays null outside; scene and world package bytes match between On and Off
-- G4 seam: height 0.05 m or less and normal angle 10 degrees or less at 200 points per edge, on generated, package-baked and lake-carved edges
-- G5 no visible copies: rings 2-3 correlate under 0.5 with the mirrored heights
-- G6 concave polygon side gets no land
-- G7 budget: 60k triangles or fewer, 12 draw calls or fewer in view, 3000 trees or fewer, build 40 ms or less (runs last, load recorded)
-- G8 GPU picture at three headings, noon and night: no edge band, far edge fades (Off picture is the red reference)
-- G9 two rebuilds give the same hash
-- G10 rebuild on sceneLoaded transition, none of the old ring left
+The short list of gates G1 to G10 that stood here repeated the GATES list above almost word for word, so it was cut on 13 Dec 2026. See the GATES list near the top of this page.
 
 ## Risks
 

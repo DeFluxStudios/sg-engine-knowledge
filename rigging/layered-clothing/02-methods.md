@@ -52,7 +52,7 @@ A skinned vertex follows a weighted mix of bones. Shirts cross the skin when the
 - A gamedev.net poster fixed an elbow poke-through with a jump-flood closest-point pass plus gradient descent [search only; the page refuses automated opening (403)].
 
 ## F. Dual quaternion skinning
-- Mixes bone rotations without shrinking joints (Kavan, Collins, Zara, O'Sullivan, I3D 2007 [recall]). Our Person maker already defaults to it (see 04), so the remaining job is to make sure garments always use the same skinning as the body.
+- Mixes bone rotations without shrinking joints (Kavan, Collins, Zara, O'Sullivan, I3D 2007 [recall]; read from the TOG 2008 paper in [skin-bending/01-skinning-methods.md](../skin-bending/01-skinning-methods.md)). Our Person maker already defaults to it (see 04), so the remaining job is to make sure garments always use the same skinning as the body.
 
 ## G. Depth tricks (cosmetic)
 - `polygonOffset` or a shader depth bias so clothing wins by 1-2 mm. Godot example (code CC0): https://godotshaders.com/shader/depth-adjustment-for-clipping-protection/ [read 2 Nov] (the author calls it "a bit flawed": it does not correct for field of view or scale, and the offset shifts when the camera is very close or the field of view is wide). Internal, on, no control.

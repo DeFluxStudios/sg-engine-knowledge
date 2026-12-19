@@ -8,7 +8,7 @@ Small standalone code drafts for the first build steps of the image-to-model pip
 - **Plain JavaScript.** Every module is a Node ES module (`.mjs`) with no dependencies and no network use. The library files import nothing from `node:`, so they also run in a browser. Only the tests use `node:test`, `node:assert` and `node:crypto`.
 - **Data is passed in.** The SmokinGames manifests are passed in as function arguments. The closest-model tests read the real per-base table `../data/character-bases.json` (read only) and use its entries as fixtures. The other fixtures are small synthetic entries in `test-fixtures/fixtures.mjs`, shaped like the real parts manifest (`../data/parts-manifest-shape.md`).
 
-Line references such as `TFM:8190` come from the brief. TFM is `public/forge/tissue-forge-manager.js` at commit d076410 ([../brief-for-cloud.md](../brief-for-cloud.md):3). This code could not see the SmokinGames files, so every link into them is something **the owner must check locally**. The recipe and closest-model sections now use line numbers at commit 546bb56, taken from the local-check answers below.
+Line references such as `TFM:8190` come from the brief. TFM is `public/forge/tissue-forge-manager.js` at commit d076410 ([../brief-for-cloud.md](../brief-for-cloud.md):3). In engine v203 that file became `public/creators/character/character-creator.js`, and `forge-rig.js` became `character-rig.js` ([../../forges/forges-today.md](../../forges/forges-today.md)). The engine now also has its own photo cut-out (`public/creators/creature/photo-prep-core.js`) and mask helpers with IoU and silhouette (`photo-shape.js`), which overlap `cutout.mjs` and `measure.mjs`; port against those rather than adding a second copy ([../../technology/animated-objects/engine-today.md](../../technology/animated-objects/engine-today.md)). This code could not see the SmokinGames files, so every link into them is something **the owner must check locally**. The recipe and closest-model sections now use line numbers at commit 546bb56, taken from the local-check answers below.
 
 ## Run the tests
 
@@ -206,6 +206,8 @@ node --test 'image-to-model/code/tests/*.mjs'
 - **No family words.** `family` is `realistic`, `stylized` or `textured` and says nothing about body shape, so it is not read.
 - Equal scores are ordered by id.
 
+**Fuse bases must go.** `../data/character-bases.json` still lists `fuse-civilian-1`, `fuse-civilian-2` and `fuse-woman`, so `closest-model.mjs` can pick them, but [../../procedural/license-verification.md](../../procedural/license-verification.md) says these three Fuse characters must be removed. Exclude them before porting.
+
 **No four-legged bases.** All 20 bases are humanoid (local-check answer 3). For `category: 'quadruped'`, or a measurement with no body ratios, it returns `{baseId: null, reason: 'no matching base: …'}` and does not throw. A four-legged result has to come from parts or a creature.
 
 **How parts are chosen.**
@@ -332,7 +334,7 @@ Checked on SmokinGames at commit `546bb56` (engine v112) on 10 Oct 2026. File an
 
 8. **Minimum photo size: Still open, with one data point.** The base outlines drawn 1,000 px tall all have perimeters far over 1,000 px. So a subject at least 1,000 px tall in the photo is enough for the straightness reading.
 
-**Test runner note (done).** `tests/fixtures.mjs` is not a test file. The documented glob `*.test.mjs` skips it (28 tests, also on Node 24.14.1), but `node --test 'image-to-model/code/tests/*.mjs'` runs it and counts it as a 29th passing test. Move it out of `tests/` (for example to `code/test-fixtures/fixtures.mjs`) or rename it `fixtures.js`, and update the imports.
+**Test runner note (done).** The fixtures file was moved out of `tests/` to `code/test-fixtures/fixtures.mjs`, so the test folder holds only tests and the `index.js` loader. The suite now has 44 tests.
 
 ## Still to check locally
 

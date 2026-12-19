@@ -23,7 +23,7 @@ The owner's machine has 12 cores, a Radeon RX 480 and a GeForce GTX 1050. Test C
 
 ## Watch the processor
 - Sample Chrome's CPU every minute while a run is going. If it stays above about 30% of all cores for over a minute, stop the run and find out why. A slow or stuck run is a bug, never something to wait out.
-- The 18 Nov overload was a shader-compile storm (one shader key per material, 48 room lamps). A GPU-process dump showing ThreadPoolForegroundWorker threads plus d3dcompiler means shaders are compiling on the CPU.
+- The 18 Nov overload was a shader-compile storm (one shader key per material, 48 room lamps). A GPU-process dump showing ThreadPoolForegroundWorker threads plus d3dcompiler means shaders are compiling on the CPU. The full story is in [engine-v176-v177.md](engine-v176-v177.md), section v186-v188.
 
 ## Never
 - No headless screenshots to judge how 3D looks.

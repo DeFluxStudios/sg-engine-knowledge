@@ -11,16 +11,17 @@ Every URL below was opened on 2 Nov. Tags: [read 2 Nov] = the page opened and sa
 | Material Maker | MIT (LICENSE.md); README: "unless otherwise specified" | Study and reuse with credit, check each file header |
 | Blender | GPL | Study behavior only, never copy |
 | Cycles | Apache 2.0 (GitHub mirror listing; LICENSE file timed out) | Readable; reuse with notice |
-| ArmorPaint / ArmorLab | zlib/libpng (license.md); builds paid, $19 minimum on itch.io; AI parts out of scope | Study layout only |
+| ArmorPaint / ArmorLab | zlib/libpng (license.md); builds paid, $19 minimum on itch.io; AI parts out of scope; source now lives in armory3d/armory under /paint, license unchanged [checked 13 Dec 2026: https://github.com/armory3d/armory] | Study layout only |
 | Materialize (Bounding Box) | GPL version 3 (LICENSE file) | Study behavior only, never copy |
 | three.js NormalMapShader | MIT | Already in our stack |
 | Ashima / Gustavson webgl-noise | MIT (LICENSE: Ashima Arts 2011, Stefan Gustavson 2011-2016) | Shippable with the notice |
 | Shadertoy snippets | Default CC BY-NC-SA unless stated [recall] | Do not ship; reimplement from articles |
-| JCGT papers (Burley, Mikkelsen) | Published maths; sample code license still unknown | Our own code from the paper; legal check on patents before step 12 ships |
+| JCGT papers (Burley, Mikkelsen) | Published maths; Mikkelsen's reference code (mmikk/hextile-demo) is MIT [checked 13 Dec 2026: https://raw.githubusercontent.com/mmikk/hextile-demo/main/LICENSE]; Burley's sample code license still unknown | Our own code from the paper; legal check on patents before step 12 ships |
 
 ## License files opened
 - https://raw.githubusercontent.com/RodZill4/material-maker/master/LICENSE.md [read 2 Nov] MIT
-- https://raw.githubusercontent.com/armory3d/armortools/main/license.md [read 2 Nov] zlib/libpng
+- https://raw.githubusercontent.com/armory3d/armortools/main/license.md [read 2 Nov] zlib/libpng (old repo; the source moved)
+- https://github.com/armory3d/armory [checked 13 Dec 2026] ArmorPaint is now the /paint folder there; its license.md is still zlib/libpng
 - https://raw.githubusercontent.com/ashima/webgl-noise/master/LICENSE [read 2 Nov] MIT
 - https://raw.githubusercontent.com/BoundingBoxSoftware/Materialize/master/LICENSE [read 2 Nov] GPL 3
 - https://github.com/blender/cycles [read 2 Nov] Apache-2.0; https://projects.blender.org/blender/cycles/raw/branch/main/LICENSE [timeout]

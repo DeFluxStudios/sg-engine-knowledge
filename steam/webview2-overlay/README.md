@@ -2,7 +2,7 @@
 
 ## Question
 
-The game ships on Steam inside a custom C++ WebView2 shell (Microsoft.Web.WebView2 1.0.2849.39, Steamworks SDK 1.63). Can the Steam overlay draw over the WebView2 window? What are all known ways to make it work, and how proven is each?
+The game ships on Steam inside a custom C++ WebView2 shell (Microsoft.Web.WebView2 1.0.2849.39, Steamworks SDK 1.63). (Note 13 Dec 2026: both are behind; the current Steamworks SDK is 1.65 and the latest stable WebView2 SDK is 1.0.4370.26; see `../wrapper-choice/README.md`.) Can the Steam overlay draw over the WebView2 window? What are all known ways to make it work, and how proven is each?
 
 Terms used once:
 - **Steam overlay**: the Steam UI (friends, store, achievements popups) that Steam draws on top of a game when the player presses Shift+Tab.
@@ -29,7 +29,7 @@ Details:
 | 3 | `--disable-gpu-compositing` or other flags on WebView2 | Unconfirmed. No source found that tested it on WebView2. Inferred: it still renders in the browser process, so it should not help | none |
 | 4 | Windowed hosting (`CreateCoreWebView2Controller`) | Reported not working: Tauri (uses this API) and Microsoft's WebView2APISample both showed no overlay [W1] | 2023, versions not given |
 | 5 | Visual hosting (`CreateCoreWebView2CompositionController`) | Unconfirmed. Microsoft asked for a test with the WinComp sample; no result was posted [W1]. Inferred: frames are still drawn in the browser process | none |
-| 6 | App-owned DirectComposition / D3D surface that Steam hooks, composited with WebView2 | Reported to show the overlay, but colors look washed out: Steam draws straight (unpremultiplied) alpha, DComp expects premultiplied alpha [W1, Ashley post] | 2023, versions not given; conflicts with the older note that Construct could not make it work (publishing/steam/02-wrappers-and-overlay.md:33); alpha detail from one forum post only |
+| 6 | App-owned DirectComposition / D3D surface that Steam hooks, composited with WebView2 | Reported to show the overlay, but colors look washed out: Steam draws straight (unpremultiplied) alpha, DComp expects premultiplied alpha [W1, Ashley post] | 2023, versions not given; conflicts with the older note that Construct could not make it work (publishing/steam/02-wrappers-and-overlay.md:35); alpha detail from one forum post only |
 | 7 | Separate transparent, click-through, borderless window over the game, with its own swap chain presenting empty frames at vsync; Steam hooks it; a `PrintWindow` snapshot is drawn behind the overlay while it is open | Reported working by its author on a Steam-launched build, verified 2026-07-24 [G3]. Not independently confirmed | tauri-steam-overlay-surface v0.1.x, wgpu (DX12/Vulkan/GL), Windows only; WebView2 version not stated [G3] |
 | 8 | Fake overlay: catch Shift+Tab, open a DX11 window, re-send Shift+Tab | Reported partial: only pyautogui could send the keys [W1, post 2023-09-09] | none |
 | 9 | Let Steam fall back (opens the Steam client window instead of the in-game overlay) | Not checked from a source I could open (Construct pages were blocked) | none |

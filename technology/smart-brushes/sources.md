@@ -71,7 +71,7 @@ Verified:
 - https://armorpaint.org/manual
 Search:
 - https://3dcoat.com/documentation/manual/brush-components/smart-materials/
-- https://github.com/armory3d/armorpaint (ideas only, code not read)
+- https://github.com/armory3d/armorpaint (ideas only, code not read; ArmorPaint now lives in https://github.com/armory3d/armory under /paint [checked 13 Dec 2026])
 - https://help.maxon.net/zbp/en-us/Content/html/4_palettes_tool-7-masking-mask-by-color.html
 - https://novedge.com/blogs/design-news/zbrush-tip-mask-by-cavity-precise-crevice-masking-for-paint-polish
 - https://www.zbrushcentral.com/t/cavity-mask-alternative/292890

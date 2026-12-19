@@ -1,5 +1,7 @@
 # Procedural humanoid methods
 
+> Shorter copy of [stylized humanoids](../../procedural/stylized-humanoids.md); that page is the one kept up to date.
+
 Every method is plain geometry and maths we write ourselves. Paper citations name the published work only; we write our own code from the papers, copy no code, and no step uses a learned model. The papers were not re-read for this note, so each one should be checked before its step is built.
 
 ## AI stage to procedural stage
@@ -10,7 +12,7 @@ Every method is plain geometry and maths we write ourselves. Paper citations nam
 - **Auto-rig:** the skeleton comes from the body numbers, so nothing is guessed.
 
 ## Body: build both, template is the default
-- **Template mesh with shape sliders (default):** sweep rings of points along each bone, blend at the joints into one all-quad mesh, then our own shape targets (weight, muscle, age, belly, chest) limited by region. MakeHuman works this way; its code and targets are AGPL, so none of its files are used.
+- **Template mesh with shape sliders (default):** sweep rings of points along each bone, blend at the joints into one all-quad mesh, then our own shape targets (weight, muscle, age, belly, chest) limited by region. MakeHuman works this way. Its code is AGPL, so none of its code is copied, but its core assets are CC0, a public-domain dedication; since 2020 that includes the base mesh and targets; an earlier version of this note called the targets AGPL [checked 13 Dec 2026: https://static.makehumancommunity.org/about/license.html; https://static.makehumancommunity.org/oldsite/faq/what_changed_regarding_the_license_in_2020.html, stored copy].
 - **Blob body, like the animals (option):** shapes blended with smooth-min (Inigo Quilez) and meshed by marching cubes (our existing `march`) or dual contouring (Ju 2002). Blob meshes bend poorly at joints, so the template is wrapped onto the blob before rigging.
 
 ## Proportions (defaults)
@@ -43,7 +45,7 @@ Finger chains with loops at every knuckle; ready-made grip, pinch, point and ope
 
 ## Skin weights
 - **Body:** exact, because each ring belongs to a known bone; smoothed blend zones at joints. Carried through every shape.
-- **Extras (hair, beard, props, blob bodies):** geodesic voxel binding (Dionne and de Lasa 2013) default (an Autodesk method: check for a patent before building it, and fall back to heat diffusion if one applies); heat diffusion (Baran and Popovic 2007) and bounded biharmonic weights (Jacobson 2011) as options.
+- **Extras (hair, beard, props, blob bodies):** geodesic voxel binding (Dionne and de Lasa 2013) default (an Autodesk method: check for a patent before building it, and fall back to heat diffusion if one applies; the person maker that was later built uses heat diffusion, see [weights and browser speed](../../forges/character-from-parts/04-weights-and-browser-speed.md)); heat diffusion (Baran and Popovic 2007) and bounded biharmonic weights (Jacobson 2011) as options.
 - **Bending:** dual quaternion skinning (Kavan 2008) on by default so elbows and shoulders keep their volume.
 
 ## Models you open

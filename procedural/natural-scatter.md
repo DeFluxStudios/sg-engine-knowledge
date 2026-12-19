@@ -39,7 +39,7 @@ Each technique below lists what it looks like, its cost, and a plain control the
 
 **Studio control.** `Spacing` - minimum gap between plants, default 3 m for trees, 0.3 m for grass clumps.
 
-**SmokinGames: Wrong to assume either is missing, but no Poisson disc.** The Biome Painter scatters with plain seeded random spots (`public/lib/sg-terrain-manager.js:2420-2421`), from a seeded generator (`public/lib/sg-terrain-manager.js:104`). There is no minimum gap between plants anywhere in the file (no spacing or distance rule). Count comes from `density` times area (`public/lib/sg-terrain-manager.js:2323`).
+**SmokinGames: Wrong to assume either is missing, but no Poisson disc.** The Biome Painter scatters with plain seeded random spots (`public/lib/sg-terrain-manager.js:2420-2421`), from a seeded generator (`public/lib/sg-terrain-manager.js:104`). ~~There is no minimum gap between plants anywhere in the file (no spacing or distance rule).~~ Out of date: a minimum gap (`minGap`) exists by engine v203 (see the 6 Dec update note at the top). Count comes from `density` times area (`public/lib/sg-terrain-manager.js:2323`).
 
 ### 2.2 Clustering and competition rules
 
@@ -134,7 +134,7 @@ Unreal's PCG (Procedural Content Generation) framework is a node graph for scatt
 
 ## 4. Suggested order for the Studio
 
-1. Poisson disc spacing with a density map (`Spacing`) - biggest visual gain for little work.
+1. ~~Poisson disc spacing with a density map (`Spacing`) - biggest visual gain for little work.~~ Done: the engine has had a minimum gap (`minGap`) and even placement by v203 (see the 6 Dec update note at the top).
 2. Slope, wetness and sun masks (`Steepness`, `Wetness`, `Sun`).
 3. Layering: trees, then shade map, then undergrowth (`Undergrowth`, `Edge`).
 4. Edit-time competition and aging (`Clumping`, `Crowding`, `Age`).
@@ -153,7 +153,7 @@ Fit with the existing engine is in section 5 and the closing paragraph.
 
 ## What this means for us
 
-The cheapest items are the ones that bend code we already have. Clumping (2.2, first half) and slope (2.4, slope part) are already built as `cluster` and `maxSlope`; the cheap win is giving them Studio controls (`Clumping`, `Steepness`) so they are not set only in biome data. Next cheapest is spacing (2.1): add a minimum gap check inside the existing placement loop (`public/lib/sg-terrain-manager.js:2408-2437`) using a small grid, which turns the random spots into blue noise without a new library. Season (2.8) is also cheap: the sky already knows the season, so a per-instance color shift reading it is a small shader change next to the wind sway. Wind (2.7) is done. Wetness/sun masks, forest edges, a canopy shade pass for undergrowth, and competition/aging (2.3) are new work, because there are no water-distance or shade maps and no simulation today.
+The cheapest items are the ones that bend code we already have. Clumping (2.2, first half) and slope (2.4, slope part) are already built as `cluster` and `maxSlope`; the cheap win is giving them Studio controls (`Clumping`, `Steepness`) so they are not set only in biome data. ~~Next cheapest is spacing (2.1): add a minimum gap check inside the existing placement loop (`public/lib/sg-terrain-manager.js:2408-2437`) using a small grid, which turns the random spots into blue noise without a new library.~~ Done by v203 (`minGap`; see the 6 Dec update note at the top). Season (2.8) is also cheap: the sky already knows the season, so a per-instance color shift reading it is a small shader change next to the wind sway. Wind (2.7) is done. Wetness/sun masks, forest edges, a canopy shade pass for undergrowth, and competition/aging (2.3) are new work, because there are no water-distance or shade maps and no simulation today.
 
 ## Plants saved as seed and rules (engine v203, 5-6 Dec 2026)
 
