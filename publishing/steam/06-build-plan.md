@@ -38,10 +38,10 @@ Order: what Next Fest needs first, then what makes the full release safe. Each s
    - Test: every achievement has a unique valid API name and two pictures; FoxCraft 2.0 now has 106 achievements, each with its own Steam name, and 212 pictures (6 Dec). Whether a "Copy for Steamworks" button exists was not checked.
 8. **Next Fest checklist in the Dashboard**
    - Sees: dated steps (store page public, registered by 10 Jan, demo submitted by 18 Jan, final by 1 Feb) the owner ticks off.
-   - Default: the Feb 2027 dates from file 04. Out of date (13 Dec 2026): that fest was canceled; the next runs 14-21 June 2027, with registration closing 25 April 2027 [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/ and https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027]. Take dates from [store-assets-and-demo](../../steam/store-assets-and-demo/README.md).
+   - Default: the Feb 2027 dates from file 04.
    - Test: a step past its date and not ticked shows "late". Fails today (no page).
 9. **Steam Deck pass**
-   - Sees: a "Steam Deck" graphics preset chosen automatically when `IsSteamRunningOnSteamDeck` is true (`SteamBridge.h:193`): 1280x800, 30 fps cap on Low. Note: Valve's page marks that call deprecated as of Steamworks SDK 1.65, and the 1.65 changelog says the Steam Deck check was removed, so updating the SDK means basing this step on `GetSteamHardwareDefaultConfig` instead (the changelog says `IsRunningOnSteamHardware` is for analytics and diagnostics, not for choosing behavior) [checked 13 Dec 2026 from a stored copy of 27 Oct 2026: https://partner.steamgames.com/doc/api/ISteamUtils; changelog: https://gamingonlinux.com/2026/07/valves-steamworks-sdk-v1-65-brings-changes-for-steam-machine-steam-frame-and-steam-deck].
+   - Sees: a "Steam Deck" graphics preset chosen automatically when `IsSteamRunningOnSteamDeck` is true (`SteamBridge.h:193`): 1280x800, 30 fps cap on Low.
    - Default: automatic, changeable in Player settings.
    - Test: fake bridge reports a Deck; render size reads 1280x800 and the frame cap 30. Fails today. Real check on a Deck by the owner (Linux shell, or Electron fallback under Proton; WebView2 under Proton is not reliable, see steam/webview2-runtime).
 10. **Trailer as MP4**
@@ -51,4 +51,5 @@ Order: what Next Fest needs first, then what makes the full release safe. Each s
     - Test: the output starts with an MP4 `ftyp` box; fails today (WebM only).
 
 Owner decisions this plan needs, in plain words:
+- Whether and when to pay the $100 Steam fee for Pastry Cats.
 - Which levels go in the Pastry Cats demo.

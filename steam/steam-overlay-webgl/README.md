@@ -21,9 +21,9 @@ For the Electron fallback only, use steamworks.js `electronEnableSteamOverlay()`
 1. **Electron + steamworks.js** (both MIT). steamworks.js has a ready overlay helper. Reasons:
    - Valve says the overlay needs a game that "consistently render[s] frames". Browsers use dirty rects, so the overlay does not work in them directly ([Valve overlay doc](https://partner.steamgames.com/doc/features/overlay), read 2026-11-04).
    - `electronEnableSteamOverlay()` adds the Chromium switches `in-process-gpu` and `disable-direct-composition` and forces a repaint of each window about 60 times a second with `webContents.invalidate()` ([steamworks.js index.js](https://github.com/ceifa/steamworks.js/blob/main/index.js), read 2026-11-04).
-2. **Ship the Windows build for Deck (run it under Proton)** before a native Linux build. (Electron fallback only: the main Deck plan is now our native Linux shell; see `../steam-deck-verified/README.md` and `../deck-linux-tests/README.md`.) An open issue says the overlay does not work in a native Linux Electron build. The reporter says Proton/Windows builds work (forum/issue post, [#195](https://github.com/ceifa/steamworks.js/issues/195), read 2026-11-04).
+2. **Ship the Windows build for Deck (run it under Proton)** before a native Linux build. An open issue says the overlay does not work in a native Linux Electron build. The reporter says Proton/Windows builds work (forum/issue post, [#195](https://github.com/ceifa/steamworks.js/issues/195), read 2026-11-04).
 3. **Avoid `<video>` elements in the game page.** One report says they block the overlay on Electron 25 and newer (issue post, [#148](https://github.com/ceifa/steamworks.js/issues/148), read 2026-11-04). Draw video into the WebGL canvas, or skip video.
-4. **Input (Electron fallback only; our own shell already reads controllers through `ISteamInput` in C++, see `../our-shell-tests/README.md`):** read controllers with the browser Gamepad API (the web standard for reading controllers). Valve says Steam Input passes input to the game "as regular Xbox controller input" ([Steam Input getting started](https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_devs), read 2026-11-04). Whether Chromium's Gamepad API sees this as a normal Xbox pad is **not confirmed** from a source. Valve's page does not mention browsers. Test it on Deck. For correct button icons (needed for Verified), you would need the Steam Input API. steamworks.js has an open request to finish that API ([#166](https://github.com/ceifa/steamworks.js/issues/166), title seen in the issue list, not opened).
+4. **Input:** read controllers with the browser Gamepad API (the web standard for reading controllers). Valve says Steam Input passes input to the game "as regular Xbox controller input" ([Steam Input getting started](https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_devs), read 2026-11-04). Whether Chromium's Gamepad API sees this as a normal Xbox pad is **not confirmed** from a source. Valve's page does not mention browsers. Test it on Deck. For correct button icons (needed for Verified), you would need the Steam Input API. steamworks.js has an open request to finish that API ([#166](https://github.com/ceifa/steamworks.js/issues/166), title seen in the issue list, not opened).
 5. **NW.js and Tauri:** no overlay fix was checked for them. **Not confirmed.** Stay with Electron.
 
 ## Steps
@@ -42,7 +42,7 @@ For the Electron fallback only, use steamworks.js `electronEnableSteamOverlay()`
 - Electron: free, MIT ([LICENSE](https://raw.githubusercontent.com/electron/electron/main/LICENSE), read 2026-11-05).
 - steamworks.js: free, MIT ([LICENSE](https://raw.githubusercontent.com/ceifa/steamworks.js/main/LICENSE), read 2026-11-05).
 - Steamworks SDK files: come with the Steam partner account. Their license terms were not checked here (**not confirmed**).
-- Time: allow a few days of testing on Windows and Deck before Next Fest (22 Feb 2027; that fest was canceled, and the next is 14-21 June 2027 [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/]). This is an estimate.
+- Time: allow a few days of testing on Windows and Deck before Next Fest (22 Feb 2027). This is an estimate.
 - The forced 60 fps redraw uses more battery on Deck.
 
 ## Risks
@@ -50,10 +50,10 @@ For the Electron fallback only, use steamworks.js `electronEnableSteamOverlay()`
 - **White overlay** on Windows with Electron 25.3–26.2 per reporters. `disable-direct-composition` did not fix it for one reporter ([#116](https://github.com/ceifa/steamworks.js/issues/116)).
 - **`<video>` blocks the overlay** on Electron 25+ ([#148](https://github.com/ceifa/steamworks.js/issues/148)).
 - **No overlay on native Linux** Electron. `--in-process-gpu`, `--disable-direct-composition`, `--disable-transparency` and a repaint loop all failed for the reporter. The issue is open ([#195](https://github.com/ceifa/steamworks.js/issues/195)).
-- **Alt-tab ghost windows** on Windows 11, blamed on `disable-direct-composition` ([#95](https://github.com/ceifa/steamworks.js/issues/95), page read 2026-11-05; last activity 2026-10-27, now 2026-11-26 [checked 13 Dec 2026: https://github.com/ceifa/steamworks.js/issues/95]). **No overlay on Mac** ([#50](https://github.com/ceifa/steamworks.js/issues/50), [#160](https://github.com/ceifa/steamworks.js/issues/160), opened 2026-11-05). The newest overlay reports are about Electron 25-26 (30 in #160); nothing confirms Electron 45.
+- **Alt-tab ghost windows** on Windows 11, blamed on `disable-direct-composition` ([#95](https://github.com/ceifa/steamworks.js/issues/95), page read 2026-11-05; last activity 2026-10-27). **No overlay on Mac** ([#50](https://github.com/ceifa/steamworks.js/issues/50), [#160](https://github.com/ceifa/steamworks.js/issues/160), opened 2026-11-05). The newest overlay reports are about Electron 25-26 (30 in #160); nothing confirms Electron 45.
 - Downgrading to Electron 24 is not safe to ship. It is old and lacks security fixes.
 - One reply in #195 points to another project (steamworks-ffi-node) with a "native window" approach. Its license and whether it works were **not checked**.
-- If the overlay fails, Steam features that open in the overlay (store page links, purchases) fail too. (Issue [#99](https://github.com/ceifa/steamworks.js/issues/99), once cited here as a live risk, was closed on 2023-06-23 [checked 13 Dec 2026: https://github.com/ceifa/steamworks.js/issues/99].)
+- If the overlay fails, Steam features that open in the overlay (store page links, purchases) fail too ([#99](https://github.com/ceifa/steamworks.js/issues/99), title seen in the issue list only).
 
 ## Sources
 

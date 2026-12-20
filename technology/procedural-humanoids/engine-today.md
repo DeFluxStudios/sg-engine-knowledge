@@ -1,7 +1,5 @@
 # Engine today: what we have for a humanoid maker
 
-> **Out of date (13 Dec 2026):** this page measures engine v150; a procedural person maker (`sg-person-maker.js`) with an outfit module has since been built, so "nothing humanoid is made from numbers" and the missing person body type no longer hold. See [character-from-parts engine today](../../forges/character-from-parts/05-engine-today.md), [layered clothing engine today](../../rigging/layered-clothing/04-engine-today.md) and [skin bending engine today](../../rigging/skin-bending/04-engine-today.md).
-
 Read from the smokingames code at 0bfcba8 (engine v150), no changes. Line numbers were checked against that commit on 30 Oct; the rig flow ranges in `character-creator.js` are approximate.
 
 ## Creature Creator (`public/lib/sg-creature-maker.js`)
@@ -18,10 +16,10 @@ Read from the smokingames code at 0bfcba8 (engine v150), no changes. Line number
 - `posePoints` / `poseClip` / `groundClip` (:264-491): Sit, Lie, Stand up, four-legged only. Moves retargeted through `fox-clips.js`.
 
 ## Character Creator (`public/creators/character/`)
-- Starts from library GLB bases in `public/sg-assets/characters/` listed in `manifest.json` (20 entries, 10 current; the other 10 are retired and open their stand-in base instead). Nothing humanoid is made from numbers. (History, v150 only: a procedural person maker, `sg-person-maker.js`, has since been built; see [character-from-parts engine today](../../forges/character-from-parts/05-engine-today.md).)
+- Starts from library GLB bases in `public/sg-assets/characters/` listed in `manifest.json` (20 entries, 10 current; the other 10 are retired and open their stand-in base instead). Nothing humanoid is made from numbers.
 - `character-rig.js`: 21-joint biped `CANON`, `PARENT`, `BONE_NAME`, `AIM` (:19-44), `LIBRARY_REST` (:51); `fitHumanoid` (:163), `sampleSurface` (:129); `templateHumanoid` (:446) height ratios; `SLOTS` (:487-516) with `chainOf`, `contactCanon`, `slotOfCanon` (:524-553); `fitPart` (:632), `bodySockets` (:729), `partContact` (:796); `detailBones` / `FINGERS` (:864-865); `orientBones` (:924); `QUAD_CANON` / `fitQuadruped` (:995-1063) shared with the creature rig.
 - `character-creator.js`: rig flow :986-1141; parts by slot :1194-1252, placement :1329-1453; `Face.Up.L/R` at :143 are only entries in an idle sway move (the face bones come with the library bases, not made in code); `:35` is `_forgeStandInUrl`, which maps retired base files, including their `lods/` side-cars, to the stand-in. The side-cars themselves are built by the command-line tool `tools/build-character-lods.js` with `meshopt_simplifier`.
-- No clothing or hair fitting code exists; clothes come baked into library bases. (History, v150 only: an outfit module, `sg-person-outfit.js`, has since been built; see [layered clothing engine today](../../rigging/layered-clothing/04-engine-today.md).) `SLOTS` holds body parts only (head, torso, arm, leg, tail, wing): there is no hair, clothing or prop slot yet.
+- No clothing or hair fitting code exists; clothes come baked into library bases. `SLOTS` holds body parts only (head, torso, arm, leg, tail, wing): there is no hair, clothing or prop slot yet.
 
 ## Reusable as is
 1. `meshField`, `march`, mirror-weld.

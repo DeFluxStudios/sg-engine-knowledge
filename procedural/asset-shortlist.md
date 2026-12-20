@@ -94,4 +94,4 @@ All three Kenney pages show "Creative Commons CC0" as the license. The direct zi
 
 Kits total: 8.7 MB.
 
-No Quaternius kit is included. Quaternius moved to its own non-CC0 "Quaternius Asset License" dated 28 Aug 2026 (older itch.io pack pages still say CC0; which license covers a given download is unresolved) ([license page](https://quaternius.com/license.html); see procedural/buildings-and-settlements.md:44), and this list keeps to CC0 only.
+No Quaternius kit is included. Quaternius moved to its own non-CC0 "Quaternius Asset License" dated 28 Aug 2026 ([license page](https://quaternius.com/license.html); see procedural/buildings-and-settlements.md:44), and this list keeps to CC0 only.

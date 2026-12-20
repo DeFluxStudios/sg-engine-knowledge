@@ -3,7 +3,7 @@
 > Update 5 Nov 2026: the plan is now our own WebView2 shell, with Electron only as the fallback (see `../wrapper-choice/README.md`). Electron advice below applies to that fallback.
 
 ## Question
-CrumbWorld is built in SmokinGames (JavaScript + three.js). It will ship on Steam, with a demo for Next Fest in February 2027 (that fest was canceled; the next is 14-21 June 2027, registration closes 25 April 2027 [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/]; see `../store-assets-and-demo/README.md`). Which desktop "wrapper" did shipped web-tech Steam games use, and what did their teams learn? A wrapper is a program that bundles a browser engine with your game so it runs as a normal desktop app. The owner will not build on GPL or other copyleft code. Copyleft means licenses that make you share your own source code if you ship theirs.
+CrumbWorld is built in SmokinGames (JavaScript + three.js). It will ship on Steam, with a demo for Next Fest in February 2027. Which desktop "wrapper" did shipped web-tech Steam games use, and what did their teams learn? A wrapper is a program that bundles a browser engine with your game so it runs as a normal desktop app. The owner will not build on GPL or other copyleft code. Copyleft means licenses that make you share your own source code if you ship theirs.
 
 ## Short answer
 If we fall back from our WebView2 shell, use Electron (MIT): it is the best-checked wrapper among shipped web games (Bitburner, early Vampire Survivors). Watch memory and audio, and test on weak PCs and Linux early.

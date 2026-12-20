@@ -17,8 +17,6 @@ Because they are separate, a person can close the Studio after one lands and bef
 
 ## 2. Save versions and conflicts
 
-See also [saving-and-persistence.md](saving-and-persistence.md), which covers player save slots; its "save format version" is a layout number, not this write-time stamp.
-
 Each state save is stamped with the time it was written, `_sgVersion` (src/routes/developerGameRoutes.js:2126; the check is at :2105-2118). The Studio keeps the stamp it last saw in `_sgStateVersion` (studio.html:12137) and sends it with the next save. The server refuses with 409 "Game was modified by another session" when the stamp it gets is older than the file's, or missing while the file has one.
 
 The stamp is taken from the saved file when a game loads (studio.html:12141). In-memory game data never carries it, only the file does. So any code or test that "reloads" by passing the in-memory game to the load function resets the stamp to nothing, and every later save is refused as a conflict. A real reload always reads the file, so users are not hit. The studio-rational test was (fixed in 6291629).

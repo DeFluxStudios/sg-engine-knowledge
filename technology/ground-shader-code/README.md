@@ -1,7 +1,5 @@
 # Ground shader patch (three.js r186)
 
-> Checked against three.js r186 (three@0.186.1). The npm registry now lists 0.187.0 as the latest release [checked 13 Dec 2026: https://registry.npmjs.org/three]; r187 is not yet checked. These patches throw when an `#include` anchor moves, so run the tests against 0.187.0 before upgrading. The pinned version below is unchanged.
-
 A small add-on for a `MeshStandardMaterial` (or `MeshPhysicalMaterial`) used on terrain. It rewrites the material's shader text just before three.js compiles it (the `onBeforeCompile` hook: a function three calls with the shader source so you can edit it). It adds three things:
 
 1. **Wetness** (`groundWetness`, 0 to 1): darkens the color and makes the surface shinier (lower roughness, the "how blurry are reflections" value).
@@ -80,7 +78,7 @@ So the order matters:
 - **Correct:** `csm.setupMaterial(m)` then `applyGroundPatch(m)`. Our wrapper stores CSM's function as `prev`, calls it first, then patches. Tested with the real CSM class (it constructs in Node without WebGL).
 - **Wrong:** `applyGroundPatch(m)` then `csm.setupMaterial(m)`. CSM overwrites our function and the ground effects vanish silently (a test proves this). If the engine must call `setupMaterial` later, call our `dispose()` first and `applyGroundPatch` again afterwards, or wrap `setupMaterial` so it chains.
 - After `csm.dispose()`, re-apply the ground patch.
-- Separately, CSM's chunk copy is stale in r186 (missing `material.dfg`/`multiScatteringCompensation`, and an iridescence compile error): see `../three-r184-to-r186.md` section 4. That is a CSM problem, not caused by this patch, but it affects the same ground material. Update 13 Dec 2026: this CSM bug is fixed in three.js r187 (`three@0.187.0`), so upgrading to r187 removes it; see `../three-r184-to-r186.md` section 11 [checked 13 Dec 2026: https://raw.githubusercontent.com/mrdoob/three.js/r187/examples/jsm/csm/CSMShader.js].
+- Separately, CSM's chunk copy is stale in r186 (missing `material.dfg`/`multiScatteringCompensation`, and an iridescence compile error): see `../three-r184-to-r186.md` section 4. That is a CSM problem, not caused by this patch, but it affects the same ground material.
 
 ## Cost (estimate, not measured)
 

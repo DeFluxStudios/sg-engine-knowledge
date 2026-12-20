@@ -1,7 +1,5 @@
 # SmokinGames input today (smokingames commit b292ced, engine v148)
 
-> **Out of date (13 Dec 2026):** this describes engine v148; since then the Steam Input bridge was added to the Windows shell and the touch code changed in v174 and v175. See [phone-play.md](phone-play.md) and [steam/our-shell-tests](../../steam/our-shell-tests/README.md).
-
 All [checked in code].
 
 - A controller works only as a keyboard stand-in. `_pollGamepads` reads every pad each frame (`public/lib/sg-input-manager.js:509-536`).

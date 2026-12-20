@@ -2,7 +2,7 @@
 
 ## Question
 
-The game runs inside a C++ WebView2 shell on Steam (SDK 1.0.2849.39, Steamworks 1.63). (Note 13 Dec 2026: both are behind; the current Steamworks SDK is 1.65 and the latest stable WebView2 SDK is 1.0.4370.26; see `../wrapper-choice/README.md`.) Does the web page see the controller? Does Steam Input change it? What happens on Steam Deck, with focus, and with the Steam Overlay? What is the safest fix?
+The game runs inside a C++ WebView2 shell on Steam (SDK 1.0.2849.39, Steamworks 1.63). Does the web page see the controller? Does Steam Input change it? What happens on Steam Deck, with focus, and with the Steam Overlay? What is the safest fix?
 
 Terms used once:
 - **Gamepad API**: the browser feature (`navigator.getGamepads()`) a web page uses to read controllers.

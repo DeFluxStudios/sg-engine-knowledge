@@ -1,7 +1,5 @@
 # Storyline, goals, dialogue and triggers in SmokinGames today
 
-> **Out of date (13 Dec 2026):** this page measures engine v106 (8 Oct 2026), and since then quests, trigger volumes, dialogue conditions, a dialogue graph view, a quest log and voice lines were built (v115 to v121, and the 6 Dec v203 check). See [engine-today.md](engine-today.md) and the status lines in [ranked.md](../roadmap/ranked.md).
-
 Measured 8 Oct 2026 against smokingames commit **2d9c5a4** (branch `revert/server-authority-arc`, engine v106, `public/lib/releases/manifest.json:2`). Paths are relative to the SmokinGames repository root. Line numbers are from that commit and will drift.
 
 **Changed since the v103 version of this page** (marked **[new]**): v105 made Studio-made goals and achievements complete on the game server; v106 added story variables, conditions and actions in one rules file shared by browser and server, condition objectives, rule-built achievements, Then do on dialogue choices, and a Story section in the Studio. Commit 2d9c5a4 made the Studio usable on phones and removed the description paragraphs from the Game Manager sections. Several pain points from the v103 page are now closed; each is marked.

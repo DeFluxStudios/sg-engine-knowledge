@@ -2,13 +2,13 @@
 
 ## The fee
 - Steam Direct costs $100 per app. It is not refunded, but Valve pays it back once the app earns $1,000 in adjusted gross revenue. Only an Admin on the partner account can pay, and only the payer can use the app credit. [read 2 Nov] https://partner.steamgames.com/doc/gettingstarted/appfee
-- A demo is not a separate paid app: it is a demo-type app made from the base game in Steamworks. [recall; corrected 2 Nov: the Next Fest page does not describe demo apps, so confirm on Valve's demos page before relying on it] Still open: the Dec 8 Q&A was postponed when the February fest was canceled (Valve promised an update early in 2027) [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/], so as of 13 Dec 2026 ask in a Steamworks support ticket or at the June 2027 fest Q&A (steam/OPEN-ITEMS.md).
-- Paying the $100 fee for a game is the studio owner's decision, not something to plan around in these notes.
+- A demo is not a separate paid app: it is a demo-type app made from the base game in Steamworks. [recall; corrected 2 Nov: the Next Fest page does not describe demo apps, so confirm on Valve's demos page before relying on it] Still open: ask at the Dec 8 Q&A (steam/OPEN-ITEMS.md).
+- No-purchases rule: the $100 fee per game is an owner business decision, not something an agent plans around. FoxCraft 2.0 has partner ID 363515 recorded [ours] `docs/games/foxcraft2/steam/release-checklist.md`. Pastry Cats has no confirmed Steamworks app [ours] `docs/games/pastry-cats/2026-10-30-game-plan.md:101`.
 
 ## Two reviews
 Source for this section: [read 2 Nov] https://partner.steamgames.com/doc/store/review_process
 - There is a store page review and a build review. Each is started with "Mark as ready for review".
-- Valve's review page no longer gives a usual 3 to 5 business days (it did when read on 2 Nov), and Valve named "significant delays" in review when it canceled the February 2027 fest, so plan for longer [checked 13 Dec 2026: https://partner.steamgames.com/doc/store/review_process and https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/]. Valve says submit the store page at least 7 business days before it should go live; the review page gives no figure for builds.
+- Each usually takes 3 to 5 business days; Valve says submit the store page at least 7 business days before it should go live, and plan at least 7 business days for builds.
 - After approval, later updates are not reviewed again ("Review once; Update any time"), but the build sent for review should be near final.
 
 Store page review checks:
@@ -27,8 +27,8 @@ What this means for us [inference]: tick only what the build proves. If the over
 ## Coming Soon and release timing
 - The store page must be public as "Coming Soon" for at least 2 weeks before release, and the build must also pass review. [read 2 Nov] https://partner.steamgames.com/doc/store/coming_soon and https://partner.steamgames.com/doc/store/releasing
 - The "first game waits 30 days after the fee" rule is NOT on the fee page, the Coming Soon page or the releasing page [read 2 Nov, not found]. It stays [recall] (also in `docs/games/foxcraft2/steam/release-checklist.md`); ask Steamworks support before dating anything on it.
-- Superseded 5 Nov 2026: Valve's onboarding page gives a 21-day wait between paying the fee and release [checked 13 Dec 2026: https://partner.steamgames.com/doc/gettingstarted/onboarding]. Valve's Steam Direct page still said 30 days in a stored copy read the same day [https://partner.steamgames.com/steamdirect], so Valve's pages, and stored copies of them, give both 21 and 30 days; ask Steamworks support before dating anything on it.
-- Out of date (13 Dec 2026): the February 2027 fest was canceled; the June 2027 fest's registration closes 25 April 2027 (see steam/store-assets-and-demo/README.md). Old plan: Next Fest needs the store page public before registration closes on 10 Jan 2027 (file 04), so the store page review must finish well before: submit by about 15 Dec 2026 to allow 7 business days plus holidays [inference].
+- Superseded 5 Nov 2026: Valve's onboarding page gives a 21-day wait (business/steam-next-fest-feb-2027/README.md).
+- Next Fest needs the store page public before registration closes on 10 Jan 2027 (file 04), so the store page review must finish well before: submit by about 15 Dec 2026 to allow 7 business days plus holidays [inference].
 
 ## Uploading
 - Builds go up through SteamPipe using steamcmd, Valve's free command-line tool, with an app build script and a depot build script (a depot is one set of files, such as "Windows files"). [read 2 Nov] https://partner.steamgames.com/doc/sdk/uploading

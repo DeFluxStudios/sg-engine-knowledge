@@ -1,11 +1,13 @@
 # 4. What our engine has today (smokingames e0b704b, read 2 Nov 2026)
 
-Short answer: the engine makes vinyl cut files. Print art shipped in v149 and is live, but only for heat-transfer vinyl (HTV) cut on a Cricut: flat colors and cut outlines. Nothing exists for DTF, sublimation, screen-print separations, print-size transparent PNGs, CMYK or ICC color, poses or turntables. The test file defines checks but no saved results or timings were found.
+Short answer: the engine makes vinyl cut files. Print art shipped in v149 and is live, but only for heat-transfer vinyl (HTV) cut on the owner's Cricut: flat colors and cut outlines. Nothing exists for DTF, sublimation, screen-print separations, print-size transparent PNGs, CMYK or ICC color, poses or turntables. The test file defines checks but no saved results or timings were found.
 
-## 4.1 What the game plan asks for
+## 4.1 Owner intent
 
-- Shirts printed on an existing heat-transfer vinyl (HTV) press, no new equipment.
-- Print art spec (from the private game plan): Own tracer, no AI, no outside tracer. Options: Colors (no max), Size 10 x 12 in, Smallest piece 2 mm (the code stores it as 2 square mm, `smallestMm2`), Thinnest line 1.5 mm, Outline, Mirror for cutting, Registration marks (on). SVG with one group per color for Cricut Design Space, plus a shirt preview PNG. DXF left out unless asked.
+- Shirts printed on the owner's own press, no new equipment: `docs/games/pastry-cats/business-plan.md:10`.
+- "Press: heat-transfer vinyl (HTV) (owner, 30 Oct)": `business-plan.md:22`.
+- Print art spec: `business-plan.md:25-28`. Own tracer, no AI, no outside tracer. Options: Colors (no max), Size 10 x 12 in, Smallest piece 2 mm (the code stores it as 2 square mm, `smallestMm2`), Thinnest line 1.5 mm, Outline, Mirror for cutting, Registration marks (on). SVG with one group per color for Cricut Design Space, plus a shirt preview PNG. DXF left out unless asked.
+- Kickstarter tiers include a backer-made Pastry Cat we press: `business-plan.md:35-37`.
 - Print art (Cricut SVG) live in v149: `docs/open-tasks/2026-10-30-handoff.md:8`, `docs/games/pastry-cats/2026-10-30-game-plan.md:51,84`.
 - Prop print art planned after the Prop Creator plan: `docs/design/2026-11-02-prop-creator-plan.md:246`. Not built.
 - Mismatch: the plan says Mirror for cutting is on by default; the code default is `mirror: false` because Cricut has its own mirror switch (`public/lib/sg-print-art.js:35`).

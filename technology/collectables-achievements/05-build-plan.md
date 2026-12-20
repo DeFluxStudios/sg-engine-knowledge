@@ -55,7 +55,7 @@ Each step lists what the user sees, the Studio control and its default, and a te
 
 ## 10. Export definitions for each platform
 - What the user sees: Studio > Goals > Achievements > Export for Steam produces the names, descriptions and both pictures ready for App Admin, and warns about missing Steam names.
-- Test: FoxCraft 2.0 export reports 106 achievements, all with a Steam name. (Corrected 13 Dec 2026: this said 126, with only 26 named, on 2 Nov; as of 6 Dec 2026 there are 106 and all are named, see [publishing/steam/03-achievements-and-cloud.md](../../publishing/steam/03-achievements-and-cloud.md). The export button itself still has to be checked.)
+- Test: FoxCraft 2.0 export reports 126 achievements with a Steam name. Fails today (26 of 126 in store-kit.md).
 
 ## 11. Achievement text in translations
 - What the user sees: titles and descriptions appear in the translation table.

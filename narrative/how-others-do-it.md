@@ -6,8 +6,6 @@ Note on sources: the links point to each tool's official docs or repo. Check the
 
 ## 1. What SmokinGames has today (the baseline)
 
-> **Status (13 Dec 2026):** this baseline is engine v106. Most of the gaps listed below were built later: trigger volumes and triggers (v118), NPC pages (v119), quests with stages and a quest log (v120), a dialogue graph view (v121), and conditions on dialogue lines and choices (seen at v203). See the status lines in [ranked.md](../roadmap/ranked.md) and [engine-today.md](../smokingames/engine-today.md).
-
 | Area | What exists | Where |
 |---|---|---|
 | Dialogue | Trees of nodes. Each node has text and choices; a choice has `next`, `effects` (give a resource, item or stat, or set a flag, which since v106 sets the story variable of that name) and, since v106, `actions` from the shared story rules. | `packages/game-server/dialogue.js:4-13` |
@@ -33,7 +31,7 @@ What is missing, measured against the tools below:
 
 ### Yarn Spinner
 - **What it is:** a screenplay-style language. Lines look like `Name: text`, choices start with `->`, and nodes are linked with `<<jump>>`. Commands like `<<set $gold to 5>>` and `<<if>>` handle state. Docs: [docs.yarnspinner.dev](https://docs.yarnspinner.dev/).
-- **Notable features:** every line gets a **line id** (a stable tag such as `#line:a1b2`), so translations and voice files attach to the line, not to its text ([localization docs](https://docs.yarnspinner.dev/yarn-spinner-for-unity/assets-and-localization)). Version 3 added *storylets*: groups of node variants where the game picks the best match whose conditions pass ([Yarn Spinner 3.0 preview post, Jan 2024](https://yarnspinner.dev/blog/yarn-spinner-30-what-to-expect); it is a preview written before the release, and the current docs are at [docs.yarnspinner.dev](https://docs.yarnspinner.dev/)) [checked 13 Dec 2026: https://yarnspinner.dev/blog/yarn-spinner-30-what-to-expect]. A node-graph view runs in VS Code ([extension](https://marketplace.visualstudio.com/items?itemName=SecretLab.yarn-spinner)).
+- **Notable features:** every line gets a **line id** (a stable tag such as `#line:a1b2`), so translations and voice files attach to the line, not to its text ([localization docs](https://docs.yarnspinner.dev/yarn-spinner-for-unity/assets-and-localization)). Version 3 added *storylets*: groups of node variants where the game picks the best match whose conditions pass ([Yarn Spinner 3 release](https://yarnspinner.dev/blog/yarn-spinner-30-what-to-expect)). A node-graph view runs in VS Code ([extension](https://marketplace.visualstudio.com/items?itemName=SecretLab.yarn-spinner)).
 - **For SmokinGames:** line ids and storylets are the two ideas worth copying even if Yarn itself is not used.
 
 ### articy:draft X

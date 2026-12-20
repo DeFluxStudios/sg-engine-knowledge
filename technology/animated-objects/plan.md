@@ -56,7 +56,7 @@ Each step ships on its own, ends with a Studio control, and has a test written f
     - Studio: `Use as: Arm, Hat, Mouth, Tail, None`, `Follow-through: On, Off`
     - Test first: a hop with follow-through on moves the lid later than the body by at least one frame.
 17. **How it moves: Legs, Hop, Waddle.** Objects with leg parts walk on them; others hop or waddle. Each becomes a keyed move from `keyedClip`.
-    - Studio: `Moves on: Legs, Hop, Waddle`, `Add arms and legs: None, Two legs, Four legs, Arms` (Arms added to match owner decision 5 below)
+    - Studio: `Moves on: Legs, Hop, Waddle`, `Add arms and legs: None, Two legs, Four legs`
     - Test first: a teapot with Hop lifts off and lands each cycle with the squash at landing; a chair with Legs moves each leg in turn.
 18. **Starter moves.** Idle, Hop, Waddle, Lean, Talk (mouth open and close), Look, as keyed clips anyone can edit on the timeline.
     - Studio: `Moves: Idle, Hop, Waddle, Lean, Talk, Look`
@@ -65,9 +65,16 @@ Each step ships on its own, ends with a Studio control, and has a test written f
     - Studio: `Bones` (count shown), `Bake for games`, `Frame time (ms)` in Play
     - Test first: a baked model and the live rig match within 1 mm across a played Hop.
 
+## Owner decisions (plain choices; until picked, both are built and the first is the default)
+1. Faces on objects: picture faces (eyes and mouth images) first, or modeled faces first? Recommended: pictures.
+2. Should objects without legs hop or waddle by default? Recommended: hop.
+3. Houses now, or after furniture works? Recommended: after furniture (steps 1-7 first).
+4. Should a photo-built object also be editable as Prop Creator numbers (step 7) from the first version? Recommended: yes, as an option per part.
+5. Should personified objects get arms and legs added when they have no parts to use? Recommended: no by default, Two legs as an option.
+
 ## Owner decisions, 30 Oct
 
-The five open questions that stood here were answered on 30 Oct (an earlier list of them was removed as a duplicate). Every option is built and offered in the Studio; the recommended one is the default:
+Every option is built and offered in the Studio; the recommended one is the default:
 1. Faces: Picture (default) or Modeled.
 2. No-leg objects: Hop (default) or Waddle.
 3. Houses: built after furniture works (steps 1-7 first); the House kind is still offered once built.

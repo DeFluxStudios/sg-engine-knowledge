@@ -27,7 +27,7 @@ Terms used here:
 ## Why package.json and LICENSE can disagree: Koffi
 Most tools read the `license` field in package.json. That field can be wrong, empty, or out of date.
 - Koffi's registry history (registry.npmjs.org/koffi) shows the field changed over time: `AGPL-3.0` from 0.9.0 (2022-02-23), `LGPL-3.0` from 2.2.5 (2023-01-23), `MIT` from 2.3.9 (2023-03-10).
-- Today the top-level field is `MIT`, latest 3.5.0 (2026-12-09; it was 3.3.6 of 2026-10-31 when this was written) [checked 13 Dec 2026: https://registry.npmjs.org/koffi], and its LICENSE.txt is MIT ("Copyright (C) 2026 Niels Martignène").
+- Today the top-level field is `MIT`, latest 3.3.6 (2026-10-31), and its LICENSE.txt is MIT ("Copyright (C) 2026 Niels Martignène").
 - The claim that the top-level field still showed AGPL was not confirmed on 2026-11-05; it reads MIT now. Old copies, mirrors, or lockfiles pinned to old versions can still show AGPL, so check the version you actually install.
 - Other mismatch: connect-sqlite3 uses the old `licenses` array, so the top-level `license` field is empty though its LICENSE file is MIT.
 

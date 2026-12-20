@@ -45,9 +45,9 @@ This sets the targets our export must hit. Sources were opened on 2 Nov; lines t
 - Separation tools named by imprintnext: Separo, Spot Process Separation Studio, SimpleSeps, Ultraseps, Quikseps, YRGBK, Xerio Sep, EZ-screen, T-Seps [read 2 Nov]; it does not say which are paid. yoprint names a free one, InkSeps [read 2 Nov]. Correction: they are not all commercial, and FastFilms and Kothari Print Pro were not in the source. We do not buy any; we only learn what they produce.
 - Weak point: game art arrives with soft shading and gradients that do not separate cleanly. A "few flat colors" export helps screen printers, and vector art is preferred where possible [search: t-shirt.ca, would not open].
 
-## Heat-transfer vinyl (the press used today)
+## Heat-transfer vinyl (the owner's press today)
 
-- Covered by v149 Print art: one solid color per vinyl layer, cut on a Cricut, pressed layer by layer [from the private game plan].
+- Covered by v149 Print art: one solid color per vinyl layer, cut on a Cricut, pressed layer by layer [code: smokingames `docs/games/pastry-cats/business-plan.md:22-28`].
 - Cricut Design Space reads SVG groups as layers and has its own Mirror switch on the mat screen [recall; stated only in our code comment at `public/lib/sg-print-art.js:35`]. Needs checking against Cricut's help pages.
 
 ## Summary of targets

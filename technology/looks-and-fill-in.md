@@ -18,9 +18,7 @@ Engine (read 6 Nov 2026, `feat/real-size`):
   shells do not speckle. Shells are transparent with depth writes off when Soft edge is above 0.
   A per-vertex `furMask` limits where fur grows. Fur numbers are saved on the body (`userData.sgFur`).
 - Missing in fur: no fins (side strips on edges seen side-on), no clumping, one length for the whole
-  body (only the mask, on or off), no shell count that changes with distance. (Note 13 Dec 2026: clumping,
-  fur layers and length per part were built on 11 Nov, with the sources checked; see
-  [fur-on-a-bending-body.md](fur-on-a-bending-body.md).)
+  body (only the mask, on or off), no shell count that changes with distance.
 - `public/creators/creature/creature-pastry.js`: Stylized pastry rides the Body bone as one rigid piece;
   Realistic pastry is skinned to Hips, Spine and Chest by where each point lies along the back
   (`skinToSpine`), so it bends with the spine. `app.rideBone` parents a rigid thing to a bone at its bind
@@ -41,8 +39,6 @@ Knowledge repo (read 6 Nov 2026):
   "Break up repeats" option; no kitchen surfaces.
 
 ## 2. Fur on a bending body (Gap 6)
-
-> Shorter, earlier version of [fur-on-a-bending-body.md](fur-on-a-bending-body.md); that page checked the sources, records what was built on 11 Nov, and is the one kept up to date.
 
 Method notes (all from the shells-and-fins line of work started by Lengyel et al. 2001):
 - **Shell spacing.** Even spacing wastes inner shells. Space shells closer near the tip (or use
@@ -85,15 +81,13 @@ Sources (unconfirmed, not opened 6 Nov 2026):
 
 ## 3. Rigid and soft parts on a bending spine (Gap 5, also collars and accessories)
 
-> This section was written from memory. The checked version, with sources and what was built, is [rigging/parts-on-a-bending-spine.md](../rigging/parts-on-a-bending-spine.md) (pointer added 13 Dec 2026).
-
 - **Rigid part on one bone** (Stylized pastry today, bells, hats): parent to the bone at its bind place.
   Simple and correct while the part is small compared to the bend.
 - **Rigid-looking part on several bones** (long pastry shell): skin it to 2 or 3 spine bones with smooth
   weights along the back (Realistic pastry today). "Stiffness" maps to how wide the weight blend is: high
   stiffness = weights spread over the whole length (bends as one gentle curve); low = each point follows
   its nearest bone. Linear blend skinning thins on twist; for a shell that twists, dual quaternion
-  skinning keeps volume (unconfirmed: Kavan et al., "Skinning with Dual Quaternions", I3D 2007; the paper is read and linked in [rigging/skin-bending/01-skinning-methods.md](../rigging/skin-bending/01-skinning-methods.md) section 2).
+  skinning keeps volume (unconfirmed: Kavan et al., "Skinning with Dual Quaternions", I3D 2007).
 - **Push-out.** After skinning, any shell point inside the body is pushed out along the body normal by
   the inside depth plus a small gap. Same method as `rigging/layered-clothing/05` push-out; reuse it.
 - **Wobble springs.** One damped spring per accessory or per soft region: target = the skinned place,
@@ -134,8 +128,6 @@ Counters are about 91 cm high and 60 cm deep (US standard; unconfirmed, and the 
 step 1 is the place it should live once checked). Food props go in a new "Pastry" shape with "Kind"
 (Croissant, Loaf, Cake) and "Toppings"; kitchenware goes into the Kitchen and Bakery piece sets.
 No stand-in shapes: a shape that is not built yet is simply not in the catalog.
-
-> **Superseded sizes (13 Dec 2026):** the croissant and whisk sizes in the table above are rough guesses. The newer sizes (croissant 9 to 14 cm long and 2.8 to 6 cm high, from mini to standard, from search copies of product sheets; balloon whisk 20 to 36 cm long, a typical range) are in [prop-creation/real-world-sizes.md](prop-creation/real-world-sizes.md), which is the page kept up to date.
 
 ## 5. Indoor flora (herbs in pots, windowsill boxes, cut flowers)
 

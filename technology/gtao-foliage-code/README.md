@@ -1,7 +1,5 @@
 # GTAO that sees through leaves (three.js r186)
 
-> Checked against three.js r186 (three@0.186.1). The npm registry now lists 0.187.0 as the latest release [checked 13 Dec 2026: https://registry.npmjs.org/three]; r187 is not yet checked. These patches throw when an `#include` anchor moves and rely on `GTAOPass` internals, so run the tests against 0.187.0 before upgrading. The pinned version below is unchanged.
-
 License: MIT, SmokinGames Dev
 
 ## The problem in plain words
@@ -10,7 +8,7 @@ GTAO ("ground-truth ambient occlusion") darkens creases and contact areas. It wo
 
 Leaf cards, grass blades and billboard impostors are flat rectangles. Their outline comes from a texture's transparency plus `alphaTest` (a threshold: pixels whose alpha falls below it are thrown away, or "discarded"). The stand-in material ignores all of that, so in the depth/normal pictures every leaf is a **solid rectangle**. GTAO then darkens the ground and trunk behind the empty corners of each card. Grass patches end up visibly darker.
 
-Source facts, all from the npm package `three@0.186.1` (the newest 0.186.x on registry.npmjs.org on 2026-10-10; 0.187.0 has since come out and is not yet checked):
+Source facts, all from the npm package `three@0.186.1` (the newest 0.186.x on registry.npmjs.org on 2026-10-10):
 
 | What | Where |
 |---|---|

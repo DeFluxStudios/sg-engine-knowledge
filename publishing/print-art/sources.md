@@ -51,4 +51,4 @@ How checked: [read 2 Nov] = page opened on 2 Nov 2026 and the claim confirmed (o
 - Floyd-Steinberg (1976), Ramer-Douglas-Peucker, Bayer dithering: public knowledge [recall]
 
 ## SmokinGames files read (read only, HEAD e0b704b)
-- public/lib/sg-print-art.js, public/creators/creature/creature-print.js, src/views/developer/studio.html, public/lib/sg-scene-manager.js, tools/print-art-test.js, tools/character-sheet.js, tools/creature-photo-render.js, docs/design/2026-11-02-prop-creator-plan.md, docs/open-tasks/2026-10-30-handoff.md, docs/games/pastry-cats/2026-10-30-game-plan.md
+- public/lib/sg-print-art.js, public/creators/creature/creature-print.js, src/views/developer/studio.html, public/lib/sg-scene-manager.js, tools/print-art-test.js, tools/character-sheet.js, tools/creature-photo-render.js, docs/games/pastry-cats/business-plan.md, docs/design/2026-11-02-prop-creator-plan.md, docs/open-tasks/2026-10-30-handoff.md, docs/games/pastry-cats/2026-10-30-game-plan.md

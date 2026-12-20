@@ -1,7 +1,5 @@
 # What the engine has today (smokingames at a876127)
 
-> **Out of date (13 Dec 2026):** by 8 Dec the Prop Creator had joints with Drive Swings or Opens and Breaks at force, and a working creator existed by 2 Nov, so missing items 5 (hinge and slide joints) and 7 (Prop Creator hand-off) may be partly built; re-check against current code. See [props-that-block-by-parts.md](../prop-creation/props-that-block-by-parts.md) and [the prop-creation index](../prop-creation/README.md).
-
 ## Reusable as-is
 - **Photo intake:** `public/creators/creature/photo-prep-core.js` (cutout by chroma key or GrabCut strokes, scale, ground line, view). Shared with the server through `src/services/creators/CreatureCreatorService.js`. Nothing in it is animal-specific.
 - **Photo slots UI:** `public/creators/creature/from-photos.js:51` `mountFromPhotos` (Side/Face/Top, Add/Remove, Undo/Redo, Facing). The Preset and Body type selects (about :76-79) and the landmark step need an object version.

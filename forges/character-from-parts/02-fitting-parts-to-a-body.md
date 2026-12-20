@@ -3,7 +3,7 @@
 ## Roblox layered clothing (WrapLayer and WrapTarget) [read 2 Nov]
 Platform docs, describing a method, no code.
 - Each item has an inner cage and an outer cage: low-detail shells around the clothing mesh. The system moves the inner cage onto the body's outer cage and the item bends with it.
-- Rules (caging best practices page): inner and outer cages must differ or the system cannot work out the item; do not move outer cage points that do not help cover the item; bulky items (puffy jackets, hoodies) need the outer cage pushed out; start from the official cage templates and never edit cage UVs. The page also says that mesh outside the outer cage is not deformed by the layered system; see [layered-clothing/01-character-tools.md](../../rigging/layered-clothing/01-character-tools.md) for the cage details [checked 13 Dec 2026: https://create.roblox.com/docs/art/accessories/caging-best-practices].
+- Rules (caging best practices page): inner and outer cages must differ or the system cannot work out the item; do not move outer cage points that do not help cover the item; bulky items (puffy jackets, hoodies) need the outer cage pushed out; start from the official cage templates and never edit cage UVs. Corrected: an earlier note said points outside the outer cage are not moved; the page does not say that.
 - Controls: Order (layering) and Puffiness. Corrected: the current WrapLayer reference page marks Puffiness (and ShrinkFactor) as deprecated and does not describe cages; the range claim is unconfirmed.
 - Weak points: cages are hard for creators to make; bad cages stretch.
 - Lesson: a procedural method independent of the body; a strong candidate for loose clothing.

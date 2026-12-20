@@ -2,8 +2,6 @@
 
 Full notes and sources: `../../rigging/animated-objects.md`.
 
-> For the Rigid and Soft stiffness values and the part roles, [rigging/animated-objects.md](../../rigging/animated-objects.md) and [plan.md](plan.md) are the pages kept up to date (note added 13 Dec 2026).
-
 ## How animators make rigid objects act
 - **Rigid things fold, they do not bend.** Metal, wood and china squash and stretch by opening and closing hinges (Luxo Jr.). Only soft parts (cords, cloth, cushions) bend. Each part gets a stiffness value. Sources: [Lasseter 1987](https://www.evl.uic.edu/aej/527/papers/lasseter.pdf), [SIGGRAPH squash and stretch](https://education.siggraph.org/static/HyperGraph/animation/character_animation/principles/squash_and_stretch.htm).
 - **Volume is kept.** When one axis stretches by s, the other two scale by 1/sqrt(s).

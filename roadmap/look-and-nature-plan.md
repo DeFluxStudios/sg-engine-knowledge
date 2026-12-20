@@ -1,12 +1,10 @@
 # Look and nature plan (checked 10 Oct 2026, engine v109)
 
-> **Out of date (13 Dec 2026):** this plan was built under other release numbers: color grading and corner shadows in v111, ground and plants in v113, fog from the sky in v116 (not v110 to v112 as planned below), and the r186 upgrade in step 0 is not recorded as done. See [ranked.md](ranked.md), status of 11 Oct.
-
 Drafted against the code, critiqued by four lenses, corrected, then reviewed a second time against the three.js r184 source.
 
 ## Second review changes
 
-- Step 0: upgrade three.js to r186 on its own release first, with a frame-time baseline for Autumn Wood (computer and phone) at v109. The newest three.js is now r187, so an upgrade today would target r187 after checking the r186 to r187 notes in [three-r184-to-r186.md](../technology/three-r184-to-r186.md) section 11 [checked 13 Dec 2026: https://registry.npmjs.org/three/latest].
+- Step 0: upgrade three.js to r186 on its own release first, with a frame-time baseline for Autumn Wood (computer and phone) at v109.
 - Corner shadows: GTAOPass draws normals with MeshNormalMaterial (GTAOPass.js:161) with no alphaTest, so foliage and impostors would be solid boxes. Put foliage on its own camera layer and exclude it from the normal pass, or use a cut-out normal material. Gate: grass patch no darker with AO on. Half resolution via setSize; add an edge-fringe check.
 - Device check needs a fallback when WEBGL_debug_renderer_info is hidden.
 - Snow on flat tops moves into the shared ground hook, per pixel.

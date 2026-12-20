@@ -1,7 +1,5 @@
 # SmokinGames asset inventory for license checking
 
-> **Out of date (13 Dec 2026):** this is a snapshot of 9 Oct 2026; DamagedHelmet, DragonAttenuation, BrainStem and Duck were removed afterward and the flora authors are now credited by their displayed names. See [license-verification.md](license-verification.md), "Done in SmokinGames", for the current state.
-
 Generated 9 Oct 2026 from the SmokinGames working tree at commit 2d9c5a4. This is the list the cloud license check works from; it has no access to the SmokinGames files themselves. "Claimed license" is what our own files say, which may be wrong.
 
 ## Model catalog (data/academy/models/catalog.json, served at /sg-assets/models/)
@@ -365,12 +363,12 @@ The catalog header says: "All models CC0 (Public Domain). Draco-compressed GLBs.
 
 - quaternius-ual
 
-## package.json dependencies (mostly server packages, not only browser code)
+## Code libraries bundled in the browser (package.json dependencies)
 
 - adm-zip ^0.5.10
 - bcrypt ^6.0.0
 - better-sqlite3 ^12.9.0
-- better-sqlite3-session-store ^0.1.0 (license GPL-3.0-only; see [gpl-session-store](../licenses/gpl-session-store/README.md) for a permissive replacement)
+- better-sqlite3-session-store ^0.1.0
 - cookie ^1.1.1
 - cookie-parser ^1.4.7
 - csrf-csrf ^3.2.2

@@ -35,7 +35,7 @@ Tags: "read 2 Nov" = page opened on 2 Nov 2026 and it says what our files claim 
 | Staffordshire procedural IK | student work | unopenable (Word file, not readable) | https://gradex.staffs.ac.uk/wp-content/uploads/2025/05/5117_Realtime-Procedural-IK-Animation.docx |
 | Pinocchio paper | paper, free to implement | read 2 Nov | https://people.csail.mit.edu/ibaran/papers/2007-SIGGRAPH-Pinocchio.pdf |
 | Pinocchio copy on Jacobson's seminar site (the same paper, not separate notes) | paper | read 2 Nov | https://alecjacobson.com/seminar/baran-and-popovic-2007.pdf |
-| Pinocchio code: library GNU LGPL (version not stated), DemoUI MIT; README.txt, no LICENSE file | LGPL (study only, do not copy) | read 2 Nov; address updated 13 Dec 2026 (was elrond79) | https://github.com/pmolodo/Pinocchio |
+| Pinocchio code: library GNU LGPL (version not stated), DemoUI MIT; README.txt, no LICENSE file | LGPL (study only, do not copy) | read 2 Nov | https://github.com/elrond79/Pinocchio |
 | libigl ("primarily MPL2"; Bounded Biharmonic Weights not named on the home page) | MPL2 | read 2 Nov | https://libigl.github.io |
 | Geodesic Voxel Binding, Dionne and de Lasa, SCA 2013, DOI 10.1145/2485895.2485919; shipped in Maya | paper | search | https://diglib.eg.org/handle/10.2312/15001 |
 | Gait planner (walk only: duty 0.75, diagonal order; no trot or pace numbers) | docs | read 2 Nov | https://b1env.readthedocs.io/en/latest/quadruped/gait_planner.html |

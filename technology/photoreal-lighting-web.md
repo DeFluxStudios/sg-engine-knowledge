@@ -2,8 +2,6 @@
 
 Checked 10 Oct 2026. This note goes deeper than [rendering-and-lighting.md](rendering-and-lighting.md), which already covers Gaussian splats (Spark), SSGINode and TRAANode, speedball-gi DDGI, three-rc radiance cascades and the limits of the WebGL 2 fallback. Those are not repeated here. Roadmap links: item 14 (AO and TAA in the Look chain), item 20 (WebGPU renderer port) and item 41 (lightmaps and probes) in [roadmap/ranked.md](../roadmap/ranked.md).
 
-The build sheet for exposure, color LUT and AO, with the full package detail (N8AO license, half-resolution upscale cost, takram facts), is [spec-exposure-lut-ao.md](spec-exposure-lut-ao.md); that page is the one kept up to date for those details.
-
 **Words used below.**
 - **WebGL 2**: the older browser graphics interface that SmokinGames uses today. **WebGPU**: the newer one; three.js reaches it through `WebGPURenderer`.
 - **Post effect / pass**: a picture filter run on the finished frame. **Composer**: the chain of passes.
@@ -12,7 +10,7 @@ The build sheet for exposure, color LUT and AO, with the full package detail (N8
 - **LUT (lookup table)**: a small precomputed texture the shader reads instead of doing heavy maths each frame.
 - **Ray marching**: stepping along a ray in small steps and adding up light or fog at each step.
 
-Three.js versions mentioned: latest npm release was 0.186.1 (24 Sep 2026, MIT) when written; it is now 0.187.0 (r187, MIT) [checked 13 Dec 2026: https://registry.npmjs.org/three/latest]. Partly (smokingames HEAD 481b2a2): `package.json:43` says three ^0.182.0, but the engine serves r184 from `public/lib/three` (`public/lib/three/build/three.core.js:6`, REVISION '184').
+Three.js versions mentioned: latest npm release is 0.186.1 (24 Sep 2026, MIT) ([npm](https://registry.npmjs.org/three)). Partly (smokingames HEAD 481b2a2): `package.json:43` says three ^0.182.0, but the engine serves r184 from `public/lib/three` (`public/lib/three/build/three.core.js:6`, REVISION '184').
 
 ## 1. Physically based sky and aerial perspective (Bruneton, Hillaire)
 
@@ -39,7 +37,7 @@ Three.js versions mentioned: latest npm release was 0.186.1 (24 Sep 2026, MIT) w
 **What it is.** Light that you can see in the air: shafts of sun through trees or windows ("god rays") and fog that is lit and shadowed, not just a flat color fade.
 
 **three.js implementations.**
-- **three-good-godrays** 0.12.1 (zlib license, Aug 2026). Ray marches through the shadow map of one light. Works with pmndrs `postprocessing`. Its peer range was three.js 0.125 to 0.182 only; version 0.12.2 now declares `three >= 0.125.0 < 0.188.0`, which covers the engine's served r184. The npm metadata has no license field, so zlib rests on its LICENSE file only [checked 13 Dec 2026: https://registry.npmjs.org/three-good-godrays/latest]. With `PCFShadowMap` it copies the shadow map every frame (small extra cost); `PCFSoftShadowMap` or `BasicShadowMap` read directly ([README](https://raw.githubusercontent.com/Ameobea/three-good-godrays/main/README.md), [LICENSE](https://raw.githubusercontent.com/Ameobea/three-good-godrays/main/LICENSE), [npm](https://registry.npmjs.org/three-good-godrays)). No published frame cost.
+- **three-good-godrays** 0.12.1 (zlib license, Aug 2026). Ray marches through the shadow map of one light. Works with pmndrs `postprocessing`. Its peer range is three.js 0.125 to **0.182 only**, so newer three.js is untested by the author. With `PCFShadowMap` it copies the shadow map every frame (small extra cost); `PCFSoftShadowMap` or `BasicShadowMap` read directly ([README](https://raw.githubusercontent.com/Ameobea/three-good-godrays/main/README.md), [LICENSE](https://raw.githubusercontent.com/Ameobea/three-good-godrays/main/LICENSE), [npm](https://registry.npmjs.org/three-good-godrays)). No published frame cost.
 - **three.js `GodraysNode`** (TSL, in r184 and later, WebGPU renderer) with bilateral blur and depth-aware blend ([example](https://threejs.org/examples/#webgpu_postprocessing_godrays), [source r186](https://raw.githubusercontent.com/mrdoob/three.js/r186/examples/jsm/tsl/display/GodraysNode.js)).
 - **three.js volumetric lighting examples** (WebGPU, TSL): `webgpu_volume_lighting`, `_rectarea`, `_traa`, and height fog `webgpu_fog_height` ([examples list](https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/files.json), [volume lighting demo](https://threejs.org/examples/#webgpu_volume_lighting)).
 - The WebGL `webgl_postprocessing_godrays` example is the old screen-space radial blur: cheap, but rays vanish when the sun is off screen ([demo](https://threejs.org/examples/#webgl_postprocessing_godrays)).
@@ -115,7 +113,7 @@ Three.js versions mentioned: latest npm release was 0.186.1 (24 Sep 2026, MIT) w
 
 **What it is.** A 3D color table that remaps every color at the end of the frame, to give a "film look" designed in Photoshop, DaVinci Resolve or similar.
 
-**three.js implementations.** `LUTPass` for WebGL `EffectComposer`, reading `.cube` and `.3dl` files ([demo](https://threejs.org/examples/#webgl_postprocessing_3dlut)); a TSL version for WebGPU ([demo](https://threejs.org/examples/#webgpu_postprocessing_3dlut)); `LUT3DEffect` in pmndrs postprocessing 6.39.5 (Zlib, supports three 0.168 to 0.186; version 6.39.6 now accepts three below 0.188) [checked 13 Dec 2026: https://registry.npmjs.org/postprocessing/latest] ([source](https://raw.githubusercontent.com/pmndrs/postprocessing/main/src/effects/LUT3DEffect.js), [npm](https://registry.npmjs.org/postprocessing)).
+**three.js implementations.** `LUTPass` for WebGL `EffectComposer`, reading `.cube` and `.3dl` files ([demo](https://threejs.org/examples/#webgl_postprocessing_3dlut)); a TSL version for WebGPU ([demo](https://threejs.org/examples/#webgpu_postprocessing_3dlut)); `LUT3DEffect` in pmndrs postprocessing 6.39.5 (Zlib, supports three 0.168 to 0.186) ([source](https://raw.githubusercontent.com/pmndrs/postprocessing/main/src/effects/LUT3DEffect.js), [npm](https://registry.npmjs.org/postprocessing)).
 
 **Frame cost.** One texture read per pixel; can be merged into the final output pass. No published number, but it is among the cheapest effects there are.
 
@@ -142,7 +140,7 @@ Three.js versions mentioned: latest npm release was 0.186.1 (24 Sep 2026, MIT) w
 | Effect | Best web option today | License | three.js | Published cost | Phones | WebGL 2 now? |
 |---|---|---|---|---|---|---|
 | Physical sky + aerial perspective | @takram/three-atmosphere | MIT | r170+ | 0.31 ms, GTX 1080, 720p (paper) | OK with small LUTs | Yes |
-| God rays / volumetric fog | three-good-godrays; GodraysNode | zlib; MIT | up to 0.187 (0.12.2); r184+ | none | Quarter-res only | Shadow god rays yes; froxel fog later |
+| God rays / volumetric fog | three-good-godrays; GodraysNode | zlib; MIT | up to 0.182; r184+ | none | Quarter-res only | Shadow god rays yes; froxel fog later |
 | AO | N8AO; GTAOPass; GTAONode | ISC/CC0; MIT | r137+; current | GTAO 0.5 ms PS4 1080p (paper) | Half-res, low preset | Yes |
 | SSR | SSRPass; SSRNode | MIT | current | none for three.js; under 2 ms worst-case budget in The Surge (search copy only) | Skip | Desktop only |
 | Contact shadows | example technique; PCSS | MIT | current | none | OK if updated rarely | Yes |
@@ -158,7 +156,7 @@ Three.js versions mentioned: latest npm release was 0.186.1 (24 Sep 2026, MIT) w
 4. **Physically based sky with aerial perspective** (M). About 0.3 ms on a 2016 desktop GPU; transforms outdoor scale and time of day.
 5. **Light probe grid (LightProbeGridWebGL)** (M, roadmap 41). Near-zero run cost once baked; needs a three.js upgrade to r186.
 6. **Contact shadows for characters and props** (S-M). Cheap, removes "floating" objects.
-7. **Shadow-map god rays at reduced resolution** (M). Big mood gain; three-good-godrays 0.12.2 now supports three below 0.188 (13 Dec 2026), so check phone cost first.
+7. **Shadow-map god rays at reduced resolution** (M). Big mood gain; check three.js version support and phone cost first.
 8. **Baked lightmaps for static towns and interiors** (L). Best quality per ms, but costly in tooling, UVs and memory; clashes with a day cycle.
 9. **Screen-space reflections, desktop only** (M). Likely 1-2 ms or more; worth it for wet streets and floors on strong GPUs.
 10. **Froxel volumetric fog and denoised SSR on the WebGPU renderer** (L, after roadmap 20). Best looking, but needs compute and the WebGPU port.

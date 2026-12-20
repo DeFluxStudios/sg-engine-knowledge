@@ -52,7 +52,7 @@ Read from the code on branch `revert/server-authority-arc` at e0b704b. No tests 
 | River that shapes the ground | Water plugin | No | No | No | Flow maps | Water beds dig only |
 | Scatter by rules | PCG Biome | Details, add-ons | Painted | No | Scatter nodes | Strong: Poisson, clumps, height |
 | Overhangs and caves | No | No | Holes | Voxel, yes | No | No (planned marching cubes) |
-| Streaming and detail levels | World Partition | Neighbor tiles | Yes | Yes | n/a | No streaming; scenery rings past the edge only (`sg-horizon-land.js`, v104, see [land to the horizon](../horizon-land-plan.md)) |
+| Streaming and detail levels | World Partition | Neighbor tiles | Yes | Yes | n/a | No |
 | Pieces on a grid | No [K] | No | GridMap | No | n/a | Blocks only |
 | Recipe kept in the engine | PCG yes | Add-ons | No | Seed | No (export) | Seed per region, world package |
 

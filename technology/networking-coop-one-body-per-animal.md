@@ -2,8 +2,6 @@
 
 Written 11 Dec 2026. Fixed in engine v210 (`public/lib/sg-scene-manager.js`, `sgServerNpcs`, the set `_npcAsked`). Check: `tools/server-npc-one-body-test.js` N1 to N5.
 
-See also [networking-and-multiplayer.md](networking-and-multiplayer.md) for how the game server sends state to players (both pages use 10 snapshots a second).
-
 ## What players saw
 
 In two-player games some cows, sheep or wolves drew as striped, stretched, blocky shapes. It came and went between runs. It looked like one animal drawn wrongly.

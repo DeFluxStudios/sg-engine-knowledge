@@ -17,8 +17,7 @@ Which parts should bend with it, which should stay stiff, and how do small piece
   bone ("volume loss") and a twist can pinch ("candy wrapper"). Dual quaternion skinning (Kavan, Collins,
   Zara, O'Sullivan, I3D 2007) blends rotations instead and keeps volume, at the cost of a bulge at bent
   joints. Source: [Kavan et al. 2007 PDF](https://dcgi.fel.cvut.cz/home/zara/papers/KavanEtAll-I3D07b.pdf),
-  checked only from search copies on 11 Nov 2026 (the PDF did not open as text). The checked write-up, read from the TOG 2008 paper, is in
-  [skin-bending/01-skinning-methods.md](skin-bending/01-skinning-methods.md). For a short pastry bent a
+  checked only from search copies on 11 Nov 2026 (the PDF did not open as text). For a short pastry bent a
   little, linear blending is enough: the gate below measures under 0.01 percent shape change per sprinkle.
 - **Copying weights from the surface underneath.** Clothing and attachments get their weights from the
   nearest point of the body under them, so they move as that bit of body does. Blender's Data Transfer

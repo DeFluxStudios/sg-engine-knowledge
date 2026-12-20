@@ -21,7 +21,7 @@ Anything we could not confirm is written as "not confirmed", never as fact. Agen
 
 Native desktop shells in the smokingames repo, `tools/`:
 
-- `webview-win` (WebView2, the Edge web engine on Windows; `GameShell.sln`). `main.cpp` (328 lines) reads `mode` from `config.json`: "online" (the default) loads `https://<game server>/game/<slug>/` from our website; "offline" serves the game and its pinned engine release from `site\` inside the install folder through the shell's own file server (`HttpServer.h`, packed by `src/services/OfflineBundle.js`). The developer picks Online or Offline per Steam Windows submission in the dashboard (Submit to stores, "Build"). `SteamBridge.h` offers achievements, stats, Cloud saves through Remote Storage, the overlay, rich presence, the on-screen keyboard and the language when the Steamworks SDK is present.
+- `webview-win` (WebView2, the Edge web engine on Windows; `GameShell.sln`). `main.cpp` (328 lines) reads `mode` from `config.json`: "online" (the default) loads `https://play.smokingames.com/game/<slug>/` from our website; "offline" serves the game and its pinned engine release from `site\` inside the install folder through the shell's own file server (`HttpServer.h`, packed by `src/services/OfflineBundle.js`). The developer picks Online or Offline per Steam Windows submission in the dashboard (Submit to stores, "Build"). `SteamBridge.h` offers achievements, stats, Cloud saves through Remote Storage, the overlay, rich presence, the on-screen keyboard and the language when the Steamworks SDK is present.
 - `webview-linux` (WebKitGTK). `main.c` reads `steamAppId` and reports `platform:"steam-linux"`, but lines 412-414 answer every `steam.*` call with null ("No Steamworks SDK in the Linux shell") and line 480 sets `window.__SG_STEAM__=false`. Games check `SG.steam.isAvailable()`, so they do not hang. `build.sh` claims it was tested on SteamOS 3.x (our own claim, not re-checked).
 - `webview-mac` and `webview-android` also mention Steam (`AppDelegate.m`, `SGConfig.java`, `SGJavascriptInterface.java`); not inspected here.
 - Build and publish code: `src/services/BuildService.js`, `src/services/PublishingService.js`.
@@ -46,8 +46,6 @@ Before this page the knowledge repo had nothing on publishing; only the Xbox acc
 
 ### 3.1 Steam on Windows
 
-> Older Steam notes (17 Oct 2026). For the current Steam plan, follow [steam/INDEX.md](../steam/INDEX.md); where they disagree, that folder wins.
-
 **Verdict: yes.** A WebView2 shell is an ordinary Windows program, and we already have one with a Steam bridge. Nothing in the Steam rules we read is against it.
 
 - **How the shell works:** today's `webview-win` plus the Steamworks SDK (Valve's library for accounts, achievements and the overlay).
@@ -56,12 +54,12 @@ Before this page the knowledge repo had nothing on publishing; only the Xbox acc
   2. Finish and test the Steam bridge.
   3. Test whether the Steam overlay draws over WebView2. Not confirmed either way; a test with Valve's free test app ID 480 settles it.
 - **Owner-only steps and costs:** Steamworks sign-up; **US$100 per game**, not refundable, paid back once the game earns US$1,000 adjusted gross revenue (a) [Steam app fee].
-- **Rules and timing (a):** a "Coming Soon" page must be up at least two weeks before release [Coming Soon]; for the first few games Valve's onboarding page gives a 21-day wait between paying the fee and release [checked 13 Dec 2026: https://partner.steamgames.com/doc/gettingstarted/onboarding], while a stored copy of its Steam Direct page read the same day still says 30 days [https://partner.steamgames.com/steamdirect] (this page said 30 days until 13 Dec 2026). So the earliest launch is 21 to 30 days after paying until Valve's pages agree. Valve's review time: not confirmed.
+- **Rules and timing (a):** a "Coming Soon" page must be up at least two weeks before release [Coming Soon]; for the first few games there is a 30-day wait between paying the fee and release [Steam Direct]. So the earliest launch is about 30 days after paying. Valve's review time: not confirmed.
 - **Age ratings (a):** Steam's own content survey. Since 15 Nov 2024 games without a German rating are hidden in Germany; the rating comes from Valve's own process (needs the survey) or from USK (Germany's rating body) only if USK reviewed the exact Steam version. A USK rating made through IARC on another store must not be entered [Steam Germany].
 
 ### 3.2 Steam on Linux and Steam Deck
 
-**Verdict: likely.** We have a Linux shell; it has no Steamworks code yet. Whether WebKitGTK has gaps on the Deck, and what Deck Verified (Valve's compatibility badge) requires, were not checked here. Update: Deck Verified needs and the Deck build plan (native Linux shell first; WebView2 under Proton is not reliable) are now in [steam-deck-verified](../steam/steam-deck-verified/README.md) and [deck-linux-tests](../steam/deck-linux-tests/README.md); follow those pages.
+**Verdict: likely.** We have a Linux shell; it has no Steamworks code yet. Whether WebKitGTK has gaps on the Deck, and what Deck Verified (Valve's compatibility badge) requires, were not checked.
 
 - **What we build (estimate 6-9 agent-days on top of Windows):** Steamworks in the Linux shell, packaged mode, controller and screen checks on a Deck. A simpler fallback worth testing: run the Windows build on the Deck through Proton (Valve's Windows compatibility layer) - not tested.
 - **Owner-only:** the same Steam account; a Deck to test on is a purchase the owner decides.
@@ -172,11 +170,11 @@ The applications in steps 5-7 have no fee we could find and can start early, in 
 - **PlayStation:** may a game use WebMAF or the PS5 WebKit environment, and does it have WebGL? Is JIT or executable memory allowed? Which graphics layer is preferred (WebGPU-style)? The kit loan in 2026, fees, revenue share.
 - **Nintendo:** may a certified game include a JS engine, and which kinds? May the system browser be used for gameplay? Is there approved JS middleware? Graphics APIs, memory, lotcheck rules and fees, Switch 2 kit terms.
 - **All consoles:** may games load content from our servers, and on what terms? How exactly did CrossCode's final runtime work?
-- **Steam (answerable by test):** the overlay over WebView2 (app 480); Deck Verified needs (now covered in [steam-deck-verified](../steam/steam-deck-verified/README.md)).
+- **Steam (answerable by test):** the overlay over WebView2 (app 480); Deck Verified needs.
 
 ## 7. Sources (accessed 17 Oct 2026 unless noted)
 
-- [XR] https://devdocs.xbox.com/publishing/certification/xbox-requirements - XRs v16.4; apply to console, xCloud and PC. (13 Dec 2026: this link now redirects to the docs.xbox.com home page, which shows no XR link, so v16.4 could not be rechecked; the new XR address is still to find.)
+- [XR] https://devdocs.xbox.com/publishing/certification/xbox-requirements - XRs v16.4; apply to console, xCloud and PC.
 - https://learn.microsoft.com/en-us/gaming/gdk/_content/gc/policies/pc/live-policies-pc - now loads the XR page.
 - [UWP] https://learn.microsoft.com/en-us/windows/uwp/gaming/getting-started - UWP games no longer accepted (14 Jan 2026).
 - [Xbox publish] https://developer.microsoft.com/en-US/games/publish - ID@Xbox application and NDA; no fees listed.

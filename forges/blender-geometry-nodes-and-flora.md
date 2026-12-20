@@ -2,7 +2,7 @@
 
 Status: evaluation, 10 Oct 2026. Read-only review. SmokinGames claims checked at SmokinGames commit **481b2a2** (engine v109). mmobuilder claims checked in the MMOBuilder working copy (never edited). Builds on [procedural/tree-generation.md](../procedural/tree-generation.md) and [procedural/models-without-ai.md](../procedural/models-without-ai.md).
 
-Source note: the Blender links below are the official manual and release notes. They were **not fetched in this session**. They come from known manual paths, so treat them like a search copy until someone opens them. A later review fetched all of these links on 10 Oct 2026, replaced 5 that returned 404 at the time (two of them, Rigify and glTF, work again; see review-notes.md) and read 8 claims against the page text; see [review-notes.md](review-notes.md). The "latest" manual path points at the current 4.x/5.x manual.
+Source note: the Blender links below are the official manual and release notes. They were **not fetched in this session**. They come from known manual paths, so treat them like a search copy until someone opens them. The "latest" manual path points at the current 4.x/5.x manual.
 
 ## 1. Words used here
 
@@ -24,7 +24,7 @@ Source note: the Blender links below are the official manual and release notes. 
 | Instance on Points | Puts a copy of a model (or a random pick from a collection) on each point, with rotation and scale per point | [Manual: Instance on Points](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/instance_on_points.html) |
 | Curve to Mesh, curve nodes | Sweeps a cross-section along a line to make a tube (branches, ropes) | [Manual: Curve to Mesh](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/curve_to_mesh.html) |
 | Hair curves and curves sculpting | Grows curves from a surface and shapes them with brushes (comb, add, cut, density) | [Manual: Curves Sculpting](https://docs.blender.org/manual/en/latest/sculpt_paint/curves_sculpting/index.html) |
-| Essentials hair node groups (3.5) | Ready node groups that ship with Blender ("Interpolate Hair Curves", "Frizz", "Clump"), used from a menu without building wires | The hair assets shipped with Blender 3.5 as its first built-in assets ([Blender 3.5 features](https://www.blender.org/features/releases/3-5/); [3.5 release notes: Pipeline, Assets & I/O](https://developer.blender.org/docs/release_notes/3.5/pipeline_assets_io/)) [checked 14 Dec 2026]; the 3.5 [Nodes and Physics notes](https://developer.blender.org/docs/release_notes/3.5/nodes_physics/) list only the new Interpolate Curves node |
+| Essentials hair node groups (3.5) | Ready node groups that ship with Blender ("Interpolate Hair Curves", "Frizz", "Clump"), used from a menu without building wires | [Blender 3.5 release notes: Nodes and Physics](https://developer.blender.org/docs/release_notes/3.5/nodes_physics/) |
 | Node tools (4.0) | Turns a node group into a menu command, so a tool one person makes becomes a plain menu item for everyone else | [Blender 4.0 release notes: Geometry Nodes](https://developer.blender.org/docs/release_notes/4.0/geometry_nodes/) |
 | Panels in node group settings (4.1) | Groups a node group's settings into folding panels, so long lists stay tidy | [Blender 4.1 release notes: Nodes and Physics](https://developer.blender.org/docs/release_notes/4.1/nodes_physics/) |
 | Sapling Tree Gen | An add-on that makes a tree from settings: levels of branching, branch counts, angles, length curves and leaves, with presets per species. It is based on the Weber and Penn 1995 method | [Manual (4.1): Sapling Tree Gen](https://docs.blender.org/manual/en/4.1/addons/add_curve/sapling.html). From 4.2 it is an extension at [extensions.blender.org](https://extensions.blender.org/add-ons/sapling-tree-gen/) |
@@ -38,7 +38,6 @@ The lesson for the owner is not the wires. It is the **two layers**. An expert b
 - A five-step flow (recipe, preview, build, checks, add). The steps reset together at public/flora-forge/flora-forge.js:112, and named step buttons switch between them at :63-68.
 - The recipe is a short list of plain settings: height in meters, one detail tier (triangles and texture size), leaf cut-off, an optional leaf tint, which material is bark and which is leaf, and an optional single part of the file (public/flora-forge/flora-forge.js:168-180). The material chooser lists each material with the words "Bark" or "Leaf" (:150-166).
 - The server builds detail tiers named lod0, lod1 and so on (src/services/FloraForgeService.js:343-345) and checks them. Trees 1.5 m or taller also get a distance picture (:525-531). At play time a lod1 model wins over the picture as the far version (:653-657).
-- Out of date (13 Dec 2026): the Flora Creator now makes plants too, with Draw and Parts tabs, a preset and a seed; see [forges-today.md](forges-today.md) section 3. The October finding follows.
 - What it does **not** do: make a tree from nothing. It only takes an existing model file and prepares it. There is no seed, no branch settings and no "make from parts".
 
 ### 3.2 Terrain scatter (Biome Painter)
@@ -57,8 +56,6 @@ Verdict: the scatter already matches the useful core of Blender's Distribute Poi
 These parts fit as a "Blocky" style option in a future parts or tree tool, and as a separate Voxel Forge. The natural tree maker does not need them.
 
 ## 4. Gaps, and how each would look in a plain Forge
-
-The effort figures here are this page's own guesses on its own scale; [forge-roadmap.md](forge-roadmap.md) holds the one estimate to plan by.
 
 Layout rule for every row: the first screen shows a species or style picker, at most six named sliders and a "New seed" button labeled in words. Everything else sits behind one "More settings" fold. A non-expert never sees node wires. An optional "Recipe" view for experts can come later.
 

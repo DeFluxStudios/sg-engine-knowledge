@@ -1,7 +1,5 @@
 # Store page assets and demo for CrumbWorld (Next Fest Feb 2027)
 
-> **Out of date (13 Dec 2026):** Valve canceled the February 2027 Steam Next Fest on 30 Nov 2026, so every February date on this page is void; the next fest runs 14-21 June 2027 and registration closes 25 April 2027 [checked 13 Dec 2026: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/ and https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027]. Valve's June page gives 17 May 2027 to submit the demo build and store page for review so they are live when the Press Preview starts on 3 June, and 31 May 2027 to submit all required items (corrected 13 Dec 2026 from 10 and 24 May; read from a stored copy of the June page), and a game released before June is not eligible. The February plan below is kept as a record; do not reuse its dates as a template (a stored copy of Valve's February page showed 25 Jan and 8 Feb, not 18 Jan and 1 Feb). See [Valve's June 2027 page](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027).
-
 ## Question
 What exactly does Steam need for the CrumbWorld store page and demo to be in Steam Next Fest, February 2027, and by what dates?
 
@@ -13,7 +11,7 @@ Steam Next Fest is a week-long Steam event of free demos. It runs Feb 22, 10am P
 ## Recommendation
 Aim for the Jan 18 date, not Feb 1. Reasons:
 - Jan 18 is when Steam pulls trailers for the official Fest trailer, and the date to submit for the Press Preview [Fest]. Press Preview means press can play demos early; it starts Feb 11, 10am PST [Fest].
-- Valve's review page no longer gives a typical 3-5 business days (this page said so on 4 Nov). It still asks you to submit the store page "at least 7 business days" before it should go live and gives no figure for builds [Review], and Valve named "significant delays" in review when it canceled the February fest, so plan for longer [checked 13 Dec 2026: https://partner.steamgames.com/doc/store/review_process and https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/]. Rejections add rounds.
+- Store page and build reviews "typically" take 3-5 business days. Valve asks you to plan "at least 7 business days" for a build [Review]. Rejections add rounds.
 - The store page "must be published and public" for the Fest, and it needs review even if the demo has no separate page [Fest].
 
 ## Requirements
@@ -41,17 +39,6 @@ The library is the player's list of owned games.
 | Library logo | 1280 wide and/or 720 tall, transparent background |
 | Library header | 920 x 430 |
 
-### Other images [Assets]
-Moved here from publishing/steam/04-store-page-and-next-fest.md (read 2 Nov 2026 on Valve's assets page), so this page holds the one full list.
-| Asset | Size (px) |
-|---|---|
-| Shortcut icon | 256 x 256 (.ico or .png) |
-| App icon | 184 x 184 (.jpg) |
-| Event cover | 800 x 450 |
-| Event header (optional) | 1920 x 622 |
-
-Valve says the older, smaller asset sizes are no longer accepted (since Aug 2024).
-
 ### Trailer [Trailer]
 - Up to 1920 x 1080; 30/29.97 or 60/59.94 fps.
 - High bit rate, 5,000+ Kbps.
@@ -78,7 +65,7 @@ Valve says the older, smaller asset sizes are no longer accepted (since Aug 2024
 Two notes disagreed. The older plan (publishing/steam/06-build-plan.md, step 2) ticked the first two levels by default. This page said a "chapter 1" demo breaks the rule.
 - **Follow this page: do not make the demo only the game's first levels.** Pick a set that stands on its own. The Studio ticks nothing for you and shows the label above; it does not refuse a choice.
 - This is the cautious reading, not Valve's exact words. Valve bars a demo version "of existing content available to customers". Early levels of a game nobody can get yet may be allowed.
-- Open (the Dec 8 Q&A was postponed when the fest was canceled; as of 13 Dec 2026, ask in a Steamworks support ticket or at the June 2027 fest Q&A): may the demo include early levels, and does a game already playable on our own site count as "available to customers"?
+- Open, for Valve's Dec 8 Q&A: may the demo include early levels, and does a game already playable on our own site count as "available to customers"?
 
 ### Content survey and age rating [Survey]
 - Required before submitting the store page and build. Sections: General Content, Mature Content, Generative AI Content.
@@ -86,9 +73,9 @@ Two notes disagreed. The older plan (publishing/steam/06-build-plan.md, step 2) 
 - IARC by name: not confirmed. IARC (International Age Rating Coalition) is a shared system that issues ratings for several countries. The Steam pages I read do not name it, and the ratings page had no rating details.
 
 ## Steps (dated checklist, working back from Feb 22, 2027)
-These dates match PR #3 (per the 4 Nov 2026 review). The $100 fee, the 21-day wait and the two-week "coming soon" rule come from that review; the 21-day wait was rechecked on 13 Dec 2026 on Valve's onboarding page, https://partner.steamgames.com/doc/gettingstarted/onboarding (Valve's Steam Direct page still says 30 days, see Costs).
+These dates match PR #3 (per the 4 Nov 2026 review). The $100 fee, the 21-day wait and the two-week "coming soon" rule come from that review and were not reopened on Valve's pages in this pass.
 - **Step one, now (Nov 2026):** build the demo with our own shell: a GameShell.exe offline-mode build with the demo copy of the game inside, then upload it with SteamPipe (Valve's upload tool) to a private branch of the demo App ID (shell facts per 4 Nov 2026 owner handoff; code not in this repo). Electron is only the fallback if the overlay test fails (see `../wrapper-choice/README.md`).
-- **Also now:** paying the $100 Steam Direct fee is the studio owner's decision (see `../../publishing/steam/01-steamworks-setup-and-review.md`). Valve's onboarding page asks for a 21-day wait after paying before release, so if the owner pays, pay early. Make the base game and demo App IDs. Start the content survey. Begin capsule art and screenshots.
+- **Also now:** owner pays the $100 Steam Direct fee (if chosen). Valve asks for a 21-day wait after paying before release, so pay early. Make the base game and demo App IDs. Start the content survey. Begin capsule art and screenshots.
 - **Dec 8, 10-11am PST:** Valve's live Zoom Q&A (optional) [Fest].
 - **About Dec 29:** submit the store page for review.
 - **About Jan 7:** submit the demo build for review, and make the go/no-go call (enter Next Fest or wait).
@@ -100,9 +87,9 @@ These dates match PR #3 (per the 4 Nov 2026 review). The $100 fee, the 21-day wa
 - **Mar 1:** Fest ends; Wrap-Up launches [Fest].
 
 ## Costs
-- Steam Direct fee: $100 per app, then a 21-day wait (per the 4 Nov 2026 review, matching PR #3) [checked 13 Dec 2026: https://partner.steamgames.com/doc/gettingstarted/onboarding]. Valve's Steam Direct page still said 30 days in a stored copy read the same day [https://partner.steamgames.com/steamdirect]; the two Valve pages disagree, so confirm with Steamworks support before dating a release on it.
+- Steam Direct fee: $100 per app, then a 21-day wait (per the 4 Nov 2026 review, matching PR #3).
 - Demos are described as free for customers; no demo fee is listed on the demo page [Demos].
-- Art and trailer work: not estimated.
+- Art and trailer work: owner's time or paid artist; not estimated.
 
 ## Risks
 - Review rejections can push past Jan 18 or Feb 1.

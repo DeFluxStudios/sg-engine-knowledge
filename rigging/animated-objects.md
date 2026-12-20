@@ -40,8 +40,6 @@ Lattice tips from practice: the lattice faces mark the object's extremes, so con
 
 ## 5. How this maps to the Studio
 
-> **Out of date (13 Dec 2026):** this flow was replaced by steps 11 to 19 of the plan, which include the owner decisions of 30 Oct. See [technology/animated-objects/plan.md](../technology/animated-objects/plan.md).
-
 Proposed "Object character" flow in the from-photo / Prop Creator, every step a click:
 1. Build the object true to shape (extrude from outline per part: seat, back, legs; walls, roof, windows, door).
 2. Mark parts: each part gets a role (body, leg, lid, door, drawer, handle, spout, arm) and a stiffness value.

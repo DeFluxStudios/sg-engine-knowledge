@@ -32,7 +32,7 @@ composer.addPass(lutPass);                          // LUTPass after it
 // lutPass.intensity: 0 = original picture, 1 = full look; values between blend the two.
 ```
 
-How the loader reads the file (checked in three.js r186, `three@0.186.0` from npm, read locally; the npm registry now lists 0.187.0 as latest and r187 is not yet checked [checked 13 Dec 2026: https://registry.npmjs.org/three]):
+How the loader reads the file (checked in three.js r186, `three@0.186.0` from npm, read locally):
 
 - It finds `TITLE "..."`, `LUT_3D_SIZE`, `DOMAIN_MIN` and `DOMAIN_MAX`. Every line that is just three numbers counts as a data row (`examples/jsm/loaders/LUTCubeLoader.js:112`).
 - It copies the rows, in file order, into a 3D texture that is `size` wide (`LUTCubeLoader.js:157-168`). The texture's x axis is red, so **red must change fastest**, then green, then blue. That is the standard Adobe/Resolve order, and the order these files use.

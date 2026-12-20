@@ -70,7 +70,7 @@ Every docs and release link was checked against the Godot docs and website sourc
 - JoltPhysics.js: the README does not mention Node. Its build targets the browser, Node and workers, which is now the stated reason.
 - Asset Store: added the announcement link and that it is meant to replace the Asset Library.
 - Dialogic 2: still alpha (2.0-alpha-20, July 2026), needs Godot 4.5+. Was "alpha/beta".
-- Dialogue Manager: "version 4 targets Godot 4.6+" confirmed (4.1.0, September 2026). The README still says 4.6+, but the v4.0.0 to v4.1.0 releases are titled "for Godot 4.7" [checked 13 Dec 2026: https://github.com/nathanhoad/godot_dialogue_manager/releases/tag/v4.0.0].
+- Dialogue Manager: "version 4 targets Godot 4.6+" confirmed (4.1.0, September 2026).
 - Questify ([repo](https://github.com/TheWalruzz/godot-questify)) and QuestSystem ([repo](https://github.com/shomykohai/quest-system)) both exist and support Godot 4. Each now has its own row with a direct link. Questify is lightly maintained (last commit March 2026); QuestSystem is maintained (2.0.2, August 2026).
 
 ## technology/animation-ai-and-world.md checked (8 Oct 2026)
@@ -81,7 +81,7 @@ This page said its links were written from memory. All 24 links were opened. The
 |---|---|---|
 | Motion matching "stable from UE 5.4" | Motion matching docs; UE 5.4 launch post (search copy) | Confirmed, now worded as Epic does: production-ready in 5.4, after shipping on all Fortnite characters |
 | Game Animation Sample updated for 5.8, cited to `unrealengine.com/en-US/uses/animation` | That page is blocked behind a script check. Epic tech blog, August 2026 (search copy) | Fact confirmed; citation replaced. Added what 5.8 brought: a powered ragdoll character, Physics Control, motion matching across several characters |
-| Godot: "4.6 extends the IK set; check the release notes" | [4.3 release](https://godotengine.org/releases/4.3/#animation-skeletonmodifier3d-node), [4.6 release](https://godotengine.org/releases/4.6/#feature_new_ik), class docs | **Made exact.** 4.6 added `IKModifier3D` with `TwoBoneIK3D`, `SplineIK3D`, `FABRIK3D`, `CCDIK3D`, `JacobianIK3D`. Godot's stable docs are now 4.7 (Godot 4.8 came out about 11 Dec 2026 [checked 13 Dec 2026: https://www.gamingonlinux.com/2026/12/godot-4-8-is-out-with-built-in-3d-trails-and-texture-streaming-to-save-vram/]). `roadmap/ranked.md` item 11 updated to match |
+| Godot: "4.6 extends the IK set; check the release notes" | [4.3 release](https://godotengine.org/releases/4.3/#animation-skeletonmodifier3d-node), [4.6 release](https://godotengine.org/releases/4.6/#feature_new_ik), class docs | **Made exact.** 4.6 added `IKModifier3D` with `TwoBoneIK3D`, `SplineIK3D`, `FABRIK3D`, `CCDIK3D`, `JacobianIK3D`. Godot's stable docs are now 4.7. `roadmap/ranked.md` item 11 updated to match |
 | Unreal Physical Animation component "stable" | [API page](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UPhysicalAnimationComponent) | **Corrected.** Its class header says `Experimental`. The cited "physics-based animation" docs URL loads an empty page, so it was replaced |
 | Mass Entity "stable" | [Mass Entity docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/mass-entity-in-unreal-engine) | **Corrected.** The page is tagged experimental in 5.8. Also fixed in `comparisons/unreal.md` |
 | StateTree and Smart Objects "stable" | Their docs pages; a search for release-note status | Docs pages carry no experimental tag, but no production-ready statement was found. Reworded to say exactly that |
@@ -185,7 +185,7 @@ Every outside link on these pages was opened. GitHub repos were read through the
 | VFX Graph "millions of particles", Needle Timeline support | Sources added |
 | TSL compiles to WGSL or GLSL | Search copy only, marked; three.js r186 confirmed from npm |
 
-The three.js version matters for SmokinGames: the engine is on `^0.182.0` (checked earlier above), four releases behind r186 (later pages found that the engine serves its own r184 copy and only the npm copy is 0.182, see procedural/natural-scatter.md:7; the newest release is now r187 [checked 13 Dec 2026: https://registry.npmjs.org/three/latest]), which adds the built-in `GaussianSplat` object relevant to roadmap item 19.
+The three.js version matters for SmokinGames: the engine is on `^0.182.0` (checked earlier above), four releases behind r186, which adds the built-in `GaussianSplat` object relevant to roadmap item 19.
 
 ## narrative/how-others-do-it.md checked (8 Oct 2026)
 

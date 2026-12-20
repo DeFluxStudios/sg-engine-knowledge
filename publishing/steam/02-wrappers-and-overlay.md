@@ -3,8 +3,6 @@
 A three.js game is HTML, JavaScript and asset files. Steam launches a native program. Every route puts a browser engine inside a desktop program (the "wrapper" or "shell") and adds a bridge between the page's JavaScript and Valve's Steamworks library (`steam_api64.dll` on Windows, `libsteam_api.so` on Linux, `libsteam_api.dylib` on Mac).
 
 ## Compared
-> For wrapper licenses, the table in [wrapper-choice](../../steam/wrapper-choice/README.md) is the one kept up to date; the [recall] licenses below were later confirmed there (NW.js MIT, Tauri Apache-2.0 OR MIT).
-
 
 | Wrapper | Browser engine | Steam bridge | License | Notes |
 |---|---|---|---|---|
@@ -12,7 +10,7 @@ A three.js game is HTML, JavaScript and asset files. Steam launches a native pro
 | NW.js | Chromium shipped inside | Greenworks or steamworks.js | MIT [recall] | Overlay reports mixed; Greenworks pinned to certain NW.js versions |
 | Tauri 2 | System web view: WebView2 (Windows), WebKitGTK (Linux), WKWebView (Mac) | steamworks-rs in Rust | steamworks-rs: MIT or Apache-2.0, except its bundled Steam SDK files [read 2 Nov, README of github.com/Noxime/steamworks-rs]; Tauri itself MIT or Apache-2.0 [recall] | Small download, no Node; overlay broken on Windows without an add-on (see below); slow WebGL on Linux |
 | Construct 3 export | WebView2 (Windows), CEF (Linux) | Scirra's own plugin | Commercial | Closest model for Studio settings |
-| Our shell (`tools/webview-win`) | WebView2 | Our `SteamBridge.h` (C++) | Ours; cJSON MIT | Exists today; same overlay wall as Construct and Tauri (superseded: since 4 Nov 2026 the shell has its own see-through overlay window for Steam to draw in, still untested; see steam/our-shell-tests/README.md) |
+| Our shell (`tools/webview-win`) | WebView2 | Our `SteamBridge.h` (C++) | Ours; cJSON MIT | Exists today; same overlay wall as Construct and Tauri |
 
 ### steamworks.js [read 2 Nov] https://github.com/ceifa/steamworks.js (MIT License, Copyright (c) 2022 Gabriel Francisco Dos Santos, from its LICENSE file)
 - Achievement unlock: `client.achievement.activate('ID')`.
@@ -32,7 +30,7 @@ A three.js game is HTML, JavaScript and asset files. Steam launches a native pro
 ## The overlay problem, in plain words
 - The Steam overlay (friends list, achievement pop-ups, Shift+Tab menu) works by hooking the drawing calls of the game's main process.
 - Chromium and WebView2 draw in a separate GPU process, so by default Steam never sees the frames and the overlay does not appear.
-- Construct's team (blog of 14 Aug 2023) concluded the overlay cannot be made to work reliably over WebView2; their theory is that Steam only draws over the main process. They tried a transparent Direct3D surface on top and report it could not be made to work; their plugin now shows the overlay only over an opaque background. [search only; both construct.net pages returned HTTP 403 on 2 Nov] https://construct.net/en/blogs/ashleys-blog-2/trying-show-steam-overlay-1861 and https://construct.net/en/make-games/addons/1105/steamworks-webview2/documentation. Corrected 2 Nov: the earlier "washed out because of unpremultiplied alpha" detail is in no copy we could read; treat it as unconfirmed. (Superseded: steam/webview2-overlay/README.md cites that detail from a post in WebView2Feedback discussion #4019; follow that page.)
+- Construct's team (blog of 14 Aug 2023) concluded the overlay cannot be made to work reliably over WebView2; their theory is that Steam only draws over the main process. They tried a transparent Direct3D surface on top and report it could not be made to work; their plugin now shows the overlay only over an opaque background. [search only; both construct.net pages returned HTTP 403 on 2 Nov] https://construct.net/en/blogs/ashleys-blog-2/trying-show-steam-overlay-1861 and https://construct.net/en/make-games/addons/1105/steamworks-webview2/documentation. Corrected 2 Nov: the earlier "washed out because of unpremultiplied alpha" detail is in no copy we could read; treat it as unconfirmed.
 - Tauri on Windows hits the same wall. [read 2 Nov] https://github.com/MicrosoftEdge/WebView2Feedback/discussions/4019 (still unanswered; Construct's lead says `--in-process-gpu` did not help with WebView2). Tauri issue #6196 was closed as not planned on 7 Feb 2023 ("needs to be fixed by WebView2 or by Steam") [read 2 Nov] https://github.com/tauri-apps/tauri/issues/6196
 - New on 2 Nov: a community add-on, https://github.com/PSG-Team/tauri-steam-overlay-surface (MIT License, Copyright (c) 2026 The Private Sector Group, LLC, from its LICENSE file) [read 2 Nov], lays a transparent click-through window with its own empty drawing surface over the WebView2 window, so Steam has frames to draw into. Its README reports it working on a real Steam-launched build on 24 Jul 2026 (Windows only; version 0.1, 13 stars; needs a key listener to pass Shift+Tab; one click needed after alt-tab). It is Rust for Tauri, but the idea is small enough to re-create in our C++ shell. Experimental: measure it on the owner's PC before relying on it. So the WebView2 overlay may not be a dead end.
 - NW.js reports are mixed: one developer said the overlay did not work and moved to Electron; another said NW.js 0.33.3 with Greenworks worked. [first pass only; HTTP 403 on 2 Nov] https://construct.net/en/users/32974/headbang-games/forum-posts/page-17

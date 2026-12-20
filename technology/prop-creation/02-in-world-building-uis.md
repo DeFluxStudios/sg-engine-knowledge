@@ -11,7 +11,7 @@ Verification key used throughout:
 ## 0. Where we stand (so the comparison is honest)
 
 Our Prop Creator today, from the code:
-- 20 shape kinds in sg-prop-shapes.js (21 entries counting the Colors entry, which is not a shape): Box, Rounded box, Cylinder, Lathe profile, Fluted lathe, Swept curve, Spiral sweep, Star cross-section, Plank, Leg, Handle, Panel, Cushion, Lump, Capsule, Sphere cap, Tabletop, Shelf, Icing with drips, Sprinkles, plus a Colors entry. The plan says 20 starter items; the owner sees "two desserts, a dresser, a vase" because the recipes list is that short.
+- 21 shape kinds in sg-prop-shapes.js: Box, Rounded box, Cylinder, Lathe profile, Fluted lathe, Swept curve, Spiral sweep, Star cross-section, Plank, Leg, Handle, Panel, Cushion, Lump, Capsule, Sphere cap, Tabletop, Shelf, Icing with drips, Sprinkles, plus a Colors entry. The plan says 20 starter items; the owner sees "two desserts, a dresser, a vase" because the recipes list is that short.
 - Canvas editing: click to place at ground or on a snap point; drag a placed part (prop-creator.js:370-373). While dragging, if Snap is on and a snap point is within Snap distance the part jumps to it; otherwise it falls to the grid. Shift gives free placement. There are no move, turn or size handles in the canvas, no box-select, no duplicate-drag, no numeric nudge keys. Every edit other than position goes through the right-hand inspector (about 40 fields per part listed in the plan).
 - The "can't put it back" complaint has a clear cause in that code: the dragged part always snaps to the nearest snap point or to the grid, and the grid default is 0.01 m while a part's original position can be anything (for example a snapped position that was not on the grid). There is no "return to start" rule (every platform below has one: Escape or releasing outside cancels and the part returns to where it was).
 - Snap points are drawn as yellow dots for every part (line 190) regardless of the View choice; this is the "landmarks don't hide" bug the owner reports in the Creature Creator too.
@@ -56,7 +56,7 @@ Open or protected: "Fortnite", "UEFN", "Unreal" are trademarks; the building-mat
 
 What exists:
 - Blocks sit in "a 3-dimensional grid of 1-cubic-meter cells" [READ, minecraft.wiki/w/Block]. Partial-cell blocks include slabs, snow layers, ladders, vines, stairs, turtle eggs, sea pickles [READ]. Fences, walls, doors and trapdoors are individual block entries, not a category [READ].
-- Count: around 1,159 unique block ids in Java Edition as of 1.21.x by one third-party counter (Java Edition has since moved to a new version format, starting with 26.1 [checked 13 Dec 2026: https://minecraft.wiki/w/Java_Edition_26.1/Development_versions]; that the numbers follow the year is from search results only); about 870 placeable block items [SEARCH, craftdex guide, single source]. The wiki page did not state a total in the part read.
+- Count: around 1,159 unique block ids in Java Edition at 1.21.x by one third-party counter; about 870 placeable block items [SEARCH, craftdex guide, single source]. The wiki page did not state a total in the part read.
 - Placement rule: click a face of an existing block; the new block fills the neighboring cell; stairs and slabs take top or bottom half from where you click on the face; many blocks face toward or away from the player on placement. Common knowledge, [SEARCH]. The Heavy core 12-orientation and Crafter facing quotes could not be found on the Block page in the second pass (corrected: [SEARCH]).
 - Canvas vs panel: 100 percent canvas. There are no numbers anywhere. The only "panel" is the creative inventory (a grid of pictures with a search box and tabs by theme).
 - Empty scene: there is none; a new world is generated terrain. A "superflat" preset gives a flat grass plane.
@@ -120,8 +120,8 @@ Open or protected: Wave Function Collapse is Maxim Gumin's algorithm under MIT l
 
 ## 7. Skatepark editors (Neversoft/Activision "Tony Hawk's Pro Skater" is a trademark; we say "skatepark pieces")
 
-What exists [READ, support.activision.com Create-A-Park article; strategywiki returned 403 so THPS2 facts are [SEARCH] from its search snippet; the page was later read in full through the wiki API, see [03-skatepark-pieces-and-ramp-editors.md](03-skatepark-pieces-and-ramp-editors.md)]:
-- THPS2 (2000) introduced the park editor: pieces moved along a square grid in a 3D grid environment; park width and length adjustable; four themes (Power Plant, Industrial, School, Outdoor); Cross places, Circle rotates, Triangle erases; pieces cannot stack except on risers; gaps are made by picking two objects as markers and are scored when the skater passes both in one combo. [SEARCH]
+What exists [READ, support.activision.com Create-A-Park article; strategywiki returned 403 so THPS2 facts are [SEARCH] from its search snippet]:
+- THPS2 (2000) introduced the park editor: pieces moved along a square grid in a 3D grid environment; park width and length adjustable; four themes (Power Plant, Industrial, School, Outside); Cross places, Circle rotates, Triangle erases; pieces cannot stack except on risers; gaps are made by picking two objects as markers and are scored when the skater passes both in one combo. [SEARCH]
 - THPS 1+2 (2020) Create-A-Park [READ]: "quarter pipes, ramps, rails, bikes, chairs, trees, and much more"; "Smart Pieces", "new to the franchise", "can be molded and twisted in an insane number of ways"; appearance change per piece and for the whole park; name, description, tags, screenshot; publish online; "Remixable" flag lets others edit a copy; upvotes and favorites; Park Browser. Piece counts: not stated by Activision; the "hundreds of pieces" number quoted in reviews is unverified [SEARCH].
 - Community complaints [SEARCH, vaporlens aggregate]: no custom gaps, no goal setting, no precise placement. Those are what we would add.
 
@@ -130,7 +130,7 @@ Skatepark piece families (generic skate vocabulary, not trademarked):
 - Flat work: ledge, manual pad, funbox, pyramid, kicker, launch ramp, euro gap, stair set (3, 5, 8, 12), handrail on stairs.
 - Rails: flat rail, round rail, square rail, kinked rail, rainbow rail, down rail, bench, picnic table, planter edge.
 - Fillers: riser blocks (height steps), floor tiles, grass, water (bail), fences, lights, bleachers, loop.
-- Numbers: THPS pieces are on a grid of about 1 skater-length; risers come in fixed heights; coping is a round rail at the ramp lip. A real skatepark quarter pipe is 3 to 6 ft high with 6 to 8 ft radius; a mini ramp 3 to 5 ft; vert 10 to 13 ft with 1 ft vert. (Public knowledge; no source needed.) Sourced figures are now in [03-skatepark-pieces-and-ramp-editors.md](03-skatepark-pieces-and-ramp-editors.md) (Stray Rocket: mini ramp 4 to 6 ft, vert ramp 10 to 12 ft; SPS fact sheet: flat rail 9 to 12 in high); prefer those where they differ.
+- Numbers: THPS pieces are on a grid of about 1 skater-length; risers come in fixed heights; coping is a round rail at the ramp lip. A real skatepark quarter pipe is 3 to 6 ft high with 6 to 8 ft radius; a mini ramp 3 to 5 ft; vert 10 to 13 ft with 1 ft vert. (Public knowledge; no source needed.)
 
 Lesson for us: a skatepark kit is one cell size, a riser system for height, and gap markers between any two pieces. Smart Pieces (stretchable transitions) are what our parametric shapes already are.
 
@@ -203,7 +203,7 @@ Search-engine summaries only (not read in full):
 - Dreams coat guides (not read): https://docs.indreams.me/en/create/resources/edit-mode-guide/coat/guides
 - Tiny Glade fan wiki (tools): https://shapes.inc/fandom/tiny-glade/building-tools
 - GamingOnLinux on Tiny Glade: https://gamingonlinux.com/2024/06/tiny-glade-is-a-gorgeous-castle-doodling-game-thats-real-clever-to-relax-with
-- StrategyWiki THPS2 Park Editor (403 on fetch, twice here; later read through the wiki API in the skatepark file): https://strategywiki.org/wiki/Tony_Hawk%27s_Pro_Skater_2/Park_Editor
+- StrategyWiki THPS2 Park Editor (403 on fetch, twice): https://strategywiki.org/wiki/Tony_Hawk%27s_Pro_Skater_2/Park_Editor
 - GameSpot THPS2 hands-on: https://www.gamespot.com/articles/tony-hawks-pro-skater-2-hands-on/1100-2573021/
 - Craftdex block count: https://craftdex.net/pt/guides/how-many-blocks-in-minecraft
 - Nintendo building-mode patent: https://patents.google.com/patent/US12521631

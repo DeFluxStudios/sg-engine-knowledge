@@ -38,8 +38,7 @@ Checked 2 Nov 2026. [read 2 Nov] page opened and the claim or license checked. [
 - [not opened 2 Nov] https://quadspinner.com/Support/FAQ/Licensing (dead link, 404 (licensing facts confirmed on /FAQ instead))
 - [read 2 Nov] https://quadspinner.com/FAQ
 - [not opened 2 Nov] https://polycount.com/discussion/comment/2702143 (unreachable)
-- [not opened 2 Nov] https://www.world-creator.com/en/buy.phtml (unreachable, 503; on 13 Dec 2026 it redirects to the pricing page below)
-- [checked 13 Dec 2026] https://www.bitethebytes.com/products/world-creator/pricing
+- [not opened 2 Nov] https://www.world-creator.com/en/buy.phtml (unreachable, 503)
 - [not opened 2 Nov] https://www.tripo3d.ai/blog/best-3d-terrain-generators-for-game-development (vendor blog) (blocked, 403)
 - [read 2 Nov] https://www.sidefx.com/docs/houdini/heightfields/erosion.html
 - [live 2 Nov] https://www.sidefx.com/docs/houdini/model/terrain_workflow.html

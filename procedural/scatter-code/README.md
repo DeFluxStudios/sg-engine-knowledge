@@ -1,6 +1,6 @@
 # Scatter code (Poisson disc, clumping, crowding, masks, forest edge, gap filter, season tint)
 
-Small JavaScript modules for placing trees and plants. They follow the controls and defaults in [../natural-scatter.md](../natural-scatter.md) (lines 40, 52, 72, 84). Plain ES modules (`.mjs`), no dependencies, no `fs` or `node:` imports, so they run in Node 22 and in a browser.
+Small JavaScript modules for placing trees and plants. They follow the controls and defaults in [../natural-scatter.md](../natural-scatter.md) (lines 36, 48, 68, 80). Plain ES modules (`.mjs`), no dependencies, no `fs` or `node:` imports, so they run in Node 22 and in a browser.
 
 **Seed**: a number or string that fixes all the "random" choices. Same seed and same inputs give exactly the same points every time. All randomness comes from `rng.mjs`; `Math.random` is never used.
 
@@ -20,7 +20,7 @@ Small JavaScript modules for placing trees and plants. They follow the controls 
 
 ## Defaults (same names as natural-scatter.md)
 
-`Spacing 3` m, `Clumping 0.4`, `Crowding 0.5`, `Wetness 0`, `Steepness 35` degrees, `Edge 15` m, plus `maxTries 30` (Bridson's suggested value). In code they are lower-case: `spacing, clumping, crowding, wetness, steepness, edge`. These are starting suggestions from the research, not measured values (natural-scatter.md:26).
+`Spacing 3` m, `Clumping 0.4`, `Crowding 0.5`, `Wetness 0`, `Steepness 35` degrees, `Edge 15` m, plus `maxTries 30` (Bridson's suggested value). In code they are lower-case: `spacing, clumping, crowding, wetness, steepness, edge`. These are starting suggestions from the research, not measured values (natural-scatter.md:22).
 
 ## Example
 
@@ -51,7 +51,7 @@ Per species you may set `spacing`, `priority`, `wetness`, `steepness`; anything 
 | Jul (0.5) - summer, neutral | [1, 1, 1] | [1, 1, 1] | [1, 1, 1] |
 | Oct (0.75) - autumn peak, orange/red | [1.25, 0.85, 0.55] | [0.97, 0.98, 0.96] | [1, 1, 1] |
 
-The keys sit at exact quarters of the year (so "Apr" is about 1 Apr, day 91). natural-scatter.md suggests a per-instance color shift driven by a global season value (../natural-scatter.md:108, ../natural-scatter.md:156).
+The keys sit at exact quarters of the year (so "Apr" is about 1 Apr, day 91). natural-scatter.md suggests a per-instance color shift driven by a global season value (../natural-scatter.md:106, ../natural-scatter.md:154).
 
 ## Porting into the engine
 
@@ -63,7 +63,7 @@ The library needs only these callbacks from the engine, all optional:
 
 Coordinates are meters from the rectangle's corner (0..width, 0..height); the engine adds its own tile offset. For a stable world, derive each tile's seed from the world seed plus the tile coordinates. How the SmokinGames terrain, map and Studio code expose these values is **needs local check**: the engine code is in a separate private workspace and was not read for this note.
 
-Gap filter: natural-scatter.md suggested a minimum-gap check inside the existing Biome Painter placement loop (../natural-scatter.md:156); `createGapFilter` with the engine's own spots fed to `tryPlace`, or `placeWithGap` with a `candidate` callback, was meant for that. The engine has had its own minimum gap (`minGap`) by v203 (../natural-scatter.md:9), so this module is now a reference rather than a planned engine change. Season tint: the sky already works out a season name (../natural-scatter.md:150); turning that into a 0..1 year progress and multiplying it into the foliage color is **needs local check**.
+Gap filter: natural-scatter.md suggests a minimum-gap check inside the existing Biome Painter placement loop (../natural-scatter.md:154); `createGapFilter` with the engine's own spots fed to `tryPlace`, or `placeWithGap` with a `candidate` callback, is meant for that. Season tint: the sky already works out a season name (../natural-scatter.md:148); turning that into a 0..1 year progress and multiplying it into the foliage color is **needs local check**.
 
 ## Tests
 

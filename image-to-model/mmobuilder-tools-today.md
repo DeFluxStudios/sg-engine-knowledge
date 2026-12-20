@@ -1,7 +1,5 @@
 # mmobuilder model-making tools today
 
-> **Out of date (13 Dec 2026):** the SmokinGames side of this comparison is at commit d076410; SmokinGames has since gained photo intake, a cut-out and mask helpers, and its Forge files were renamed in engine v203. See [engine-today.md](../technology/animated-objects/engine-today.md) and [forges-today.md](../forges/forges-today.md).
-
 Checked 10 Oct 2026 by reading the code. mmobuilder has no git, so its line numbers are as of 10 Oct 2026. SmokinGames references are at commit d076410. `node_modules/` and `depreciated/` were skipped. Nothing was started for this check: "runs" below means what the code shows, not a live test. mmobuilder also keeps a second copy of these files under `mmobuilder/mmobuilder/public/js/`, plus a `tissue-forge-manager.backup.js`. They were not compared.
 
 ## Summary
@@ -71,7 +69,7 @@ public/forge/tissue-forge-manager.js (10987 lines at d076410) is the same tool g
 - A Flask app on port 4256 with `POST /generate` taking `{prompt, seed}` and returning a GLB (:39-66).
 - It does not work. `load_model()` is commented out at start-up (:74), so `pipeline` stays None and every request gets a 500 "Model not loaded" (:41-42). The load code itself uses a made-up `custom_pipeline="hunyuan3d-2"` that the file calls "hypothetical" (:24-31). The inference lines are commented out (:50-59), so even with a model loaded it would only send back a leftover `output.glb` if one happened to exist.
 - Caller: public/js/character-generator-2.js:280-311 (button "Generate High-Fidelity Model", public/character-generator.html:162-168). The prompt is fixed: "sci-fi futuristic suit", muscular or lean. It is sent to `http://<host>:4256/generate`. When the bridge is not there, it says "Ensure hunyuan_bridge.py is running".
-- SmokinGames: no text-to-3D or image-to-3D server exists (grep of public/lib, public/forge, tools at d076410 found none). Photo intake and a cut-out have since been added on the engine side, without any AI model; see [engine-today.md](../technology/animated-objects/engine-today.md). Nothing worth porting. The only thing to keep is the idea: a local GPU service on its own port, called from the browser.
+- SmokinGames: no text-to-3D or image-to-3D server exists (grep of public/lib, public/forge, tools at d076410 found none). Nothing worth porting. The only thing to keep is the idea: a local GPU service on its own port, called from the browser.
 
 ## 4. Image or sketch to model
 

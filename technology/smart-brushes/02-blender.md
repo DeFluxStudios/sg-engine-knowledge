@@ -1,6 +1,6 @@
 # Blender texture paint and sculpt brushes (checked 2 Nov 2026)
 
-"latest" pages are the Blender 5.2 LTS manual. Blender 5.3 came out on 10 Nov 2026, so those "latest" links now open the 5.3 manual; the quotes below were checked on 5.2 and have not been rechecked on 5.3 [checked 13 Dec 2026: https://phoronix.com/news/Blender-5.3-Released]. [read] = re-checked on docs.blender.org; [search] = search summary only; [recall] = prior knowledge, check before quoting; [corrected] = the first draft differed.
+"latest" pages are the Blender 5.2 LTS manual. [read] = re-checked on docs.blender.org; [search] = search summary only; [recall] = prior knowledge, check before quoting; [corrected] = the first draft differed.
 
 ## Cursor
 Source: https://docs.blender.org/manual/en/latest/sculpt_paint/brush/cursor.html

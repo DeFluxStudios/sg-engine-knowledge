@@ -22,7 +22,7 @@ Baran and Popovic, "Automatic Rigging and Animation of 3D Characters", SIGGRAPH 
   2. Join those centers into a graph.
   3. Search for the joint placement that best matches the template. The cost adds penalties: bones too short, bones leaving the body, broken left-right symmetry, feet not at the bottom. The paper sets the penalty weights by a maximum-margin supervised learning step trained on example rigs [read 2 Nov]. That learning step is out under our no-ML rule: we use hand-set weights shown as Studio numbers (see 05 step 4).
   4. Nudge the joints smoothly to lower the cost further.
-- Code: https://github.com/pmolodo/Pinocchio (the old elrond79 address now shows this account) [checked 13 Dec 2026]. License, per its README.txt (no LICENSE file): the library is GNU LGPL (version not stated); only the DemoUI tool is MIT [read 2 Nov]. Not permissive: study only, do not copy. We implement from the paper.
+- Code: https://github.com/elrond79/Pinocchio . License, per its README.txt (no LICENSE file): the library is GNU LGPL (version not stated); only the DemoUI tool is MIT [read 2 Nov]. Not permissive: study only, do not copy. We implement from the paper.
 
 **The fit score is our missing check.** The 22 Sep finding was that the auto-rigger silently accepts animals as bipeds. Pinocchio's final cost says how badly a template fits (we compute it with our own hand-set weights, not the paper's learned ones). Run every template, keep the lowest cost, and above a threshold tell the user in words: "This does not look like Four legs. Best match: No legs." [inference]
 

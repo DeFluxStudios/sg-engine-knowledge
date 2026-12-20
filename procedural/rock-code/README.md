@@ -93,7 +93,7 @@ Made with `node procedural/rock-code/render-examples.mjs` (our own software rend
 
 These are suggestions; every SmokinGames detail here **needs local check** (the SmokinGames code is not in this repo).
 
-- The rocks note proposes a "Rock" recipe beside the tree recipe (procedural/rocks-cliffs-features.md:79-89) and asks whether the Flora Forge recipe step accepts a new recipe kind. The rocks note answers it at procedural/rocks-cliffs-features.md:97: "Partly". The recipe step (public/flora-forge/flora-forge.js:168-179) has no kind field, so a rock works today only as a model with no leaf parts, and a real "Rock" kind is new code on both sides.
+- The rocks note proposes a "Rock" recipe beside the tree recipe (procedural/rocks-cliffs-features.md:79-89) and lists the open question of whether the Flora Forge recipe step accepts a new recipe kind, at public/flora-forge/flora-forge.js:170 (procedural/rocks-cliffs-features.md:96). Needs local check.
 - Copy `rock.mjs` in as one file; call `makeRockSet(seed, settings)` and name the results `LOD0`, `LOD1`, `LOD2` as the note's output plan says (procedural/rocks-cliffs-features.md:89). Save seed plus the six values as the recipe so the rock can be rebuilt.
-- If the server already builds LOD tiers from one model (src/services/FloraForgeService.js:323-331 and :505-511, cited at procedural/tree-generation.md:105; the rocks note confirms up to 3 tiers from one model at procedural/rocks-cliffs-features.md:98), skip that step for rocks and use these tiers directly, since they share one outline.
+- If the server already builds LOD tiers from one model (src/services/FloraForgeService.js:323-331 and :505-511, cited at procedural/rocks-cliffs-features.md:97), skip that step for rocks and use these tiers directly, since they share one outline. Needs local check.
 - Use `collisionBox` or `boundingRadius` for the physics collider and culling.

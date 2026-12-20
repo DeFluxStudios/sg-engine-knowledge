@@ -27,7 +27,7 @@ Every field below is on all 326 entries, except `sockets`.
 | `mount` | object or null | `{point:[x,y,z], normal:[x,y,z], up:[x,y,z]}`: where the part joins the body. `null` on torsos |
 | `footprint` | number or null | Size of the joining cut. `null` on torsos |
 | `loops`, `openEdges`, `donorOpen`, `donorOpenEdges` | number | Counts of the cut's edge loops and open edges, on the part and on the donor |
-| `credit` | object | `{title, author, licence, url}`, sometimes with `note` (the real key is spelled `licence`, as in the entries below) |
+| `credit` | object | `{title, author, license, url}`, sometimes with `note` |
 | `sockets` | array of strings | **Torsos only** (56 entries): the CANON joints other parts join at, for example `["neck","shoulder.L","shoulder.R","upLeg.L","upLeg.R"]` |
 
 ### How slot, side and kind combine
@@ -105,7 +105,7 @@ A tail from an animal donor:
 | `label` | string | Plain name, for example `Brush wolf` |
 | `tags` | array of strings | Always `["animal","animated","creature"]` |
 | `mixedFrom` | object | Which donor gave each region: keys among `body`, `head`, `legs`, `tail` and `wings`; the values are short Kenney animal names |
-| `credit` | object | `{title, author, licence, url, note}` (key spelled `licence`) |
+| `credit` | object | `{title, author, license, url, note}` |
 
 All six:
 

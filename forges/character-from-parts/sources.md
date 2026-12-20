@@ -50,7 +50,7 @@ Opened on 2 Nov 2026. Status: read 2 Nov = page opened and it says what our file
 | https://star.is.tue.mpg.de/ | sign-up license, terms not on page | idea only, never data | read 2 Nov |
 | https://people.csail.mit.edu/sumner/research/deftransfer/ | paper | ideas | read 2 Nov |
 | https://people.csail.mit.edu/ibaran/papers/2007-SIGGRAPH-Pinocchio.pdf | paper | ideas | read 2 Nov ("under a minute") |
-| https://github.com/pmolodo/Pinocchio | library GNU LGPL (version not named), DemoUI MIT, per README.txt | study, own code | read 2 Nov; address updated 13 Dec 2026 (was github.com/elrond79/Pinocchio) |
+| https://github.com/elrond79/Pinocchio | library GNU LGPL (version not named), DemoUI MIT, per README.txt | study, own code | read 2 Nov |
 | https://www.alecjacobson.com/weblog/1784.html | paper page | ideas | read 2 Nov |
 | https://github.com/libigl/libigl/blob/main/include/igl/bbw.h | MPL 2.0 (file header) | study, own code | read 2 Nov; the trueserve mirror link refused us (403) |
 | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator | code GPL-3.0; art per image (CC0, CC-BY, CC-BY-SA, OGA-BY, GPL) | check each part; never copy code | read 2 Nov |

@@ -4,7 +4,7 @@ Skin weights: a number per point saying how much each bone pulls it. Kit parts c
 
 ## Heat weights, Pinocchio (Baran and Popovic, SIGGRAPH 2007) [read 2 Nov]
 Treat each bone as a heat source; a point's weight for a bone is how warm it gets. One sparse linear system (Laplace diffusion) per bone. The paper: "typically takes under a minute to rig a character on a modern midrange PC" (2007). License per README.txt in the GitHub copy (shown under the pmolodo account, "modification"): library GNU LGPL (no version named), DemoUI MIT; no separate LICENSE file. Study, write our own. Blender's heat weighting is GPL: never copy.
-https://people.csail.mit.edu/ibaran/papers/2007-SIGGRAPH-Pinocchio.pdf , https://github.com/pmolodo/Pinocchio (the old elrond79 address now shows this account) [checked 13 Dec 2026]. A fuller, checked write-up of Pinocchio and heat weights is in [animals/02-auto-rigging-methods.md](../../rigging/animals/02-auto-rigging-methods.md).
+https://people.csail.mit.edu/ibaran/papers/2007-SIGGRAPH-Pinocchio.pdf , https://github.com/elrond79/Pinocchio
 Our Person maker already uses heat-diffusion weights [M] (`public/lib/sg-person-maker.js`); reuse that code for catalog parts.
 
 ## Bounded biharmonic weights (Jacobson, Baran, Popovic and Sorkine, SIGGRAPH 2011, ACM TOG 30(4)) [read 2 Nov]
