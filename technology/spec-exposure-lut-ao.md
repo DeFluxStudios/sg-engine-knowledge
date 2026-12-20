@@ -253,6 +253,18 @@ function updateSky(date) {
   scene.fog.color.copy(sunLight.color).lerp(new THREE.Color(0xb8c6d8), 0.6); // tint, tune by eye
 }
 ```
+Credit for both setup code blocks in this section (Path A below and Path B further down): adapted from the "Vanilla Three.js" example and the post-processing example in the README of `@takram/three-atmosphere` (part of the takram three-geospatial project), which is under the MIT license (`package.json`; the project's [LICENSE](https://raw.githubusercontent.com/takram-design-engineering/three-geospatial/main/LICENSE) reads "Copyright (c) 2024 Shota Matsuda", checked 19 Dec 2026 from a stored web copy of that LICENSE file). The MIT license allows this use as long as both the copyright notice and the permission notice below are kept. Changes: cut down to the parts that do not need pmndrs, haze replaced with three's fog, comments added.
+
+MIT License notice for the adapted code, as the license requires:
+
+> Copyright (c) 2024 Shota Matsuda
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 Notes on this code:
 - `PrecomputedTexturesLoader`, `setType(renderer)` and `DEFAULT_PRECOMPUTED_TEXTURES_URL` are from README lines 368-395; `DEFAULT_PRECOMPUTED_TEXTURES_URL` points at GitHub media (`src/constants.ts:5`). Ship the `.bin` files from the package's `assets/` folder on SmokinGames' own server instead.
 - `Geodetic(longitude, latitude, height)` with `toECEF()` is from `@takram/three-geospatial@0.9.1` (`types/Geodetic.d.ts:18,30`); `radians` and `Ellipsoid.WGS84.getNorthUpEastFrame` were confirmed as functions by the test script. `Ellipsoid.WGS84.getNorthUpEastFrame` is quoted from the atmosphere README.
@@ -261,7 +273,7 @@ Notes on this code:
 - `SKY_RENDER_ORDER = 100` (`src/constants.ts:23`): the sky plane is drawn late; check it does not cover transparent objects (needs local check with SmokinGames water and particles).
 
 ### Setup code, Path B (pmndrs postprocessing, real haze)
-From README lines 196-210:
+From README lines 196-210 (credit and MIT notice under Path A above):
 ```js
 import { EffectComposer, RenderPass, EffectPass, ToneMappingEffect, ToneMappingMode } from 'postprocessing';
 import { AerialPerspectiveEffect } from '@takram/three-atmosphere';
